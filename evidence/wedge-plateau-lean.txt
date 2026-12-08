@@ -31,3 +31,12 @@ Scope: permanence of a normalized plateau, its exact formula for subsequent raw
 powers, monotonicity when the unit lies in V, and stabilization at some index
 strictly below the ambient dimension in a nonzero finite-dimensional algebra.
 Identifying the stable subspace with a particular algebra requires further hypotheses.
+
+Integrated local replay on the same toolchain and mathlib dependency objects
+  python tools/replay_companion_contracts.py
+The helper compiled PhaseBound, FiniteDivision, AffineEndpoint, and WedgePlateau to a
+fresh temporary directory before checking CompanionContracts.lean with warnings fatal.
+Replay script SHA-256: 2c7247a5bc09732c364037a46f2c8994b4373631699b71d5c374373f131f199a
+Literal contracts SHA-256: ec74e2fd27f0a248f73a298c7cfede0570efca7ba51da407906da57d5781f15d
+Final stdout: Six public theorem types and their exact axiom reports passed.
+Exit code: 0

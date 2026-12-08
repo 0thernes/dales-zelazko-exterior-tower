@@ -39,7 +39,7 @@ The submitted counterexample also passed **nanoda**, a separately implemented Ru
 | If a fixed list of matrix polynomials generates by products of one length at one matrix size, what follows at larger sizes? | [Dimension propagation for polynomial families](research/generic-wedge-generation.md#a-dimension-transfer-criterion-for-fixed-matrix-polynomials) · [Corollary 6.3](papers/lamplighter/lamplighter.pdf) |
 | Which positive classification and which radius inequalities did Lean verify? | [Definitions, source and replay](lean/README.md) |
 | How many consecutive bits look exactly fair in the unique measure of maximal entropy? | [Exact window laws and first correlation](research/local-marginals.md) |
-| Which published files can I verify against their tagged Git objects? | [0.2.0 release verification](audit/release-0.2.0.md) · [0.1.0 file-by-file index](audit/review-index.md) |
+| Which published files can I verify against their tagged Git objects? | [0.3.0 release verification](audit/release-0.3.0.md) · [0.2.0 release verification](audit/release-0.2.0.md) · [0.1.0 file-by-file index](audit/review-index.md) |
 | Which build and research standards were checked? | [Five reviews and offline inventory check](audit/campaign/README.md) · [90-item disposition](audit/standards.md) |
 | What can I reuse? | [Licensing and attribution](NOTICE.md) |
 
