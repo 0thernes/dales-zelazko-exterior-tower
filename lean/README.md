@@ -4,6 +4,8 @@ For a nonzero complete unital complex normed algebra $A$, Lean proves the follow
 
 A public Ubuntu runner independently installed the locked toolchain, fetched the pinned imports and elaborated both local proofs with warnings fatal. Its classification axiom report matches the Windows record. [Hosted replay at f56f0b3](https://github.com/0thernes/dales-zelazko-exterior-tower/actions/runs/48179197130)
 
+The classification uses an algebra isomorphism. The norm on a truncated polynomial algebra can carry additional information. For instance, on the dual numbers $\mathbb C[t]/(t^2)$ take either $\|a+bt\|=|a|+|b|$ or the operator norm of $aI+bE_{12}$ on $\mathbb C^2$. An isometric complex algebra isomorphism would send $t$ to $ct$ with $|c|=1$. The first norm gives $\|1+t\|=2$, while the second gives $\|I+cE_{12}\|=(1+\sqrt5)/2$. The Lean statement permits both norms.
+
 ## Finite-phase estimate
 
 The theorem `ExteriorTower.finite_phase_bound` in [PhaseBound.lean](PhaseBound.lean) proves the truncated binomial upper estimate from the three scalar recurrence inequalities. The theorem `ExteriorTower.finite_phase_polynomial_bound` bounds the sum by a degree-`k` polynomial times the geometric factor `q^n`. Both cover arbitrary natural step counts, phase budgets and real costs with `q > 0` and `c ≥ 0`. The geometric derivation of the recurrences, their use for the exterior tower, and the resulting exact radius are given by the paper proof.

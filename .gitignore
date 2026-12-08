@@ -11,7 +11,7 @@ __pycache__/
 /window.exe
 /fourier-packets.exe
 /fourier-packets.exe.tmp.o
-/papers/generator-changes/*.log
-/papers/generator-changes/*.aux
-/papers/generator-changes/*.out
-/papers/generator-changes/*.toc
+/papers/*/*.log
+/papers/*/*.aux
+/papers/*/*.out
+/papers/*/*.toc

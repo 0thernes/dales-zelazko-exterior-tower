@@ -1,4 +1,7 @@
-.PHONY: verify paper tower-paper generator-paper lamplighter-paper
+.PHONY: verify lint paper tower-paper generator-paper lamplighter-paper
+
+lint:
+	ruff check --target-version py39 src tests tools examples
 verify:
 	python -B -m unittest discover -s tests -v
 	python tools/agent_context.py --check
@@ -10,6 +13,7 @@ verify:
 	python -B tools/check_marginals.py
 	python -B tools/check_principal_ideals.py
 	python -B tools/check_matrix_pencil.py
+	python -B examples/word_powers.py
 
 paper: tower-paper generator-paper lamplighter-paper
 

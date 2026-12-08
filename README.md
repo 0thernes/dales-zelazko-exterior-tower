@@ -24,7 +24,7 @@ The positive result extends on paper to every algebra with finite-dimensional se
 |---|---|
 | Which claims are formalized, proved on paper, conditional or finite? | [Claim ledger](CLAIMS.md) |
 | Did the original proof actually compile, and what does its statement mean? | [Pinned inputs, literal target and two replay procedures](audit/replay.md) |
-| Where does the PDF's argument fail? What is the spectrum of the operator-valued witness? | [Eight-page referee report](audit/referee.md) |
+| Where does the PDF's argument fail? What is the spectrum of the operator-valued witness? | [Page-by-page review of the eight-page manuscript](audit/referee.md) |
 | How fast does the polynomial algebra grow? Why are all positive-degree polynomial matrices nilpotent? | [Growth and finite-codimension proofs](research/positive.md) |
 | Can we compute the finite window projections analytically? | [Singlet model, every degree](research/singlet-windows.md) |
 | What does a change of the two generators do to their radius? Which substitutions are bounded? | [Generator-change paper](papers/generator-changes/generator-changes.pdf) · [Proofs, word indices and exact checks](research/generator-index.md) |
@@ -33,7 +33,7 @@ The positive result extends on paper to every algebra with finite-dimensional se
 | Which positive classification and which radius inequalities did Lean verify? | [Definitions, source and replay](lean/README.md) |
 | How many consecutive bits look exactly fair in the unique measure of maximal entropy? | [Exact window laws and first correlation](research/local-marginals.md) |
 | Which published files can I verify against their tagged Git objects? | [File-by-file release index](audit/review-index.md) |
-| Which build and research standards were checked? | [Indexed campaign](audit/campaign/pass-0001.md) · [90-item disposition](audit/standards.md) · [Finite evidence](evidence/finite-models.json) |
+| Which build and research standards were checked? | [First indexed review](audit/campaign/pass-0001.md) · [Second indexed review](audit/campaign/pass-0002.md) · [90-item disposition](audit/standards.md) |
 | What can I reuse? | [Licensing and attribution](NOTICE.md) |
 
 ## Reproduce
@@ -65,5 +65,7 @@ Use Tectonic 0.17.0 and run `make paper` from the root to build all three PDFs a
 In this one-level model, the two alternating eight-letter words attain the common maximum $25/144$. The two phases overlap. The last panel computes projection onto their combined span, which can exceed either individual projection. [All-degree formula](research/singlet-windows.md) · [Rebuild the figure](tools/plot_singlet.py)
 
 ## Research status
+
+**Experimental.** The project publishes research drafts and accepts reproducibility reports and mathematical corrections. [Definitions and common questions](docs/norms-and-generation.md) · [Runnable word-power example](examples/word_powers.py)
 
 Public research draft, December 8, 2026. AI agents performed the analysis, implementations and local replays for 0thernes. External human mathematical review and priority for the additional deductions remain open. Test cases, compiler replays and repository audits are reported in their own units. [History](CHANGELOG.md) · [Hardening and clean restore](audit/hardening.md) · [Detailed status](audit/standards.md)

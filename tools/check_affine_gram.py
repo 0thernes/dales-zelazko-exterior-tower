@@ -3,10 +3,13 @@
 from collections import Counter
 from fractions import Fraction as F
 from math import gcd
+from operator import index
 
 
 def determinant(matrix):
-    work = [row[:] for row in matrix]
+    work = [[F(entry) for entry in row] for row in matrix]
+    if any(len(row) != len(work) for row in work):
+        raise ValueError("determinant requires a square matrix")
     result = F(1)
     for column in range(len(work)):
         pivot_row = next((r for r in range(column, len(work)) if work[r][column]), None)
@@ -26,6 +29,10 @@ def determinant(matrix):
 
 def log_bounds(value, terms=12):
     """Bound log(value) by the atanh series with an exact geometric tail."""
+    value = F(value)
+    terms = index(terms)
+    if value <= 0 or terms < 1:
+        raise ValueError("log bounds require a positive value and at least one term")
     if value < 1:
         lower, upper = log_bounds(1 / value, terms)
         return -upper, -lower
@@ -48,6 +55,9 @@ def check_trial(k):
                 row.append(F(1))
                 continue
             step = ((residues[j] - residues[i]) // (K - 1)) % q
+            # Off-diagonal characters must be nontrivial for a complete period
+            # to cancel. A trivial character would contribute 1 instead of 1/K.
+            assert step == (j - i) % q and step != 0
             period = q // gcd(q, step)
             frequencies = Counter(a * step % q for a in range(K))
             assert len(frequencies) == period

@@ -47,12 +47,20 @@ jobs:
         run: python tools/agent_context.py --check
       - name: Check word indices, generator substitutions and radius certificates
         run: python -B -m unittest discover -s tests -v
+      - name: Run the word-power example
+        run: python -B examples/word_powers.py
+      - name: Report Python lint findings
+        if: runner.os == 'Linux'
+        continue-on-error: true
+        run: |
+          python -m pip install --disable-pip-version-check ruff==0.17.6
+          ruff check --target-version py39 src tests tools examples
       - name: Verify the analytical singlet projections
         run: python tools/singlet_check.py
-      - name: Verify signed lamplighter products and exact local marginals
-        run: |
-          python -B tools/check_lamplighter.py
-          python -B tools/check_marginals.py
+      - name: Verify signed lamplighter products
+        run: python -B tools/check_lamplighter.py
+      - name: Verify exact local marginals
+        run: python -B tools/check_marginals.py
       - name: Verify the signed matrix-pencil witness
         run: python -B tools/check_matrix_pencil.py
       - name: Enumerate principal maximal ideals in finite models

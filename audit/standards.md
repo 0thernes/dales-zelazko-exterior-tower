@@ -122,9 +122,9 @@ The last two changes were tested with `--rust`. The six selected faults assess t
 | A39 | The supplied standard is attributed above. Open for a complete release-time third-party inventory. |
 | A40 | Outside scope. Running the verifier does not call an AI model. |
 | A41 | Outside scope at the first draft, with no released interface being removed. |
-| A42 | Open for review of the public README's maintenance status against actual activity. |
-| A43 | Open for the CLI's runnable examples and evidence of their execution. |
-| A44 | Open for a domain glossary with evidence for the reader's questions. |
+| A42 | README declares experimental status, describes active correction intake and identifies the date of the research draft. [Status](../README.md#research-status) |
+| A43 | A runnable example evaluates three binary words and checks the index of their squares. The normal verification target and hosted workflow invoke it. [Example](../examples/word_powers.py) |
+| A44 | The reader guide explains the contested norm, principal generation and finite spectra and defines the terminology used by the paper. [Questions and terms](../docs/norms-and-generation.md) |
 | A45 | Outside scope for a verifier without telemetry, user profiles or personal-data collection. Bibliographic attribution is the purpose of the public author names cited. |
 
 ## Verification items B01–B45
@@ -147,7 +147,7 @@ The last two changes were tested with `--rust`. The six selected faults assess t
 | B14 | Both invariances under word reversal and global bit complementation passed for every window word in the finite census. |
 | B15 | Open for the application's file inputs under the build standard's fuzzing criterion. |
 | B16 | Safe Rust was run under checked arithmetic in debug and optimized builds on the full fixed domain. ASan and UBSan were not run. |
-| B17 | Local Ruff check for the context generator passed. Open for the full-project lint command, CI and report. |
+| B17 | The task runner exposes `make lint`; the Linux workflow runs Ruff 0.17.6 on src, tests, tools and examples with informational status. The local command reported zero findings. |
 | B18 | Open for strict checking of the project Python code. |
 | B19 | Outside scope for single-process, sequential local verification logic. Running CI jobs on different machines does not share mutable state. |
 | B20 | The replay compared exact rationals from two algorithms, tested lengths 1 and 12 and reproduced all shared fields under Windows and Linux. Two Rust optimization levels produced identical rows with overflow checks enabled. |
@@ -186,4 +186,4 @@ The last two changes were tested with `--rust`. The six selected faults assess t
 | Concern | A receipt can be taken as proving the working paper's entire prose or a global novelty claim. | Attach a scope and a source to each declaration, conditional proof, computation and priority statement. |
 | Issue | The initial context-generator import block triggered Ruff I001. | Corrected in the working tree and retested. |
 | Gap | This audit has no independent human review or reproduction of the new project. | Keep the local research draft's status explicit. |
-| Gap | Three cycles of 1,000 full-repository hardening reviews require evidence for 3,000 separate comprehensive passes. | [Campaign record](campaign/pass-0001.md) has one indexed whole-tree review. The remaining 2,999 reviews are outstanding at that checkpoint. Each numerical run or hash check is supporting evidence within a review. |
+| Gap | Three cycles of 1,000 full-repository hardening reviews require evidence for 3,000 separate comprehensive passes. | The [first](campaign/pass-0001.md) and [second](campaign/pass-0002.md) indexed reviews cover 70 and 91 pinned paths. At the second checkpoint 2,998 passes remain. Test cases and asset comparisons contribute evidence within each review. |

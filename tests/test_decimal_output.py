@@ -1,6 +1,7 @@
 """End-to-end checks for exact outputs wider than Python's decimal guard."""
 
 import json
+import os
 import subprocess
 import sys
 import unittest
@@ -42,7 +43,7 @@ class DecimalOutput(unittest.TestCase):
         digits = "9" * 4300
         run = subprocess.run([sys.executable, "-B", str(ROOT / "src/word_index.py"),
                               "0", "--multiplier", digits], check=True, text=True,
-                             capture_output=True)
+                              capture_output=True, env={**os.environ, "PYTHONINTMAXSTRDIGITS": "4300"})
         value = json.loads(run.stdout, parse_int=str)
         self.assertEqual(value["first_multiplier"], digits)
         # The exact answer for a single letter is 32 * (10^4300 - 1) - 1.
