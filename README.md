@@ -18,6 +18,8 @@ The numerical bound uses the explicit multiplier rule on manuscript page 3. Our 
 
 The positive result extends on paper to every algebra with finite-dimensional semisimple quotient. All its maximal left ideals are principal exactly when it is a finite product of matrix algebras over truncated polynomial rings. The proof recovers a single radical generator from the maximal ideals, then determines the matrix blocks. [Theorem 7.2](paper/tower.pdf) · [Proof source](paper/tower.tex)
 
+**An affine tensor has a disk slightly larger than the unit disk.** In the printed tower its radius satisfies $1<R<\exp(2^{-523})$. Every rational phase eventually gives zero, and almost every phase has exponential decay. An uncountable set of irrational phases attains the positive growth rate. Its Hausdorff dimension is strictly below one. [Affine endpoint paper](papers/affine-endpoint/affine-endpoint.pdf) · [Proof and hypotheses](research/affine-endpoint.md)
+
 ## Index
 
 | Question | Where to look |
@@ -46,6 +48,7 @@ python tools/verify.py --rust
 python tools/singlet_check.py
 python tools/tensor_check.py
 python -B tools/check_affine_gram.py
+python -B tools/check_affine_endpoint.py
 python -B tools/check_lamplighter.py
 python -B tools/check_marginals.py
 python -B tools/check_principal_ideals.py
@@ -56,7 +59,7 @@ python tools/agent_context.py --check
 
 The Rust path independently computes all 8,190 projector diagonals through degree 12 using bordered Gram determinants. Python obtains the same values by rational orthogonalization. The tensor test uses complex coordinates with exact Gaussian-integer arithmetic. The scripts exit on mismatches. The stronger infinite-dimensional statements are justified by the written proofs. [Exact output](evidence/finite-models.json)
 
-Use Tectonic 0.17.0 and run `make paper` from the root to build all three PDFs at their recorded source dates. The [Makefile](Makefile) also lists the individual commands. Initial setup downloads TeX resources. The submitted disproof and the two balance lemmas target Lean 4.33.1. [Balance-lemma replay](research/generator-index.md#lean-scope) The principal classification and finite-phase estimate target Lean 4.35.0. [Disproof and object replay](audit/replay.md) · [Classification and phase proofs](lean/README.md)
+Use Tectonic 0.17.0 and run `make paper` from the root to build all four PDFs at their recorded source dates. The [Makefile](Makefile) also lists the individual commands. Initial setup downloads TeX resources. The submitted disproof and the two balance lemmas target Lean 4.33.1. [Balance-lemma replay](research/generator-index.md#lean-scope) The principal classification and finite-phase estimate target Lean 4.35.0. [Disproof and object replay](audit/replay.md) · [Classification and phase proofs](lean/README.md)
 
 ## An exact finite example
 

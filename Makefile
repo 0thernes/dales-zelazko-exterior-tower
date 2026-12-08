@@ -1,4 +1,4 @@
-.PHONY: verify paper tower-paper generator-paper lamplighter-paper
+.PHONY: verify paper tower-paper generator-paper lamplighter-paper affine-paper
 verify:
 	python -B -m unittest discover -s tests -v
 	python tools/agent_context.py --check
@@ -6,12 +6,13 @@ verify:
 	python tools/singlet_check.py
 	python tools/tensor_check.py
 	python -B tools/check_affine_gram.py
+	python -B tools/check_affine_endpoint.py
 	python -B tools/check_lamplighter.py
 	python -B tools/check_marginals.py
 	python -B tools/check_principal_ideals.py
 	python -B tools/check_matrix_pencil.py
 
-paper: tower-paper generator-paper lamplighter-paper
+paper: tower-paper generator-paper lamplighter-paper affine-paper
 
 tower-paper: export SOURCE_DATE_EPOCH = 1796688000
 tower-paper:
@@ -24,3 +25,7 @@ generator-paper:
 lamplighter-paper: export SOURCE_DATE_EPOCH = 1796688000
 lamplighter-paper:
 	tectonic -X compile papers/lamplighter/lamplighter.tex
+
+affine-paper: export SOURCE_DATE_EPOCH = 1796716800
+affine-paper:
+	tectonic -X compile papers/affine-endpoint/affine-endpoint.tex

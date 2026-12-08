@@ -97,7 +97,7 @@ $$
 \tag{6}
 $$
 
-This lower estimate concerns the numerical value of that particular upper bound. The proof here does not lower-bound the affine radius above one. For $k\ge2^{512}$, the inexpensive logarithm-free lower bound for $\delta_k$ in (5) supplies a concrete improved upper bound $R\le\sqrt2\,\rho\exp[-(1-2^{-500})/(4k^2 L_1)]$.
+This lower estimate concerns the numerical value of that particular upper bound. The strict lower bound $R>1$ follows from a separate Haar-average argument. [Endpoint proof](affine-endpoint.md) For $k\ge2^{512}$, the inexpensive logarithm-free lower bound for $\delta_k$ in (5) supplies a concrete improved upper bound $R\le\sqrt2\,\rho\exp[-(1-2^{-500})/(4k^2 L_1)]$.
 
 ## 3. Reproducibility and context
 

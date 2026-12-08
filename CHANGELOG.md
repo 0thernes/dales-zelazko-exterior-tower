@@ -2,7 +2,9 @@
 
 ## 0.2.0 — December 8, 2026
 
-The positive classification now covers every finite-dimensional semisimple quotient. A cardinality corollary treats algebras with fewer than continuum many principal maximal left ideals. The matrix-pencil theorem gives sharp nilpotence indices through half the first wedge order. Bounded the loss in the first-stage affine Gram determinant, repaired the depth-zero tree coordinate, clarified the range of compact substitutions and tested a 4,300-digit word-index input. [Matrix-pencil proof](research/matrix-pencil-indices.md) · [Gram bound](research/affine-gram.md) · [Indexed review](audit/campaign/pass-0001.md)
+The positive classification now covers every finite-dimensional semisimple quotient. A cardinality corollary treats algebras with fewer than continuum many principal maximal left ideals. The matrix-pencil theorem gives sharp nilpotence indices through half the first wedge order. Proved the affine tensor disk has radius strictly larger than one and that Haar-typical Fourier phases decay. [Endpoint paper](papers/affine-endpoint/affine-endpoint.pdf)
+
+Bounded the loss in the first-stage affine Gram determinant, repaired the depth-zero tree coordinate, clarified the range of compact substitutions and tested a 4,300-digit word-index input. [Matrix-pencil proof](research/matrix-pencil-indices.md) · [Gram bound](research/affine-gram.md) · [Indexed review](audit/campaign/pass-0001.md)
 
 Added a kernel-checked classification of the principal-radical case, a second replay of the submitted proof at the object-file level, and a paper on a lamplighter tensor whose finite matrix models recover initial power norms exactly. The symbolic-dynamics note identifies the first nonuniform cylinder probability. The generator-change paper now treats affine matrix images, and the tree model gives exact resolvent norms. The numerical tools cover large exact outputs, finite group-ring cross-checks and malformed projection input. The Eshkol verifier checks a finite Fourier packet inequality. See the [claim ledger](CLAIMS.md).
 
