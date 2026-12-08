@@ -20,11 +20,11 @@ jobs:
           build: "false"
           use-mathlib-cache: "false"
           use-github-cache: "false"
-      - name: Compile the three proof files and check five public contracts
+      - name: Compile the four proof files and check six public contracts
         working-directory: lean
         shell: bash
         run: |
-          mapfile -t imports < <(awk '/^import Mathlib\./ {print $2}' PhaseBound.lean FiniteDivision.lean AffineEndpoint.lean | sort -u)
+          mapfile -t imports < <(awk '/^import Mathlib\./ {print $2}' PhaseBound.lean FiniteDivision.lean AffineEndpoint.lean WedgePlateau.lean | sort -u)
           lake exe cache get "${imports[@]}"
           lake env python ../tools/replay_companion_contracts.py
   verify:
@@ -64,6 +64,8 @@ jobs:
         run: python -B tools/check_matrix_pencil.py
       - name: Verify the signed second-stage boundary and sharp index in the scaled model
         run: python -B tools/check_second_stage.py
+      - name: Verify the five-dimensional stage-two witness
+        run: python -B tools/check_five_dimensional.py
       - name: Enumerate principal maximal ideals in finite models
         run: python -B tools/check_principal_ideals.py
       - name: Verify the complex tensor coefficients

@@ -1,4 +1,4 @@
-"""Compile the three companion modules and check their five literal public contracts."""
+"""Compile the four companion modules and check their six literal public contracts."""
 
 import os
 import subprocess
@@ -18,7 +18,7 @@ def main():
         env["LEAN_PATH"] = os.pathsep.join(
             path for path in (temp, env.get("LEAN_PATH")) if path
         )
-        for name in ("PhaseBound", "FiniteDivision", "AffineEndpoint"):
+        for name in ("PhaseBound", "FiniteDivision", "AffineEndpoint", "WedgePlateau"):
             target = Path(temp) / f"{name}.olean"
             subprocess.run(
                 [*flags, "-o", str(target), str(project / f"{name}.lean")],
@@ -32,7 +32,7 @@ def main():
             cwd=project,
             env=env,
         )
-    print("Five public theorem types and their exact axiom reports passed.")
+    print("Six public theorem types and their exact axiom reports passed.")
 
 
 if __name__ == "__main__":

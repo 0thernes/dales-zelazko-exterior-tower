@@ -16,7 +16,7 @@ The numerical bound uses the explicit multiplier rule on manuscript page 3. Our 
 
 **Finite matrices can agree on every fixed power and miss the spectrum.** For the lamplighter group acting on the exterior tower, the infinite tensor has a disk of radius $\rho_p$. Each period-$m$ matrix model has spectrum $\{0\}$, yet reproduces the exact norm of every power through $m$. At the boundary of the disk its resolvent norm grows at least linearly with $m$. [Lamplighter paper](papers/lamplighter/lamplighter.pdf) · [TeX](papers/lamplighter/lamplighter.tex)
 
-**One more matrix dimension changes the nilpotence index by a doubly exponential factor.** Consider $M_0\otimes x_0+M_1\otimes x_1$ and maximize its first zero power over pairs of $d$-by-$d$ matrices. In the printed tower with $m_1=128$, increasing $d$ from $2^{511}$ to $2^{511}+1$ increases that maximum by a factor greater than $2^{2^{524}}$. The two adjoining formulas are exact. An eight-wedge scaled example exhibits the same change of stage with first zero powers 31 and 383. [Theorem 6.1](papers/lamplighter/lamplighter.pdf) · [Second proof](research/second-stage-transition.md) · [Reproduce the scaled witness](tools/check_second_stage.py)
+**One more matrix dimension changes the nilpotence index by a doubly exponential factor.** Consider $M_0\otimes x_0+M_1\otimes x_1$ and maximize its first zero power over pairs of $d$-by-$d$ matrices. In the printed tower with $m_1=128$, increasing $d$ from $2^{511}$ to $2^{511}+1$ increases that maximum by a factor greater than $2^{2^{524}}$. The exact formula on the upper side holds throughout $d^2\le r_2$, where $r_2$ is the number of first-stage blocks in a second-stage packet. An eight-wedge scaled example exhibits the same change of stage with first zero powers 31 and 383. [Theorem 6.1](papers/lamplighter/lamplighter.pdf) · [Fixed-length generation theorem](research/generic-wedge-generation.md) · [Second proof](research/second-stage-transition.md) · [Reproduce the scaled witness](tools/check_second_stage.py)
 
 The positive result extends on paper to every algebra with finite-dimensional semisimple quotient. All its maximal left ideals are principal exactly when it is a finite product of matrix algebras over truncated polynomial rings. The proof recovers a single radical generator from the maximal ideals, then determines the matrix blocks. [Theorem 7.2](paper/tower.pdf) · [Proof source](paper/tower.tex)
 
@@ -36,11 +36,14 @@ The submitted counterexample also passed **nanoda**, a separately implemented Ru
 | What does a change of the two generators do to their radius? Which substitutions are bounded? | [Generator-change paper](papers/generator-changes/generator-changes.pdf) · [Proofs, word indices and exact checks](research/generator-index.md) |
 | Can a tensor have disk spectrum if every finite matrix image on its coefficient factor is nilpotent? | [Exact unit disk, nilpotence indices and resolvents on finite trees](research/tree-images.md) · [Affine unitary variant](research/matrix-images.md) · [Quantitative disk bound and product-state overlap](papers/generator-changes/generator-changes.pdf) |
 | How much can one additional matrix dimension change the first zero power? | [First-stage indices](research/matrix-pencil-indices.md) · [Second-stage jump and proof](research/second-stage-transition.md) · [Elementary proof](research/cropped-alternator.md) · [Paper](papers/lamplighter/lamplighter.pdf) |
+| If a fixed list of matrix polynomials generates by products of one length at one matrix size, what follows at larger sizes? | [Dimension propagation for polynomial families](research/generic-wedge-generation.md#a-dimension-transfer-criterion-for-fixed-matrix-polynomials) · [Corollary 6.3](papers/lamplighter/lamplighter.pdf) |
 | Which positive classification and which radius inequalities did Lean verify? | [Definitions, source and replay](lean/README.md) |
 | How many consecutive bits look exactly fair in the unique measure of maximal entropy? | [Exact window laws and first correlation](research/local-marginals.md) |
 | Which published files can I verify against their tagged Git objects? | [0.2.0 release verification](audit/release-0.2.0.md) · [0.1.0 file-by-file index](audit/review-index.md) |
-| Which build and research standards were checked? | [Four reviews and offline inventory check](audit/campaign/README.md) · [90-item disposition](audit/standards.md) |
+| Which build and research standards were checked? | [Five reviews and offline inventory check](audit/campaign/README.md) · [90-item disposition](audit/standards.md) |
 | What can I reuse? | [Licensing and attribution](NOTICE.md) |
+
+An optional native Moonlab state-vector check compared all 8,190 finite singlet coordinates through length 12 with the rational formula. Maximum absolute error was $4.45\times 10^{-16}$ after rounding upward. [Replay and native library identity](evidence/moonlab-singlet.txt) · [Source](tools/check_moonlab_singlet.py)
 
 ## Reproduce
 
@@ -58,9 +61,12 @@ python -B tools/check_marginals.py
 python -B tools/check_principal_ideals.py
 python -B tools/check_matrix_pencil.py
 python -B tools/check_second_stage.py
+python -B tools/check_five_dimensional.py
 python -B -m unittest discover -s tests -v
 python tools/agent_context.py --check
 ```
+
+The Rust path also evaluates the 382-bit matrix witness by subset recurrence and checks the cutoff at all 192 offsets. [Rust source](tools/second_stage.rs)
 
 The Rust path independently computes all 8,190 projector diagonals through degree 12 using bordered Gram determinants. Python obtains the same values by rational orthogonalization. The tensor test uses complex coordinates with exact Gaussian-integer arithmetic. The scripts exit on mismatches. The stronger infinite-dimensional statements are justified by the written proofs. [Exact output](evidence/finite-models.json)
 

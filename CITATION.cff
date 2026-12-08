@@ -3,7 +3,7 @@ message: "Cite this research note for the analysis of the exterior tower. Cite t
 title: "The joint spectral radius of an exterior tower"
 authors:
   - name: "0thernes"
-version: "0.2.0"
+version: "0.3.0"
 date-released: "2026-12-08"
 repository-code: "https://github.com/0thernes/dales-zelazko-exterior-tower"
 type: software

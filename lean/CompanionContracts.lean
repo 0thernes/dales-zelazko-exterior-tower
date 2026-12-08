@@ -1,14 +1,15 @@
 import PhaseBound
 import FiniteDivision
 import AffineEndpoint
+import WedgePlateau
 
-/-! Literal public types and transitive axiom contracts for five companion results.
+/-! Literal public types and transitive axiom contracts for six companion results.
 Run on freshly compiled source modules with tools/replay_companion_contracts.py. -/
 
 open Filter Polynomial
 open scoped Topology
 
-universe u
+universe u v
 
 -- Fix the meaning of the polynomial occurring in the first public bound.
 example (r : ℝ) (n k : ℕ) :
@@ -67,3 +68,13 @@ example : ∀ {b N : ℕ}, 0 < b → 0 < N → ∀ {γ c R : ℝ},
 /-- info: 'ExteriorTower.Affine.endpoint_from_root_limit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms _root_.ExteriorTower.Affine.endpoint_from_root_limit
+
+example : ∀ {K : Type u} {A : Type v} [Field K] [Ring A] [Algebra K A]
+    [FiniteDimensional K A] [Nontrivial A] (V : Submodule K A) (x : Aˣ),
+    (x : A) ∈ V → ∃ n < Module.finrank K A, ∀ m,
+      ExteriorTower.normalizedSpan V x (n + m) = ExteriorTower.normalizedSpan V x n :=
+  @ExteriorTower.exists_stable_normalizedSpan
+
+/-- info: 'ExteriorTower.exists_stable_normalizedSpan' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ExteriorTower.exists_stable_normalizedSpan

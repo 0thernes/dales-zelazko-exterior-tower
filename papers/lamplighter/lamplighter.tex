@@ -16,8 +16,10 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We construct an element of a projective tensor product whose spectrum is a disk of positive radius. A separating sequence of finite matrix representations of its coefficient algebra reproduces every prescribed finite initial segment of its power norms exactly, although every represented element is nilpotent. We compute sharp nilpotence indices for short periods and a lower bound for the boundary resolvents that grows linearly in the period. The completed algebra itself admits separating finite-dimensional representations. All such representations send the element to nilpotents. For arbitrary matrix coefficients we determine the maximal nilpotence index on both sides of the first exterior threshold. The ingredients are the exterior tower of faddat and collaborators, the lamplighter group, and a contractive coordinate recovery map for cylinder functions.
+We construct an element of a projective tensor product whose spectrum is a disk of positive radius. A separating sequence of finite matrix representations of its coefficient algebra reproduces every prescribed finite initial segment of its power norms exactly, although every represented element is nilpotent. We compute sharp nilpotence indices for short periods and a lower bound for the boundary resolvents that grows linearly in the period. The completed algebra itself admits separating finite-dimensional representations. All such representations send the element to nilpotents. For arbitrary matrix coefficients we determine the maximal nilpotence index on both sides of the first exterior threshold. A general corollary transfers fixed-length matrix generation at one dimension to every higher dimension for a fixed family of polynomial evaluations. The ingredients are the exterior tower of faddat and collaborators, the lamplighter group, and a contractive coordinate recovery map for cylinder functions.
 \end{abstract}
+\setcounter{tocdepth}{1}
+\tableofcontents
 
 \section{The algebra and the question}
 Suppose finite matrix experiments recover $\|T^j\|$ exactly, for every fixed $j$ once the experiment is large enough. How much can the resulting spectra miss? Here they miss a whole punctured disk. The coefficient algebra stays fixed while the norm on the tower can vary continuously. We use the Banach projective tensor norm throughout. For background on tensor radicality see Shulman and Turovskii \cite{st}. The construction of the radical algebra and the disproof of the Dales--\.Zelazko conjecture are due to the authors of \cite{tower}. Our claims here concern this particular tensor product. Historical priority for these consequences has not been established.
@@ -275,17 +277,150 @@ The ratio of the two indices exceeds $B_2/B_1=8m_2k_1$. Equation~(1)
 of the submitted manuscript gives $m_2\ge 27 L_1^6 2^{4L_1}$.
 Since $L_1=2^{522}$, one additional row and column increase the maximum
 index by a factor exceeding $2^{\,2^{524}}$.
-For $d>k_1$ the argument still gives the upper bound $4dB_j-1$ at
-any later stage with $k_j\ge2d$; sharpness throughout that remaining
-range is open here. A finite model makes the offset visible: take
+A finite model makes the offset visible: take
 $B_1=k_1=4$, $r_2=2$, $k_2=6$ and $d=3$ with adjacent second-stage
 blocks persistent. The \href{https://github.com/0thernes/dales-zelazko-exterior-tower/blob/main/tools/check_second_stage.py}{integer certificate}
 exhibits a nonzero power of degree 382, while the standard identity
 annihilates degree 383. Its small packet parameters describe the
 scaled model.
 
+\begin{theorem}\label{th:wedgegeneration}
+For every $d>q$, the products of exactly $t$ first-stage exterior-block
+evaluations span $M_d$ on a nonempty Zariski-open set of pairs whenever
+$t\ge d^2-1$. Consequently $I(d)=4dB_2-1$ for $q<d$ and $d^2\le r_2$,
+attained by integer matrices. For $m_1=128$ this includes all integers
+between $2^{511}+1$ and $2^{\,2^{523}}$, inclusive.
+\end{theorem}
+
+\begin{proof}
+Use Amitsur's central division algebra $D$ of two generic $d$-by-$d$
+matrices, with center $K$ in characteristic zero. Its dimension over $K$
+is $d^2$ and the rational function field in the entries splits it
+\cite{generic}. Let $V$ be the $K$-span of evaluations of a fixed raw
+wedge basis of $E_1$. We first prove that $K[V]=D$ for every $d>q$.
+At $d=q+1$ the traceless span in the previous proof generates all matrices
+after specialization. A nonvanishing basis minor of products gives the
+generic assertion by extension to the splitting field.
+
+Suppose generation holds in size $n\ge q+1$. Positive words in the
+wedge evaluations span the division algebra there: their span is a nonzero
+two-sided ideal of the algebra they generate with the identity.
+In the splitting field the polynomial $s_{2n-2}$ is nonzero on $M_n$
+by the loop-and-path calculation. Multilinearity detects a fixed list
+of positive words in the basis wedges with nonzero value. This is a
+nonidentity in the original two matrix variables with integer coefficients.
+A specialization and padding by a single zero block preserve it in size
+$d=n+1$. On the other hand, any unital $K$-subalgebra of $D$ is a
+finite-dimensional division algebra. If it has degree $e$ over its
+center, each simple constituent over an algebraic closure of $K$ is
+$M_e$ (characteristic zero). Thus $e$ divides the dimension $d$ of the
+natural split module. If $e=d$, the subalgebra already has dimension at
+least $d^2$ over $K$. Any proper subalgebra therefore has $e\le d/2$ and
+satisfies $s_{2n-2}=0$ by Amitsur--Levitzki and alternation. This contradicts
+the lifted word evaluation, completing the induction.
+
+Choose $0\ne X\in V$, and set $U_t=V^t X^{-t}$, where powers denote
+linear spans of products and $U_0=K$. This is an ascending sequence.
+An equality $U_t=U_{t+1}$ implies $V^{t+1}=V^tX$ and multiplying on
+the left by $V$ makes all subsequent inclusions equalities. It stabilizes
+by $t=d^2-1$. At stability write $U=U_t$ and $\sigma(a)=XaX^{-1}$.
+From $XV^t\subseteq V^{t+1}=V^tX$ one gets $\sigma(U)=U$ by dimension.
+Now $U_{2t}=U\sigma^t(U)=U$, so $U$ is a unital division subalgebra.
+The algebra generated by $U$ and $X$ is $D$ since it contains $V$.
+
+There are products in $V^2$ and in $V^3$ with nonzero matrix trace.
+At size $q+1$ use respectively $E_{12}E_{21}$ and $E_{12}E_{23}E_{31}$
+from the traceless span. Multilinearity chooses fixed basis words with
+nonzero trace, which persist by zero padding. For $i=2,3$, if $\sigma^i$
+moves $z\in Z(U)$, every $uX^i$ is a commutator
+$[z,(z-\sigma^i(z))^{-1}uX^i]$. This would force zero trace on
+$V^i\subseteq U X^i$. Consequently $\sigma$ fixes $Z(U)$ pointwise,
+whence $Z(U)=K$. By Skolem--Noether the automorphism $\sigma|_U$ is
+inner. Write $X=bc$ with $b\in U^\times$ and $c$ centralizing $U$.
+Then $c$ commutes with $X$ also, hence belongs to $K$. Thus $X\in U$
+and $U=D$. The full span at each stated length gives a nonzero
+coordinate minor in the two generic matrices after scalar extension.
+For the related fixed-length bound for primitive matrix spaces with an
+invertible element, see \cite[Theorem 1]{wielandt}.
+
+It remains to preserve raw endpoint bits when $d>k_1$. At size $q$ choose
+an invertible $A_0$ and $A_1$ whose words of length $B_1-2$ span $M_q$ by
+\cite{ks}. Set $Y_i=\left(\begin{smallmatrix}A_i&v_i\\0&0\end{smallmatrix}\right)$
+with $v_0=0$ and $v_1\ne0$. Words starting in $0$ and ending in $i$
+span the blocks with top row $(A_0 Z A_i,A_0 Z v_i)$, $Z\in M_q$.
+Together these span every matrix with bottom row zero. This space contains
+the $2q$ units giving $E_{1,q+1}$ in the proof of Theorem~\ref{th:jump}.
+Hence a fixed coordinate wedge supported on words starting in zero is a
+nonidentity at $q+1$ and, by padding, at every $d>q$. Its nonzero generic
+evaluation is invertible in $D$. The same holds for initial one and for
+either final bit by relabeling and transposition. The four determinant
+polynomials, the spanning minor for $t=r_2-1$ and the two generator
+determinants have a common nonzero integer specialization when $d^2\le r_2$.
+Each fixed-bit first block can now be completed by $r_2-1$ blocks to a
+second-stage packet with any desired evaluation, full or after deleting
+its prescribed bit. Indeed the prescribed-bit block has invertible full
+and cropped evaluation and the remaining blocks span $M_d$. The marked
+two-block construction of Theorem~\ref{th:pencil} gives the nonzero degree
+$4dB_2-2$, while $k_2=(\dim E_1)^{r_2/2}\ge2d$ gives the upper bound.
+Finally $r_2\ge216 L_1^6 2^{4L_1}$ with $L_1=2^{522}$ gives the stated
+integer range.
+\end{proof}
+For dimensions beyond the established range any stage $j$ with $k_j\ge2d$
+gives an upper bound $4dB_j-1$. An exact formula for all dimensions remains open here.
+
+A second finite model tests the new range $d>k_1$. Take $B_1=k_1=4$,
+$r_2=3$, $k_2=10$ and $d=5$, with persistent adjacent second-stage
+blocks. Let $M_0=\operatorname{diag}(1,2,3,5,7)$ and let $M_1$ be the
+forward cyclic permutation. The 16 length-four input words cannot span
+the 25-dimensional matrix algebra. Nevertheless single exterior
+blocks span the traceless subspace and products of two span all
+matrices, certified by ranks 24 and 25 modulo 1009. Two explicit
+479-bit boundary slices have determinants 196 and 640 modulo 1009.
+The determinant of their 958-bit product is 324 modulo 1009. Each of
+the 480 alignments in degree 959 contains a whole ten-packet block,
+so $s_{10}=0$ gives exact index 959. The
+\href{https://github.com/0thernes/dales-zelazko-exterior-tower/blob/main/tools/check_five_dimensional.py}{certificate}
+specifies the raw packets and tests both boundary contractions.
+
+\begin{corollary}\label{th:propagation}
+Let $p_1,\ldots,p_h$ be fixed noncommutative polynomials over $\mathbb Q$
+in finitely many variables. For an input tuple $A$ write
+$W(A)=\operatorname{span}_{\mathbb C}\{p_1(A),\ldots,p_h(A)\}$.
+Suppose that, for one tuple of size $n\ge2$ and some $s\ge1$,
+$W(A)^s=M_n(\mathbb C)$. For each $d\ge n$ there is a nonempty
+Zariski-open set of size-$d$ input tuples, containing integral tuples,
+on which
+\[
+ W(A)^t=M_d(\mathbb C)\quad\hbox{for all }t\ge d^2-1.
+\]
+Every exponent denotes a span of products of exactly that length.
+\end{corollary}
+\begin{proof}
+We may add an unused input variable if needed so that the generic pair construction applies. Repeat the dimension ascent in Theorem~\ref{th:wedgegeneration} with
+the fixed family $p_i$ in place of the wedge basis. Nonzero values
+of the alternating test retain their upper-left block on padding inputs
+by zeros, even when the $p_i$ have scalar constant terms. At the
+initial witness the matrices in $W$ have zero common kernel because
+their length-$s$ products span the identity. Hence their rows together
+span the entire row space, so $M_n W=M_n$ and $W^{s+1}=M_n$ as well.
+There are fixed products of lengths $s$ and $s+1$ with nonzero trace
+at this size. For a chosen product with zero scalar constant term,
+zero padding preserves its trace; if its constant term is nonzero,
+the zero tuple gives nonzero trace in every size. Thus at each generic
+size the automorphism of the stable center has both coprime powers
+$s,s+1$ equal to the identity. The same argument gives $U=D$.
+Select a nonzero basis minor at $t=d^2-1$ and also a nonzero determinant
+of one nonzero generic value $p_i$; it lies in the generic division algebra. On the intersection of these two open
+conditions the full span persists at every larger $t$ by multiplication
+with that invertible member. The minor and determinant can be chosen
+with rational coefficients and their product has a nonzero integer
+specialization. If $n=1$, the single polynomial $p(X)=X$ satisfies the
+premise at $X=1$ but has at most a one-dimensional span at each exact
+length in size two.
+\end{proof}
+
 \paragraph{Verification and scope.}
-The finite oracle in the accompanying repository computes signed group-ring products independently of the cylinder action and enumerates small exterior-packet models. The infinite-dimensional assertions above are paper proofs. Neither the small models nor the Lean replay of \cite{tower} formalizes them. This draft has not received independent external mathematical review.
+The finite oracle in the accompanying repository computes signed group-ring products independently of the cylinder action and enumerates small exterior-packet models. The \href{https://github.com/0thernes/dales-zelazko-exterior-tower/blob/main/lean/WedgePlateau.lean}{Lean companion} verifies permanence of the normalized-span plateau and its dimension bound. Full generation at the plateau, dimension transfer and the infinite-dimensional assertions above have written proofs. Neither the small models nor the Lean replay of \cite{tower} formalizes them. This draft has not received independent external mathematical review.
 
 \begin{thebibliography}{9}
 \bibitem{tower} faddat, OpenAI Astra, Gemini 4 Neon and the Hydrogen collaborators. \emph{A Counterexample to the Dales--\.Zelazko Conjecture}, submitted manuscript and \href{https://github.com/lefttosolve2/open-math-agents/pull/227766}{formal proof}, 2026.
@@ -294,5 +429,7 @@ The finite oracle in the accompanying repository computes signed group-ring prod
 \bibitem{st} V. S. Shulman and Y. V. Turovskii. \emph{Topological radicals, I. Basic properties, tensor products and joint quasinilpotence}. \href{https://arxiv.org/abs/1208.4573}{arXiv:1208.4573}.
 \bibitem{al} A. S. Amitsur and J. Levitzki. \emph{Minimal identities for algebras}. Proc. Amer. Math. Soc. 1 (1950), 449--463. \href{https://doi.org/10.2307/2032312}{Publisher record}.
 \bibitem{ks} I. Klep and \v S. \v Spenko. \emph{Sweeping words and the length of a generic vector subspace of $M_n(\mathbb F)$}. J. Combin. Theory Ser. A 143 (2016), 56--65. \href{https://arxiv.org/abs/1506.03460}{Author manuscript}.
+\bibitem{generic} A. Kanel-Belov, S. Malev, L. Rowen and R. Yavich. \emph{Evaluations of noncommutative polynomials on algebras: methods and problems, and the L'vov--Kaplansky conjecture}. SIGMA 16 (2020), 071. \href{https://doi.org/10.3842/SIGMA.2020.071}{Section 1, generic division algebras}. See also \href{https://stacks.math.columbia.edu/tag/074P}{The Stacks Project, Skolem--Noether}.
+\bibitem{wielandt} M. Sanz, D. P\'erez-Garc\'ia, M. M. Wolf and J. I. Cirac. \emph{A quantum version of Wielandt's inequality}. IEEE Trans. Inform. Theory 56 (2010), 4668--4673. \href{https://doi.org/10.1109/TIT.2010.2054552}{Publisher record}.
 \end{thebibliography}
 \end{document}

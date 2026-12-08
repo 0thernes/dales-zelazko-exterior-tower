@@ -1,0 +1,33 @@
+Normalized exact-length span stabilization
+Local replay on 2026-12-08
+Source: lean/WedgePlateau.lean
+SHA-256: 02d0789bcb6942f07739c742a761c4e0c4c8aa87807e73c3f7a02c1d056852b7
+
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Mathlib checkout: 56a005855ea17e0b0958f73ec801ae140b0a1679
+The native compiler used existing dependency objects at this pin through LEAN_PATH.
+Compiler invocation relative to the repository root:
+  lean -DwarningAsError=true lean/WedgePlateau.lean
+Exit code: 0
+
+'ExteriorTower.power_eq_of_normalized_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExteriorTower.normalizedSpan_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExteriorTower.normalizedSpan_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExteriorTower.exists_stable_normalizedSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+For a fresh checkout, run from lean/ after provisioning the pinned dependencies:
+  lake exe cache get
+  lake env lean -DwarningAsError=true WedgePlateau.lean
+
+Negative control on an external copy with the same Lean executable and dependency objects:
+  Removed the right-hand factor ↑(generatorLine K x ^ m) from the conclusion of
+  power_eq_of_normalized_plateau. The compiler rejected the modified file
+  (exit 1, first error at line 38: unsolved goals).
+  For a mathematical counterexample to this modification, take V to be the line
+  spanned by the 2-by-2 matrix exchanging the two standard basis vectors.
+  All normalized spans equal the scalar line, but V^1 differs from V^0.
+
+Scope: permanence of a normalized plateau, its exact formula for subsequent raw
+powers, monotonicity when the unit lies in V, and stabilization at some index
+strictly below the ambient dimension in a nonzero finite-dimensional algebra.
+Identifying the stable subspace with a particular algebra requires further hypotheses.

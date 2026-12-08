@@ -16,6 +16,7 @@ verify:
 	python -B tools/check_principal_ideals.py
 	python -B tools/check_matrix_pencil.py
 	python -B tools/check_second_stage.py
+	python -B tools/check_five_dimensional.py
 	python -B examples/word_powers.py
 
 paper: tower-paper generator-paper lamplighter-paper affine-paper
