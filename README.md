@@ -40,7 +40,7 @@ The submitted counterexample also passed **nanoda**, a separately implemented Ru
 | Which positive classification and which radius inequalities did Lean verify? | [Definitions, source and replay](lean/README.md) |
 | How many consecutive bits look exactly fair in the unique measure of maximal entropy? | [Exact window laws and first correlation](research/local-marginals.md) |
 | Which published files can I verify against their tagged Git objects? | [0.3.0 release verification](audit/release-0.3.0.md) · [0.2.0 release verification](audit/release-0.2.0.md) · [0.1.0 file-by-file index](audit/review-index.md) |
-| Which build and research standards were checked? | [Five reviews and offline inventory check](audit/campaign/README.md) · [90-item disposition](audit/standards.md) |
+| Which build and research standards were checked? | [Six reviews and offline inventory check](audit/campaign/README.md) · [90-item disposition](audit/standards.md) |
 | What can I reuse? | [Licensing and attribution](NOTICE.md) |
 
 An optional native Moonlab state-vector check compared all 8,190 finite singlet coordinates through length 12 with the rational formula. Maximum absolute error was $4.45\times 10^{-16}$ after rounding upward. [Replay and native library identity](evidence/moonlab-singlet.txt) · [Source](tools/check_moonlab_singlet.py)

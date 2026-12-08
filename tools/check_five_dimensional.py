@@ -52,7 +52,7 @@ def det(a):
 def rank(rows):
     pivots = {}
     for matrix in rows:
-        row = list(matrix)
+        row = [entry % PRIME for entry in matrix]
         for i, basis in sorted(pivots.items()):
             c = row[i]
             if c:

@@ -20,11 +20,11 @@ class CampaignInventory(unittest.TestCase):
         self.root = Path(self.work.name)
         archive = self.root / "audit" / "campaign"
         archive.mkdir(parents=True)
-        self.report = archive / "pass-0003-aaaaaaa.md"
-        self.part = archive / "0003-mathematics.md"
+        self.report = archive / "pass-0001-aaaaaaa.md"
+        self.part = archive / "0001-mathematics.md"
         self.index = archive / "README.md"
         self.index.write_text(
-            f"| 0003 | `{REV}` | 2 | [Review]({self.report.name}) · "
+            f"| 0001 | `{REV}` | 2 | [Review]({self.report.name}) · "
             f"[Math]({self.part.name}) | Found a boundary case. |\n", encoding="utf-8"
         )
         self.report.write_text(
@@ -48,7 +48,7 @@ class CampaignInventory(unittest.TestCase):
         path.write_text(text.replace(old, new), encoding="utf-8")
 
     def test_split_tables_and_line_annotations(self):
-        self.assertEqual(campaign.validate(self.root), [f"0003  {REV}  2 tracked files"])
+        self.assertEqual(campaign.validate(self.root), [f"0001  {REV}  2 tracked files"])
         self.tree.assert_called_once_with(self.root, REV)
 
     def test_wrong_path_with_correct_row_count(self):
@@ -79,6 +79,54 @@ class CampaignInventory(unittest.TestCase):
         self.change(self.index, f" · [Math]({self.part.name})", "")
         with self.assertRaisesRegex(ValueError, "list each published review report"):
             campaign.validate(self.root)
+
+    def add_review(self, number, second_result="Checked."):
+        report = self.index.parent / f"pass-{number}.md"
+        report.write_text(
+            f"Revision reviewed: `{REV}`.\n\n| Pinned path | Lines | Review |\n|---|---|---|\n"
+            f"| `proof.lean` | 7 | {second_result} |\n| `README.md` | 11 | Read. |\n",
+            encoding="utf-8",
+        )
+        with self.index.open("a", encoding="utf-8") as index:
+            index.write(f"| {number} | `{REV}` | 2 | [Review]({report.name}) | Rechecked. |\n")
+
+    def test_missing_review_and_out_of_order_index(self):
+        self.add_review("0003")
+        with self.assertRaisesRegex(ValueError, "expected consecutive review 0002"):
+            campaign.validate(self.root)
+        rows = self.index.read_text(encoding="utf-8").splitlines()
+        self.index.write_text("\n".join(reversed(rows)) + "\n", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "expected consecutive review 0001"):
+            campaign.validate(self.root)
+
+    def test_report_requires_its_own_file_rows(self):
+        extra = self.index.parent / "0001-extra.md"
+        extra.write_text(f"Revision reviewed: `{REV}`.\n", encoding="utf-8")
+        self.change(self.index, "| Found a boundary case.", f"· [Extra]({extra.name}) | Found a boundary case.")
+        with self.assertRaisesRegex(ValueError, "no file dispositions"):
+            campaign.validate(self.root)
+
+    def test_middle_metadata_cannot_replace_final_disposition(self):
+        self.change(self.part, "| Pinned source | Result |", "| Pinned source | Lines | Result |")
+        self.change(self.part, "| Checked. |", "| 10 | |")
+        with self.assertRaisesRegex(ValueError, "missing file disposition"):
+            campaign.validate(self.root)
+        self.change(self.part, "| 10 | |", "| 10 |")
+        with self.assertRaisesRegex(ValueError, "missing file disposition"):
+            campaign.validate(self.root)
+        self.change(self.part, "| 10 |", "| 10 | | |")
+        with self.assertRaisesRegex(ValueError, "missing file disposition"):
+            campaign.validate(self.root)
+
+    def test_copied_dispositions_ignore_order_metadata_and_part_boundaries(self):
+        self.add_review("0002")
+        with self.assertRaisesRegex(ValueError, "duplicate review 0001"):
+            campaign.validate(self.root)
+
+    def test_different_review_at_same_revision_and_unrelated_markdown(self):
+        self.add_review("0002", "Used a different example with |x| = 1.")
+        (self.index.parent / "notes.md").write_text("Scratch notes.\n", encoding="utf-8")
+        self.assertEqual(len(campaign.validate(self.root)), 2)
 
 
 if __name__ == "__main__":

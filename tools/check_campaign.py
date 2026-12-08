@@ -1,5 +1,7 @@
 """Check the published review inventories against their recorded Git trees offline."""
 
+import hashlib
+import json
 import os
 import re
 import subprocess
@@ -31,6 +33,9 @@ def read_index(directory):
         if (not re.fullmatch(r"\d{4}", number) or number in reviews or not commit
                 or not total.isdigit() or not finding or not reports):
             raise ValueError(f"invalid or duplicate index entry for review {number}")
+        expected_number = f"{len(reviews) + 1:04d}"
+        if number != expected_number:
+            raise ValueError(f"expected consecutive review {expected_number}, found {number}")
         if (not re.fullmatch(rf"pass-{number}(?:-[0-9a-f]+)?\.md", reports[0])
                 or any(not re.fullmatch(rf"{number}-[a-z-]+\.md", p) for p in reports[1:])):
             raise ValueError(f"unexpected report name in review {number}")
@@ -52,19 +57,26 @@ def file_rows(report, revision):
         raise ValueError(f"{report.name}: declared revision must be {revision}")
 
     table_header = None
+    column_count = 0
+    found_row = False
     for number, line in enumerate(lines, start=1):
         if not line.startswith("|"):
             table_header = None
             continue
-        cell, _, rest = line[1:].partition("|")
+        cells = line.strip().removeprefix("|").removesuffix("|")
+        cell, _, rest = cells.partition("|")
         cell = cell.strip()
         if cell in PATH_HEADERS:
             table_header = cell
+            column_count = 1 + len(rest.split("|"))
             continue
         if not table_header or re.fullmatch(r":?-+:?", cell):
             continue
-        if not rest.strip("| "):
+        # Earlier columns contain paths and optional sizes. Preserve literal bars in final prose.
+        fields = cells.split("|", column_count - 1)
+        if len(fields) != column_count or not fields[-1].replace("|", "").strip():
             raise ValueError(f"{report.name}:{number}: missing file disposition")
+        disposition = fields[-1].strip()
         link = re.fullmatch(r"\[([^\]]+)\]\(([^)]+)\)", cell)
         if table_header not in {"Pinned source", "Pinned path"}:
             if not link:
@@ -72,12 +84,15 @@ def file_rows(report, revision):
             path, url = link.groups()
             if url != f"{REPO_URL}/blob/{revision}/{path}":
                 raise ValueError(f"{report.name}:{number}: wrong target or revision for {path}")
-            yield path
         else:
             source = re.fullmatch(r"`([^`]+)`(?: \(\d+(?: lines)?\))?", cell)
             if not source:
                 raise ValueError(f"{report.name}:{number}: invalid path cell {cell!r}")
-            yield source[1]
+            path = source[1]
+        found_row = True
+        yield path, disposition
+    if not found_row:
+        raise ValueError(f"{report.name}: report contains no file dispositions")
 
 
 def git_paths(root, revision):
@@ -98,9 +113,11 @@ def git_paths(root, revision):
 def validate(root):
     directory = root / "audit" / "campaign"
     results = []
+    first_seen = {}
     for number, (revision, total, reports) in read_index(directory).items():
         expected = git_paths(root, revision)
-        rows = Counter(path for name in reports for path in file_rows(directory / name, revision))
+        entries = [row for name in reports for row in file_rows(directory / name, revision)]
+        rows = Counter(path for path, _ in entries)
         differences = {
             "missing": expected - rows.keys(), "unexpected": rows.keys() - expected,
             "duplicate": {path for path, count in rows.items() if count > 1},
@@ -111,6 +128,12 @@ def validate(root):
             problems.append(f"index reports {total} files, Git has {len(expected)}")
         if problems:
             raise ValueError(f"review {number}: " + "; ".join(problems))
+        # Review order, report boundaries and optional metadata do not change the findings.
+        digest = hashlib.sha256(json.dumps(sorted(entries), ensure_ascii=False).encode()).digest()
+        key = (revision, digest)
+        if key in first_seen:
+            raise ValueError(f"review {number}: file dispositions duplicate review {first_seen[key]}")
+        first_seen[key] = number
         results.append(f"{number}  {revision}  {len(expected)} tracked files")
     return results
 

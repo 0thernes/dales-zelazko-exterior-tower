@@ -61,13 +61,26 @@ def native_column(library, np, length, pairs, free, label):
         library.quantum_state_destroy(state)
 
 
+def check_qubit_order(library, np, tolerance):
+    """Single X gates distinguish qubit numbering even when the projector is reflection-invariant."""
+    for qubit in range(3):
+        column = native_column(library, np, 3, [], [qubit], 1)
+        if len(column) != 8 or not all(
+            abs(abs(value) - int(word == 1 << qubit)) <= tolerance
+            for word, value in enumerate(column)
+        ):
+            raise ValueError(f"X on qubit {qubit} must prepare basis index {1 << qubit}")
+
+
 def compare(library, np):
     tolerance = 1e-12
+    check_qubit_order(library, np, tolerance)
     singlet = native_column(library, np, 2, [(0, 1)], [], 0)
     target = np.array([0, -1, 1, 0]) / np.sqrt(2)
     overlap = abs(np.vdot(target, singlet))
     if not (abs(np.linalg.norm(singlet) - 1) <= tolerance and abs(overlap - 1) <= tolerance):
         raise ValueError("Native two-qubit preparation failed the signed singlet overlap check")
+    print("Single X gates on qubits 0, 1, 2 prepare basis indices 1, 2, 4.")
     print("length columns rank max_abs_error")
     count = 0
     worst = 0.0

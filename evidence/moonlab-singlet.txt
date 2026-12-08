@@ -61,3 +61,21 @@ made the signed two-qubit overlap control reject the positive Bell state.
 The state preparation and SVD provide a floating-point check of the finite
 projection formula. The infinite-dimensional conjecture and the proof for
 arbitrary lengths require separate mathematical arguments.
+
+Post-release qubit-order replay, 2026-12-08
+
+The output recorded above belongs to v0.3.0, commit
+a127e9dcb33da2061b8ca82fa8d07d52430a2c8c. Reversing the qubit order of
+every native column in that verifier left the comparison within tolerance,
+because the reported singlet projector diagonals are reflection-invariant.
+The revised checker prepares three additional native columns. A single X gate
+at each position in a three-qubit register produces the following line before
+the unchanged numerical table.
+
+Single X gates on qubits 0, 1, 2 prepare basis indices 1, 2, 4.
+
+The displayed Windows command with the same library and environment reproduced
+all 8190 coordinates and the original maximum error. Repeating the reflected
+column experiment with the revised checker raised a ValueError at qubit 0,
+which requires basis index 1. All numerical outputs above remain attributable
+to their respective runs.

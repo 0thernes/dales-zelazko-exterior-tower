@@ -4,6 +4,7 @@
 lint:
 	ruff check --target-version py39 src tests tools examples
 verify:
+	python -B tools/check_campaign.py
 	python -B -m unittest discover -s tests -v
 	python tools/agent_context.py --check
 	python tools/verify.py --rust

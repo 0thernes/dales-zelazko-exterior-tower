@@ -5,6 +5,7 @@ import json
 from collections import Counter
 from fractions import Fraction as F
 from math import comb, gcd
+from operator import index
 
 
 def require(ok, label):
@@ -25,6 +26,8 @@ def doubling(z):
 
 def fourier(n, z):
     """Integer real and imaginary numerators, a common denominator, and T^n(z)."""
+    n = index(n)
+    require(n >= 0, "Fourier degree must be nonnegative")
     require(z[0] ** 2 + z[1] ** 2 == z[2] ** 2 and z[2] > 0, "phase is off the circle")
     vector, denominator = [(1, 0)], 1
     for _ in range(n):

@@ -4,12 +4,19 @@ import itertools
 import json
 from collections import defaultdict
 from math import gcd
+from operator import index
 
 
 def product_coefficients(word, m):
-    """Numerators in the group basis (lamp mask, position); denominator 2**len(word)."""
+    """Numerators over 2**len(word) for a binary word on a positive-length lamp cycle."""
+    m = index(m)
+    if m <= 0:
+        raise ValueError("lamp cycle length must be positive")
     coefficients = {(0, 0): 1}
     for letter in word:
+        letter = index(letter)
+        if letter not in (0, 1):
+            raise ValueError("a lamp word must have binary letters")
         next_coefficients = defaultdict(int)
         for (mask, position), value in coefficients.items():
             step = (position + 1) % m
