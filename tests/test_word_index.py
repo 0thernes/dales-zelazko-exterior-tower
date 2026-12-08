@@ -53,6 +53,21 @@ def has_window(word, d, width, order):
 
 
 class WordIndexChecks(unittest.TestCase):
+    def test_documented_binary_word_examples(self):
+        command = [sys.executable, "-B", str(ROOT / "src" / "word_index.py")]
+        for word, period, index in (("0", 1, 4095), ("01", 2, 2048)):
+            with self.subTest(word=word):
+                run = subprocess.run([*command, word, "--multiplier", "128"],
+                                     capture_output=True, text=True, check=True)
+                result = json.loads(run.stdout)
+                self.assertEqual(result["primitive_period"], period)
+                self.assertEqual(result["maximum_periodic_length"], 4094)
+                self.assertEqual(result["nilpotence_index"], index)
+        invalid = subprocess.run([*command, "02", "--multiplier", "128"], check=False,
+                                 capture_output=True, text=True)
+        self.assertEqual(invalid.returncode, 2)
+        self.assertIn("only binary words occur in the manuscript's tower", invalid.stderr)
+
     def test_large_index_cli_keeps_input_limit_and_exact_result(self):
         # The multiplier fits within the configured input conversion bound;
         # the computed index requires more decimal digits.

@@ -84,7 +84,7 @@ The last two changes were tested with `--rust`. The six selected faults assess t
 | A01 | README explains the purpose and links the evidence, licence and replay instructions. The finite commands reproduced from the published clone at `43b2699`. The local link review covered the initial 20 file destinations. [Clean restore](hardening.md) |
 | A02 | Public-repository recommendation. No badge has been verified for this audit. |
 | A03 | The finite quickstart reproduced from a clean clone at `43b2699`. The same checkout also reproduced the PDF with the recorded timestamp. The original and additional Lean proofs use separately documented toolchains. [Clean restore](hardening.md) |
-| A04 | Open pending concordance between every documented example, a documented rejection example and actual output. |
+| A04 | The README now demonstrates two successful word-index calculations and a rejected nonbinary word. An end-to-end test mirrors the documented outputs and error status. The repository-wide concordance for all examples is still open. [Examples](../README.md#check-a-word-by-hand) · [Executable checks](../tests/test_word_index.py) |
 | A05 | The README shows the degree-eight singlet window projections. The figure source documents the regeneration command and the PNG is 156,197 bytes. [Figure source](../tools/plot_singlet.py) |
 | A06 | `LICENSE` contains Apache 2.0. `NOTICE.md` specifies CC BY 4.0 for research prose, Apache 2.0 for original software and separate attribution for outside works. Both codes are in `CITATION.cff`. |
 | A07 | The changelog, release date and public v0.1.0 tag agree. The frozen v0.1.0 changelog lacks the standard's Unreleased section. The current tree has one. [Release index](review-index.md) |

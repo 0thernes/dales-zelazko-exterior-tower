@@ -6,10 +6,14 @@ from math import gcd
 from operator import index
 
 
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
 def determinant(matrix):
-    work = [[F(entry) for entry in row] for row in matrix]
-    if any(len(row) != len(work) for row in work):
-        raise ValueError("determinant requires a square matrix")
+    work = [[F(value) for value in row] for row in matrix]
+    require(all(len(row) == len(work) for row in work), "the matrix must be square")
     result = F(1)
     for column in range(len(work)):
         pivot_row = next((r for r in range(column, len(work)) if work[r][column]), None)
@@ -31,8 +35,7 @@ def log_bounds(value, terms=12):
     """Bound log(value) by the atanh series with an exact geometric tail."""
     value = F(value)
     terms = index(terms)
-    if value <= 0 or terms < 1:
-        raise ValueError("log bounds require a positive value and at least one term")
+    require(value > 0 and terms >= 1, "log enclosure needs a positive argument and at least one term")
     if value < 1:
         lower, upper = log_bounds(1 / value, terms)
         return -upper, -lower
@@ -46,7 +49,8 @@ def check_trial(k):
     K, q = k**2, k + 1
     phase_den = q * (K - 1)
     residues = [pow(K, i, phase_den) for i in range(k)]
-    assert residues == [(1 + i * (K - 1)) % phase_den for i in range(k)]
+    require(residues == [(1 + i * (K - 1)) % phase_den for i in range(k)],
+            "trial residues differ from the arithmetic progression")
     gram = []
     for i in range(k):
         row = []
@@ -55,23 +59,23 @@ def check_trial(k):
                 row.append(F(1))
                 continue
             step = ((residues[j] - residues[i]) // (K - 1)) % q
-            # Off-diagonal characters must be nontrivial for a complete period
-            # to cancel. A trivial character would contribute 1 instead of 1/K.
-            assert step == (j - i) % q and step != 0
+            # Only a nontrivial character cancels over a complete period.
+            require(step == (j - i) % q and step != 0, "incorrect off-diagonal character")
             period = q // gcd(q, step)
             frequencies = Counter(a * step % q for a in range(K))
-            assert len(frequencies) == period
-            assert all(
+            require(len(frequencies) == period, "incomplete character period")
+            require(all(
                 count == (K - 1) // period + int(label == 0)
                 for label, count in frequencies.items()
-            )
+            ), "incorrect trial character multiplicity")
             # The complete set of period-th roots sums to zero. Only 1 remains.
             row.append(F(1, K))
         gram.append(row)
     predicted = (1 - F(1, K)) ** (k - 1) * (1 + F(k - 1, K))
-    assert determinant(gram) == predicted
+    require(determinant(gram) == predicted, "trial Gram determinant differs from its formula")
     trial_upper = (F((k - 1) ** 2) + F(k - 1) / (1 - F(1, K))) / (2 * K**2)
-    assert log_bounds(1 / predicted)[1] < trial_upper < F(1, 2 * k**2)
+    require(log_bounds(1 / predicted)[1] < trial_upper < F(1, 2 * k**2),
+            "trial logarithmic upper bound failed")
     return k * (k - 1)
 
 
@@ -93,9 +97,8 @@ def check_telescope(k, modulus):
             end = h * pow(K, r, modulus) % modulus
             for t in range(modulus):
                 # (1-X^h)Π_i (Σ_{a<K} X^(a h K^i)) = 1-X^(h K^r).
-                assert product[t] - product[(t - h) % modulus] == int(t == 0) - int(
-                    t == end
-                )
+                require(product[t] - product[(t - h) % modulus] == int(t == 0) - int(t == end),
+                        "telescoping identity failed in the cyclic group ring")
             tests += 1
     return tests
 
@@ -110,25 +113,24 @@ def check_constants():
             product = (
                 (1 - F(1, k)) ** 2 * (1 - F(2, k)) * (1 - (1 + 8 * log_k_upper) / k)
             )
-            assert coarse <= product < 1
+            require(coarse <= product < 1, "coarse product bound failed")
         trial_log = (
             -(k - 1) * log_bounds(1 - F(1, K))[1] - log_bounds(1 + F(k - 1, K))[1]
         )
-        assert 0 < 2 * k * k * trial_log < 1
+        require(0 < 2 * k * k * trial_log < 1, "trial logarithm outside its expected range")
         # Explicit first-order comparison with the rational trial lower enclosure.
-        assert trial_log >= F((k - 1) * k, 2 * K * K) - F((k - 1) ** 3, 3 * K**3)
+        require(trial_log >= F((k - 1) * k, 2 * K * K) - F((k - 1) ** 3, 3 * K**3),
+                "trial logarithmic lower bound failed")
     k = 2**512
-    assert log_bounds(F(2))[1] < F(7, 10)
+    require(log_bounds(F(2))[1] < F(7, 10), "log(2) upper bound failed")
     relative_error_cap = (5 + 8 * 512 * F(7, 10)) / k
-    assert relative_error_cap < F(1, 2**500)
+    require(relative_error_cap < F(1, 2**500), "relative-error budget exceeded")
     removed_fraction = F(1, k * (k - 1))
-    assert removed_fraction < F(1, 2**1023)
-    assert 1 - F(1, k) - F(1, k * k) > 0
+    require(removed_fraction < F(1, 2**1023), "removed fraction exceeds its budget")
+    require(1 - F(1, k) - F(1, k * k) > 0, "retained fraction must be positive")
 
 
 if __name__ == "__main__":
-    if not __debug__:
-        raise SystemExit("Run without -O so the exact checks execute.")
     pairs = sum(check_trial(k) for k in range(3, 24))
     products = sum(
         check_telescope(k, p) for k in range(3, 16) for p in (11, 17, 23, 31, 43)
