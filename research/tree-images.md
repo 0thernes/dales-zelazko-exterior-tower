@@ -61,6 +61,19 @@ $$
 
 For $|\lambda|>1$ the infinite series converges by the root test and gives the norm of $(\lambda1-T)^{-1}$ by the same isometry. For $0<|\lambda|\le1$ the finite-coordinate norms diverge with $m$, even though each individual coordinate resolvent exists. This explains how the jointly faithful family can send the disk-spectrum element to elements with spectrum $\{0\}$.
 
+## A large resolvent outside the disk
+
+For every admissible printed tower the first 1,024 fibers are full word spaces and $g(n)=n$ in this range. For $0\le m\le1024$, the tree resolvent norm reduces to the geometric sum $|\lambda|^{-1}\sum_{n=0}^{m}(2e/|\lambda|)^n$. At $\lambda=2$ the full tensor is invertible after subtraction from $2I$, yet
+
+$$
+\|(2I-T)^{-1}\|_\pi\ \ge\ \|(2I-T_{1024})^{-1}\|_\pi\
+=\frac{e^{1025}-1}{2(e-1)}\ >\ \frac{e^{1024}}2\ >10^{444}.
+$$
+
+The exact sum uses the specified norm and degree weight. It is a statement about an analytic resolvent. The numbers plotted below are evaluations of the formula. The proof does not allocate the depth-1,024 matrix. [Full initial fibers](computation.md#3-persistent-windows-and-the-lower-bound) · [Plot source](../tools/plot_tree_resolvent.py)
+
+![Base-ten logarithm of the finite-tree resolvent norm versus depth to 1,024 for parameter moduli 1, 2 and 4. At modulus 2 the final ordinate exceeds 444.](../paper/tree-resolvent.png)
+
 ## Credit and scope
 
 The exterior tower is the work of faddat, OpenAI Astra, Gemini 4 Neon and the Hydrogen collaborators. Truncated Fock shifts already occur in [Helton et al., *Noncommutative ball maps*, p. 71](https://mathweb.ucsd.edu/~helton/BILLSPAPERSscanned/HKMS09.pdf#page=25). Roch studies a related finite-section construction for Cuntz algebras. [*Spatial discretization of Cuntz algebras*](https://arxiv.org/abs/0811.3072)
