@@ -5,6 +5,7 @@ verify:
 	python tools/verify.py --rust
 	python tools/singlet_check.py
 	python tools/tensor_check.py
+	python -B tools/check_affine_gram.py
 	python -B tools/check_lamplighter.py
 	python -B tools/check_marginals.py
 	python -B tools/check_principal_ideals.py

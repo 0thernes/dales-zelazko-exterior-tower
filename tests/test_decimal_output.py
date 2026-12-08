@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from decimal_output import computed_integer_output
+from exact_json import format_record
 
 
 class DecimalOutput(unittest.TestCase):
@@ -23,15 +23,27 @@ class DecimalOutput(unittest.TestCase):
                            else list(value.values()))
                 self.assertGreater(max(map(len, numbers)), 4300)
 
-    def test_restores_limit_after_error(self):
+    def test_formatter_preserves_interpreter_limit(self):
         if not hasattr(sys, "get_int_max_str_digits"):
             self.skipTest("interpreter has no decimal conversion guard")
         previous = sys.get_int_max_str_digits()
         try:
             sys.set_int_max_str_digits(640)
-            with self.assertRaises(ArithmeticError), computed_integer_output([10**900]):
-                self.assertEqual(len(str(10**900)), 901)
-                raise ArithmeticError("simulated formatting failure")
+            result = json.loads(format_record({"exact": 10**900}), parse_int=str)
+            self.assertEqual(result["exact"], "1" + "0" * 900)
+            self.assertEqual(sys.get_int_max_str_digits(), 640)
+            with self.assertRaises(TypeError):
+                format_record({"invalid": object()})
             self.assertEqual(sys.get_int_max_str_digits(), 640)
         finally:
             sys.set_int_max_str_digits(previous)
+
+    def test_index_expands_past_input_precision(self):
+        digits = "9" * 4300
+        run = subprocess.run([sys.executable, "-B", str(ROOT / "src/word_index.py"),
+                              "0", "--multiplier", digits], check=True, text=True,
+                             capture_output=True)
+        value = json.loads(run.stdout, parse_int=str)
+        self.assertEqual(value["first_multiplier"], digits)
+        # The exact answer for a single letter is 32 * (10^4300 - 1) - 1.
+        self.assertEqual(value["nilpotence_index"], "31" + "9" * 4298 + "67")

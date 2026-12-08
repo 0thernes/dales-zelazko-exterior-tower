@@ -11,11 +11,11 @@ T=s_0\otimes x_0+s_1\otimes x_1\in C\widehat\otimes_\pi A_g,\qquad
 \sigma(T)=\{\lambda\in\mathbb C:|\lambda|\le1\}.
 $$
 
-Every finite-dimensional coefficient representation maps $T$ to a nilpotent element. The explicit tree-coordinate images $T_m$ have **nilpotence index exactly $m+1$**, for every $m\ge1$. The tree-coordinate evaluations jointly separate all elements even after taking the completed projective tensor product with $A_g$. Each evaluation keeps the infinite-dimensional $A_g$ factor. It is the coefficient algebra that acts on a finite matrix space.
+Every finite-dimensional coefficient representation maps $T$ to a nilpotent element. The explicit tree-coordinate images $T_m$ have **nilpotence index exactly $m+1$**, for every $m\ge0$. The tree-coordinate evaluations jointly separate all elements even after taking the completed projective tensor product with $A_g$. Each evaluation keeps the infinite-dimensional $A_g$ factor. It is the coefficient algebra that acts on a finite matrix space.
 
 ## Finite word shifts
 
-Let $\mathcal F_m$ have orthonormal basis $e_w$ for binary words of lengths $0$ through $m$, including the empty word. The operator $s_i^{(m)}$ sends $e_w$ to $e_{iw}$ if $|w|<m$, and to zero otherwise. Put $s_i=(s_i^{(m)})_{m\ge1}$ in the bounded product of these matrix algebras and $C=C^*(1,s_0,s_1)$. Evaluation on the coordinates separates $C$. Amplify this embedding to any fixed matrix size. An isometry in the amplified algebra is unitary on every finite coordinate and hence in the product. This proves stable finiteness. These coefficient generators are partial isometries.
+Let $\mathcal F_m$ have orthonormal basis $e_w$ for binary words of lengths $0$ through $m$, including the empty word. The operator $s_i^{(m)}$ sends $e_w$ to $e_{iw}$ if $|w|<m$, and to zero otherwise. Put $s_i=(s_i^{(m)})_{m\ge0}$ in the bounded product of these matrix algebras and $C=C^*(1,s_0,s_1)$. The depth-zero Hilbert space is one-dimensional and its two shifts are zero. Evaluation on the coordinates separates $C$. Amplify this embedding to any fixed matrix size. An isometry in the amplified algebra is unitary on every finite coordinate and hence in the product. This proves stable finiteness. These coefficient generators are partial isometries.
 
 For words of equal length $n$, the ranges of the $s_w^{(m)}$ are pairwise orthogonal and their initial projections are the same, onto words of length at most $m-n$ (zero for $n>m$). Thus, for $m\ge n$,
 
