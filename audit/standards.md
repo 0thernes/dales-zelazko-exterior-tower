@@ -1,6 +1,6 @@
 # Research and build standards audit
 
-**Review date:** December 8, 2026. **Scope:** the [0thernes research repository](https://github.com/0thernes/dales-zelazko-exterior-tower) and its supplied sources. Public draft and formal scholarly release are separate milestones. The [full owner-authored standard](../docs/build-standard.md) defines the checks for all 90 identifiers.
+**Review date:** December 8, 2026. **Scope:** the [0thernes research repository](https://github.com/0thernes/dales-zelazko-exterior-tower) and its supplied sources. This records the pre-push review of the initial public draft. Hosted verification after the push has its own [run history](https://github.com/0thernes/dales-zelazko-exterior-tower/actions). The [full owner-authored standard](../docs/build-standard.md) defines the checks for all 90 identifiers.
 
 ## Contents
 
@@ -45,6 +45,7 @@ A read-only GitHub search found this target in two 0thernes catalog mirrors. The
 ## Checks performed
 
 * Compared SHA-256 values using PowerShell `Get-FileHash` on all named inputs and both sets of standards. The value for the manuscript identifies the private input used by the auditors.
+* Fetched the author's public PDF attachment and independently hashed the 417,071 bytes. They match the supplied PDF exactly. [Author's public copy](https://github.com/user-attachments/files/36046512/dales-zelazko-disproof.pdf)
 * Checked the two action identities in the workflow against their GitHub release commits. The workflow specifies read-only repository access, an exact Python version and three operating systems. Hosted execution requires a push to a configured remote. [Checkout v7.0.1](https://github.com/actions/checkout/commit/3d3c42e5aac5ba805825da76410c181273ba90b1) · [setup-python v7.1.0](https://github.com/actions/setup-python/commit/6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
 * Parsed the actual YAML and inspected the operating-system matrix. Checked `tools/agent_context.py` with Ruff 0.17.6, corrected its reported spacing issue and reran Ruff successfully.
 * On Windows AMD64, CPython 3.12.10, reproduced the context in an empty temporary tree with brackets in its name and a working directory outside the tree. An absent output, an extra byte in the output and a change to the source each made `--check` exit 1. That mode preserved the modified output byte-for-byte. Regeneration restored exit 0 and reproduced SHA-256 `165ed5ab9fc3537ff222e5029dea0b8b75858ee98751f36855b40c394ef650f7` for the unmodified inputs. Replay the positive case with `python tools/agent_context.py --check`.
@@ -53,6 +54,7 @@ A read-only GitHub search found this target in two 0thernes catalog mirrors. The
 * Checked every diagonal value against word reversal and against simultaneous bit complementation. Both symmetries held for all 8,190 words. The Windows Python-only report also had identical SHA-256 `0f86705a7d95edf7c450a32107e98595c97f7b0117dea562c25d5ccbf7343181` under `PYTHONHASHSEED` values 0, 1, 2, 64 and 999983.
 * Derived parity-specific all-degree formulas for this model and compared every archived maximum and every computed coordinate by running `python tools/singlet_check.py` on Windows and Ubuntu WSL2. Each run agreed on all 8,190 coordinates and 12 maxima. [Proof and historical context](../research/singlet-windows.md) · [Comparison program](../tools/singlet_check.py)
 * Ran `py -3.12 -B tools/tensor_check.py` independently. It checked 5,460 complex coefficient pairs with ranks 2, 3, 5, 8, 13 and 21. These counts belong to a separate rotated-basis quotient.
+* Validated the citation file against the official Citation File Format 1.2.0 JSON schema using Python jsonschema with format checks. Its version 0.1.0 agrees with the changelog. Verified that all local file destinations in README, CLAIMS, NOTICE, AGENTS, llms.txt, the Cursor rule, the singlet note and this standards record exist. [Pinned CFF schema](https://github.com/citation-file-format/citation-file-format/blob/396f738fb025b1d8acdb02a56ffc923f95dc8999/schema.json)
 * Reviewed the finite-codimension proof algebraically. For $J=\mathrm{Jac}(A)$ with $A/J$ finite-dimensional, choose the semisimple decomposition $A/J=\bigoplus_i A/M_i$ with multiplicities. The natural maps $A\to A/J$ and $A^r\to A/J$ give a pullback. Its projections onto both free modules split. Thus $J\oplus A^r\cong A\oplus\bigoplus_i M_i$; finitely generated $M_i$ imply finitely generated $J$. Under the hypothesis on all maximal left ideals, this implication appears already in Dales and Żelazko, Lemma 2.8, and their Lemma 2.9 covers arbitrary finite-codimensional two-sided ideals. [Original paper, p. 9 of the preprint](https://arxiv.org/pdf/1209.3530#page=9)
 * Reviewed the analytic step independently. Open mapping gives pointwise coefficient lifts with a uniform sum-of-norms bound. Iterating that bound controls the norm of the quotient map by the finite-dimensional span of the short words. A nonzero quotient map onto a normed quotient has norm one. Hence a strict upper estimate below one forces that span to equal the whole algebra. This proof requires no bounded linear selection of lifts.
 * Rebuilt six deliberate faults in separate temporary copies and executed the verifier after each change. The files under review had SHA-256 `452d28a427eff1c9f9d10c61f7f9f3210767ec7e1a2e695f4bc9149bc5b99e10` (Python) and `67c649233a6adc542544d5252fa0084a0b21465e9c4d9c280f964cef871f0478` (Rust). In each copy the process exited 1 and its diagnostic identified the faulty invariant. Restore the source bytes before introducing the next change.
@@ -74,28 +76,28 @@ The last two changes were tested with `--rust`. The six selected faults assess t
 
 | ID | Disposition and evidence |
 |---|---|
-| A01 | Open pending a clean-clone test of the README commands, navigation and stated licence. |
+| A01 | README opens with the purpose, links the evidence and licence, and supplies finite and formal reproduction instructions. All 20 local destinations in the reviewed README resolved. Clean-clone testing follows the first commit. |
 | A02 | Public-repository recommendation. No badge has been verified for this audit. |
 | A03 | Open pending clean-environment execution of the complete README quickstart. |
 | A04 | Open pending concordance between every documented example, a documented rejection example and actual output. |
 | A05 | Open. The verifier has visible output. The acceptance test calls for reproducible demo media. |
-| A06 | Open. The supplied standard has its own licence. A project-wide licence must have a documented grant and appropriate scope. |
-| A07 | Open pending a changelog, version and matching release tag. |
+| A06 | `LICENSE` contains Apache 2.0. `NOTICE.md` specifies CC BY 4.0 for research prose, Apache 2.0 for original software and separate attribution for outside works. Both codes are in `CITATION.cff`. |
+| A07 | `CHANGELOG.md` records version 0.1.0. The prescribed Unreleased section and a matching release tag were not verified in this pre-push review. |
 | A08 | Open pending tag and version consistency across the release artifacts. |
 | A09 | Open pending a recorded clean-clone run and count of the finite checks. |
 | A10 | Open. The push workflow exists in `.github/workflows/ci.yml`; latest-commit success and remote settings require remote evidence. |
 | A11 | Open for a downloadable release with checksums and notes. |
-| A12 | Open pending post-build Git status of a fresh checkout. |
+| A12 | `.gitignore` covers bytecode, Lean objects, PDF side products and the local Rust executable. A post-build clean-checkout status remains a separate check. |
 | A13 | `.gitattributes` and `.editorconfig` specify LF and UTF-8 text. Index-wide line-ending check is required after the first commit. |
 | A14 | Open for a public contributing guide with tested commands. |
 | A15 | Open for a public code of conduct with a real contact method. |
 | A16 | Open for supported versions and a verified private security channel on the public repository. |
 | A17 | Open for a public support guide with verified links. |
 | A18 | Open for hosted issue forms and a finding-class dropdown. |
-| A19 | The public repository description identifies the mathematical scope. Verification of the topics and public metadata is recorded separately at publication. |
+| A19 | GitHub's repository API returned a matching description and five topics (banach-algebras, functional-analysis, joint-spectral-radius, lean4 and reproducible-research). |
 | A20 | Open. The project has a docs directory. The full standard additionally asks for architecture and navigation checks. |
 | A21 | Open for documenting any design decisions that materially affect the mathematical checks. |
-| A22 | Open pending validation of versioned citation metadata. |
+| A22 | Official CFF schema validation passed for `CITATION.cff`, version 0.1.0. This review used jsonschema directly rather than the cffconvert wrapper. |
 | A23 | Open pending verification of the project's commits and branch identity. |
 | A24 | Open pending full-history and tracked-file inspection. A release PDF and generated agent context are intentional artifacts worth identifying explicitly. |
 | A25 | Open. Three hosted operating systems are configured. No hosted matrix result is claimed in this review. |
@@ -104,8 +106,8 @@ The last two changes were tested with `--rust`. The six selected faults assess t
 | A28 | Outside scope for scripts run directly from a checkout. |
 | A29 | Open for the ongoing research program if a release roadmap is maintained. |
 | A30 | Open for inspection of the ten labels on the hosted issue tracker. |
-| A31 | Open. A direct command for each check is documented. The standard additionally asks for listing setup, test and reproduction recipes. |
-| A32 | Agent pointers, generated context, source and generator are present. Reproduction and corruption checks are recorded above. |
+| A31 | `Makefile` has working command definitions for finite verification and building the paper. The standard's separate setup, test and reproduce menu is open. |
+| A32 | The canonical file is under 32 KiB, all its commands ran, and all three pointers and the llms.txt destinations resolve. The generated context matches both sources and rejected deliberate corruption. |
 | A33 | Open pending verification that every configurable option and required input is documented. |
 | A34 | Outside scope for batch scripts without a service or persistent job. |
 | A35 | Public GitHub hosting provides a remote once the snapshot has been pushed. An additional mirror's recency requires separate verification. The project has no persistent application database. |
@@ -127,7 +129,7 @@ The last two changes were tested with `--rust`. The six selected faults assess t
 | B01 | Open pending complete clean-environment reproduction tied to a specific revision. |
 | B02 | Open. Python, Rust and the CI actions are pinned. The hosted runner images can change. |
 | B03 | Outside scope for deterministic finite arithmetic. A repeated-output test can still detect drift in archive files. |
-| B04 | Open pending reconciliation of every headline assertion with a status, method and evidence path in the claims ledger. |
+| B04 | `CLAIMS.md` lists C01–C10 with evidence and challenges, and identifies the scope of the Lean checks. We resolved all 15 local file links in the reviewed ledger. The full paper proofs continue to require mathematical review. |
 | B05 | Open pending per-claim mutation or falsification checks. A finite witness exercises a stated finite calculation only. |
 | B06 | Missing, changed and corrupted context inputs were tested. Open for the other documented input boundaries. |
 | B07 | Open for the per-fix mapping in a release changelog. |
@@ -164,7 +166,7 @@ The last two changes were tested with `--rust`. The six selected faults assess t
 | B38 | Outside scope for an unpublished working draft. A published attestation requires a real release. |
 | B39 | Input digests appear above. Open pending checks of all computational evidence files. |
 | B40 | Open until the final evidence is bound to a particular repository revision and reproduction command. |
-| B41 | Open until README limitations and changelog agree on the established and unresolved claims. |
+| B41 | README states the scope of the finite checks and the need for external review and priority research. The ledger distinguishes the formal disproof from paper proofs and finite witnesses. |
 | B42 | Open for explicit falsifiers and inspection instructions for every headline result. |
 | B43 | Open until the *new lab's* documented reproduction has been completed by a second machine. |
 | B44 | The report linked above supplies outside reproduction for the upstream target. The new lab needs its own outside reproduction. |
@@ -175,7 +177,7 @@ The last two changes were tested with `--rust`. The six selected faults assess t
 | Class | Finding | Disposition |
 |---|---|---|
 | Conflict | One conversation note recommends signing commits. The later, authored build standard explicitly prohibits signing requirements. | The workflow uses read-only permissions and informational checks without a signing requirement. |
-| Error | The source-note discussion of contrapositive disproof reverses the witness. | For an implication, a falsifying witness satisfies its hypothesis and falsifies its conclusion. The note supplies no evidence on the Banach-algebra conjecture. |
+| Issue | The source note uses “disproof by contrapositive” for exhibiting a true hypothesis and a false conclusion. | This is the direct counterexample criterion for an implication. We identify the exact quantified statement and witness in the referee report. |
 | Concern | A receipt can be taken as proving the working paper's entire prose or a global novelty claim. | Attach a scope and a source to each declaration, conditional proof, computation and priority statement. |
 | Issue | The initial context-generator import block triggered Ruff I001. | Corrected in the working tree and retested. |
 | Gap | This audit has no independent human review or reproduction of the new project. | Keep the local research draft's status explicit. |
