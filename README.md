@@ -33,7 +33,7 @@ The positive result extends on paper to every algebra with finite-dimensional se
 | Which positive classification and which radius inequalities did Lean verify? | [Definitions, source and replay](lean/README.md) |
 | How many consecutive bits look exactly fair in the unique measure of maximal entropy? | [Exact window laws and first correlation](research/local-marginals.md) |
 | Which published files can I verify against their tagged Git objects? | [File-by-file release index](audit/review-index.md) |
-| Which build and research standards were checked? | [Indexed campaign](audit/campaign/pass-0001.md) · [90-item disposition](audit/standards.md) · [Finite evidence](evidence/finite-models.json) |
+| Which build and research standards were checked? | [First indexed review](audit/campaign/pass-0001.md) · [Second indexed review](audit/campaign/pass-0002.md) · [90-item disposition](audit/standards.md) · [Finite evidence](evidence/finite-models.json) |
 | What can I reuse? | [Licensing and attribution](NOTICE.md) |
 
 ## Reproduce

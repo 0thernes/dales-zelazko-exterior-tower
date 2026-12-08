@@ -9,6 +9,11 @@ import tempfile
 from fractions import Fraction as F
 from pathlib import Path
 
+if __package__:
+    from .generated_output import write_generated_bytes
+else:
+    from generated_output import write_generated_bytes
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -217,7 +222,7 @@ def main():
         report["rust_agreement"] = check_rust(values)
     out = json.dumps(report, indent=2) + "\n"
     if args.output:
-        args.output.write_bytes(out.encode("utf-8"))
+        write_generated_bytes(args.output, out.encode("utf-8"))
     print(out, end="")
 
 
