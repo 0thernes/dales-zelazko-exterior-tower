@@ -36,6 +36,16 @@ python src/dimer_window.py --alphabet 2 --length 12
 
 The index calculator applies the proved range condition and reports an error for inputs outside that range. The certificate encodes a rigorously rounded residual. This preserves information that ordinary floating point loses near $1/\sqrt2$. The last command computes the full diagonal multiplicity distribution for the finite dimer model. Tests use direct tensor contraction as a second calculation. None of these commands expands the actual first exterior space.
 
+### Eshkol Fourier check
+
+The optional [Eshkol control](../tools/fourier_packets.esk) checks the strict first-stage determinant argument in Corollary 6 by exact arithmetic in cyclotomic rings. It tests all 1,016 choices of angle and packet size obtained from the dyadic orders 2 through 128 and the four packet sizes 2, 4, 8 and 16. Of these, 136 choices give orthogonal first and second Fourier packets. In all 136 the second and third parameters coincide, so the third packet prevents equality in Hadamard’s bound. An independent Python count using multiplicative orders of roots of unity returned 136.
+
+Run the source in a configured Eshkol environment with the command below. The expected output is 136. Both the JIT and a native x64 executable produced that output on Windows with Eshkol 1.3.6-evolve, LLVM 21.1.8, MSVC and Windows SDK libraries. The installed CUDA-flavor compiler also linked its CUDA runtime. The executed calculation uses integer arithmetic on the CPU.
+
+~~~sh
+eshkol-run -r tools/fourier_packets.esk
+~~~
+
 Build the generator paper with Tectonic 0.17.0 using the command below. The recorded PDF used the source-date epoch 1796716800.
 
 ~~~sh

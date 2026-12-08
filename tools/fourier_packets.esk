@@ -1,0 +1,49 @@
+;; Exact finite controls for the strict Hadamard inequality in Corollary 6.
+;; For a primitive N-th root with N a power of two, Phi_N(X) = X^(N/2)+1.
+;; Count coefficients of the Gram entry after reduction modulo Phi_N.
+
+(define (residue-count step order packet target)
+  (let walk ((index 0) (residue 0) (hits 0))
+    (if (= index packet)
+        hits
+        (walk (+ index 1) (modulo (+ residue step) order)
+              (+ hits (if (= residue target) 1 0))))))
+
+(define (zero-gram? first second order packet)
+  (let ((half (quotient order 2))
+        (step (modulo (+ order (- second first)) order)))
+    (let check ((i 0))
+      (if (= i half)
+          #t
+          (if (= (residue-count step order packet i)
+                 (residue-count step order packet (+ i half)))
+              (check (+ i 1))
+              #f)))))
+
+(define (angle-check first order packet)
+  (let* ((second (modulo (* first packet) order))
+         (third (modulo (* second packet) order))
+         (step (modulo (+ order (- second first)) order))
+         (first-pair (zero-gram? first second order packet))
+         (expected (and (> step 0) (= (modulo (* step packet) order) 0))))
+    (if (not (eq? first-pair expected))
+        (error "cyclotomic Gram entry disagrees with geometric sum")
+        (if first-pair
+            (if (and (= second third) (not (zero-gram? second third order packet)))
+                1
+                (error "three consecutive orthogonal packets"))
+            0))))
+
+(define (census order packet angle hits)
+  (if (> order 128)
+      hits
+      (if (> packet 16)
+          (census (* order 2) 2 0 hits)
+          (if (= angle order)
+              (census order (* packet 2) 0 hits)
+              (census order packet (+ angle 1)
+                      (+ hits (angle-check angle order packet)))))))
+
+(define strict-pairs (census 2 2 0 0))
+(display strict-pairs)
+(newline)
