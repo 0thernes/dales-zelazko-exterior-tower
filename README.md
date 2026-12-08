@@ -20,6 +20,8 @@ The positive result extends on paper to every algebra with finite-dimensional se
 
 **An affine tensor has a disk slightly larger than the unit disk.** In the printed tower its radius satisfies $1<R<\exp(2^{-523})$. Every rational phase eventually gives zero, and almost every phase has exponential decay. An uncountable set of irrational phases attains the positive growth rate. Its Hausdorff dimension is strictly below one. [Affine endpoint paper](papers/affine-endpoint/affine-endpoint.pdf) · [Proof and hypotheses](research/affine-endpoint.md)
 
+The submitted counterexample also passed **nanoda**, a separately implemented Rust kernel. It checked all 54,927 declarations in the exported proof dependency closure. Replacing the final theorem’s proof with an invalid reference made the same checker reject it. [Independent replay and reproduction](audit/nanoda.md) · [Recorded verdicts](evidence/nanoda-replay.txt)
+
 ## Index
 
 | Question | Where to look |

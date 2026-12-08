@@ -68,10 +68,10 @@ jobs:
         run: python -B tools/check_principal_ideals.py
       - name: Verify the complex tensor coefficients
         run: python tools/tensor_check.py
-      - name: Verify the affine Fourier Gram and endpoint controls
-        run: |
-          python -B tools/check_affine_gram.py
-          python -B tools/check_affine_endpoint.py
+      - name: Verify the affine Fourier Gram bounds
+        run: python -B tools/check_affine_gram.py
+      - name: Verify the affine endpoint controls
+        run: python -B tools/check_affine_endpoint.py
       - name: Install the Rust toolchain used for the window census
         run: rustup toolchain install 1.94.1 --profile minimal
       - name: Recompute the finite witnesses with both implementations

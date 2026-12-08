@@ -19,7 +19,7 @@
 | C15 | Among all $d$-by-$d$ coefficient pairs, the largest nilpotence index of the tower matrix pencil is $4dB-1$ for every $2d\le k_1$. Integer matrices attain it. | [Theorem and two-block witness](papers/lamplighter/lamplighter.pdf) · [Detailed construction](research/matrix-pencil-indices.md). Check alternation across the marked first and final bits. The endpoint $d=2^{511}$ uses the generic spanning theorem of Klep and Špenko. |
 | C16 | With all maximal left ideals principal, having fewer than continuum many such ideals forces a finite product of commutative truncated polynomial algebras. | [Corollary 7.3](paper/tower.tex). Compare annihilators of distinct lines in a simple Banach module; $M_2(\mathbb C)$ attains the threshold. |
 
-The original Lean declaration proves C01 and the additional formalization proves C11. The other claims have the specific evidence listed above. Historical priority and external peer review of the additional deductions are unverified.
+The original Lean declaration proves C01. The independent Rust kernel nanoda accepted its exported dependency closure and rejected a deliberately corrupted final proof reference. The additional formalization proves C11. The other claims have the specific evidence listed above. Historical priority and external peer review of the additional deductions are unverified. [Nanoda replay](audit/nanoda.md)
 
 The [generator and operator claim ledger](research/generator-index.md) covers determinant covariance, bounded substitutions, sharp word indices, the maximizing measure on the support shift and essential multiplication norms. Each entry names its proof and a way to challenge it.
 

@@ -1,0 +1,45 @@
+Independent Rust kernel replay of OMA.disproof, 2026-12-08
+Upstream proof SHA-256 9a4834d84035cb00e18e35f12781f89c625d6307db653dfd985d4901d33c99dd
+Upstream statement SHA-256 4c93c815550614cafe139a02ba4c0b1849dd639af2ad44fb1d535c3ee276b498
+Submitted.olean SHA-256 ead255aa010d8622512bd3314d2421d6ba55ba385a29421a89a21c28f77469b8
+Mathlib commit 0df444a360eaa60ab8c11dca51a86af692955474
+Lean 4.33.1 commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+Lean4Export 4.33.0 tag commit 15f6055e299ad5b89345e533cc2192f4cc00f659, built using Lean 4.33.1
+Linux exporter binary SHA-256 805ab4cc6a88dcef109644d201c3142261f524aecaf58b04913a9f029e21e9b5
+Export command: lean4export Submitted -- OMA.disproof
+Format version 3.1.0; 395793184 bytes; 7371181 NDJSON records
+Export SHA-256 7b4d06ff3fad3e0c61db4ce98becdc6ef4a43ebafc403e95251338f6cfc0dc34
+Final record's resolved theorem name OMA.disproof; type index 3742482; proof-value index 6974628
+Exported axiom records: propext, Quot.sound, Classical.choice
+Nanoda 0.4.33 commit 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+Cargo.lock SHA-256 b7ab96d0e0a1929040883e74fb0fb9fb4072b3dc4bda8c214e95a0975a538ad2
+Native Windows Rust 1.94.1 e408947bf; Cargo 1.94.1 29ea6fb6a; release build with --locked
+Windows checker binary SHA-256 86de5bbb9540cef3f2fe10eda11df59a790144e81609a0566fe9cf10ea0d4ce8
+Two workers; unpermitted axiom hard error; Nat and String extensions enabled
+Pretty print selected declaration and axioms to stdout; print success message enabled
+Allowed axioms: propext, Classical.choice, Quot.sound
+Memory limit: 4294967296 bytes
+
+Checker stdout, followed by measured run status:
+theorem OMA.disproof :
+  Not
+    (forall (A : Type 0) [inst._@.Submitted.830912389._hygCtx._hyg.64 : NormedRing A]
+      [inst._@.Submitted.830912389._hygCtx._hyg.67 : NormedAlgebra Complex A]
+      [inst._@.Submitted.830912389._hygCtx._hyg.73 : CompleteSpace A],
+    (forall (M : Ideal A), Ideal.IsMaximal M → Ideal.FG M) → Module.Finite Complex A) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 54927 declarations with no errors
+native nanoda exited 0; wall seconds 35.126; peak process commit 536530944 bytes
+
+Negative control changed the final proof-value index from 6974628 to 3742482 (the declared proposition).
+Control export SHA-256 ff24d325193ff355bd5a19f97444747f922ee9031aa12d333361e557a74be51c
+The same binary and checker settings rejected the modified proof value.
+Checker diagnostic: assertion failed: self.def_eq(u, v)
+Exit code 101; wall seconds 32.374; peak process commit 536178688 bytes

@@ -2,6 +2,8 @@
 
 ## 0.2.0 — December 8, 2026
 
+An independent Rust kernel checked the original disproof and rejected a corrupted proof reference. Three indexed repository reviews are available. The third found and corrected determinant arithmetic, a Fourier character validation error, and hosted failure reporting. [Independent kernel record](audit/nanoda.md) · [Third indexed review](audit/campaign/pass-0003-3e13632.md)
+
 The positive classification now covers every finite-dimensional semisimple quotient. A cardinality corollary treats algebras with fewer than continuum many principal maximal left ideals. The matrix-pencil theorem gives sharp nilpotence indices through half the first wedge order. Proved the affine tensor disk has radius strictly larger than one and that Haar-typical Fourier phases decay. [Endpoint paper](papers/affine-endpoint/affine-endpoint.pdf)
 
 Bounded the loss in the first-stage affine Gram determinant, repaired the depth-zero tree coordinate, clarified the range of compact substitutions and tested a 4,300-digit word-index input. [Matrix-pencil proof](research/matrix-pencil-indices.md) · [Gram bound](research/affine-gram.md) · [Indexed review](audit/campaign/pass-0001.md)
