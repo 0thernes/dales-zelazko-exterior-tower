@@ -102,7 +102,7 @@ The last two changes were tested with `--rust`. The six selected faults assess t
 | A19 | GitHub's repository API returned a matching description and five topics (banach-algebras, functional-analysis, joint-spectral-radius, lean4 and reproducible-research). |
 | A20 | Open. The project has a docs directory. The full standard additionally asks for architecture and navigation checks. |
 | A21 | Open for documenting any design decisions that materially affect the mathematical checks. |
-| A22 | Official CFF schema validation passed for `CITATION.cff`, version 0.1.0. This review used jsonschema directly rather than the cffconvert wrapper. |
+| A22 | At the 0.1.0 release, official CFF schema validation passed for `CITATION.cff`. This review used jsonschema directly rather than the cffconvert wrapper. |
 | A23 | The first two public commits on main attribute the work to 0thernes. GitHub maps commit `2dc628d` to the 0thernes account. [Revision](https://github.com/0thernes/dales-zelazko-exterior-tower/commit/2dc628dcd4408ca6f0739f6d39031c7a97fcd74a) |
 | A24 | Open pending full-history and tracked-file inspection. A release PDF and generated agent context are intentional artifacts worth identifying explicitly. |
 | A25 | At `2dc628d`, GitHub Actions returned success separately for Ubuntu 24.04, macOS and Windows. All three ran the Rust-backed golden-file comparison. The initial Ubuntu image failure and its correction are recorded. [Run evidence](hardening.md) |
@@ -134,7 +134,7 @@ The last two changes were tested with `--rust`. The six selected faults assess t
 | B01 | At `43b2699` a fresh clone reproduced the finite report and rebuilt the six-page PDF with Tectonic 0.17.0 and the fixed timestamp, matching the archived SHA-256. [Reproduction record](hardening.md) |
 | B02 | Open. Python, Rust and the CI actions are pinned. The hosted runner images can change. |
 | B03 | Five Python hash seeds reproduced byte-identical Python-only output. Fixing `SOURCE_DATE_EPOCH=1796688000` also reproduced the original public paper PDF. [Clean restore](hardening.md) |
-| B04 | `CLAIMS.md` lists C01–C10 with evidence and challenges, and identifies the scope of the Lean checks. We resolved all 15 local file links in the reviewed ledger. The full paper proofs continue to require mathematical review. |
+| B04 | The 0.1.0 revision of `CLAIMS.md` lists C01–C10 with evidence and challenges, and identifies the scope of the Lean checks. We resolved all 15 local file links in the reviewed ledger. The full paper proofs continue to require mathematical review. |
 | B05 | Open pending per-claim mutation or falsification checks. A finite witness exercises a stated finite calculation only. |
 | B06 | Missing, changed and corrupted context inputs were tested. Open for the other documented input boundaries. |
 | B07 | Open for the per-fix mapping in a release changelog. |
@@ -186,4 +186,4 @@ The last two changes were tested with `--rust`. The six selected faults assess t
 | Concern | A receipt can be taken as proving the working paper's entire prose or a global novelty claim. | Attach a scope and a source to each declaration, conditional proof, computation and priority statement. |
 | Issue | The initial context-generator import block triggered Ruff I001. | Corrected in the working tree and retested. |
 | Gap | This audit has no independent human review or reproduction of the new project. | Keep the local research draft's status explicit. |
-| Gap | Three cycles of 1,000 full-repository hardening reviews require evidence for 3,000 separate comprehensive passes. | The [first](campaign/pass-0001.md) and [second](campaign/pass-0002.md) reviews cover 70 frozen paths. The [third](campaign/pass-0003-3e13632.md) covers 91. The [fourth](campaign/pass-0004-e305c1e.md) covers all 100 files of the affine endpoint revision. At that checkpoint 2,996 passes remain. Test cases and asset comparisons contribute evidence within each review. |
+| Gap | Three cycles of 1,000 full-repository hardening reviews require evidence for 3,000 separate comprehensive passes. | The [first](campaign/pass-0001.md) and [second](campaign/pass-0002.md) reviews cover 70 frozen paths. The [third](campaign/pass-0003-3e13632.md) covers 91. The [fourth](campaign/pass-0004-e305c1e.md) covers all 100 files of the affine endpoint revision. The [fifth](campaign/pass-0005-f770065.md) covers 113 files and leaves 2,995 passes. Test cases and asset comparisons contribute evidence within each review. |

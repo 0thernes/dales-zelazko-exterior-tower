@@ -11,13 +11,13 @@ from fractions import Fraction
 from pathlib import Path
 from unittest.mock import patch
 
-
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "tools"))
 
-import decimal_output
 from check_affine_endpoint import haar_square
+
+import decimal_output
 
 
 class AuditRegressions(unittest.TestCase):
@@ -64,15 +64,15 @@ class AuditRegressions(unittest.TestCase):
                     raise AssertionError("first digit-limit scope did not finish")
                 return str(value)
 
-        with patch.object(decimal_output, "_limit_lock", ObservedLock(), create=True):
-            with ThreadPoolExecutor(max_workers=1) as pool:
-                try:
-                    with decimal_output.computed_integer_output([10**900]):
-                        result = pool.submit(write_large_integer)
-                        self.assertTrue(competing.wait(10), "worker never attempted its scope")
-                finally:
-                    first_exited.set()
-                self.assertEqual(result.result(timeout=10), "1" + "0" * 1600)
+        guard = patch.object(decimal_output, "_limit_lock", ObservedLock(), create=True)
+        with guard, ThreadPoolExecutor(max_workers=1) as pool:
+            try:
+                with decimal_output.computed_integer_output([10**900]):
+                    result = pool.submit(write_large_integer)
+                    self.assertTrue(competing.wait(10), "worker never attempted its scope")
+            finally:
+                first_exited.set()
+            self.assertEqual(result.result(timeout=10), "1" + "0" * 1600)
         self.assertEqual(sys.get_int_max_str_digits(), 640)
 
     def test_nanoda_cli_writes_unicode_as_utf8_on_a_redirected_stream(self):
@@ -100,12 +100,13 @@ class AuditRegressions(unittest.TestCase):
         result = subprocess.run(
             [sys.executable, "-B", "-c", probe, str(script)],
             capture_output=True,
+            check=False,
             env={**os.environ, "PYTHONIOENCODING": "cp1252:strict"},
             timeout=30,
         )
         self.assertEqual(result.returncode, 0, result.stderr.decode("utf-8", errors="replace"))
         self.assertIn(b"--negative-control", result.stdout)
-        self.assertTrue(result.stdout.endswith("∀ x ∈ ℕ".encode("utf-8")))
+        self.assertTrue(result.stdout.endswith("∀ x ∈ ℕ".encode()))
 
 
 if __name__ == "__main__":
