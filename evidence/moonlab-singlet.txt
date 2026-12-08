@@ -1,0 +1,63 @@
+Moonlab CPU control of the adjacent-singlet projection formula
+Local replay on 2026-12-08, Windows 11 build 29704, x86-64
+
+The checker prepares 54 state vectors over the two possible alignments of
+adjacent singlets at lengths 1 through 12. In each alignment the free endpoint
+qubits range over all binary assignments. Moonlab applies Hadamard, CNOT, X
+and Z gates to a CPU state vector initialized at zero. A separate two-qubit
+control checks the resulting signed singlet up to global phase.
+
+NumPy computes an orthonormal basis for the joint column span by SVD. For each
+binary word the sum of squared basis amplitudes is the corresponding diagonal
+entry of the orthogonal projector. The comparison value comes from the
+repository's rational formula, converted to double for subtraction. Both the
+absolute singular-value cutoff and the maximum permitted coordinate error
+are 1e-12. The checker uses every coordinate at each displayed length.
+
+Environment and inputs
+
+  Python 3.12.10 (0cc8128), MSC v.1943, 64-bit AMD64
+  NumPy 2.5.4, scipy-openblas 0.3.34.106.0, OMP_NUM_THREADS=1
+  Moonlab source checkout https://github.com/tsotchke/moonlab
+  Checkout commit 962a02a4b222dfb9188524662fe4ad7f95a886ff
+  CPU ABI headers src/quantum/state.h and src/quantum/gates.h
+  Local MinGW libquantumsim.dll, 1953695 bytes
+  SHA-256 b7c52ee784d908bcc3f37f89be38a5e87e1cbee4a0e7fbcdaf2cce192d4d492b
+  libgcc_s_seh-1.dll SHA-256 f99974d8d68fdd83c147afa6e595746eeb431acaf45e77d5745a36b57d61c3e8
+  libgomp-1.dll SHA-256 fe180ff7a87aa4eeb6c53ae521515c698ae96409f83b5a79263b13909988709a
+  libwinpthread-1.dll SHA-256 7ae0b6173a24f208295d4b9a897806ac4ff712bdfdf7af77d59b3e7098780bc1
+  Formula tools/singlet_check.py, Git blob ad106eb2b20ea06c9c0f43825b4540d3a9344932
+
+The named checkout had clean ABI headers. The binary was already present in
+the local build directory and is untracked there. Its digest identifies the
+tested binary. Its correspondence with a fresh build from that commit remains
+unverified. The native library and NumPy are optional external dependencies.
+
+Repeat from the repository root on Windows. Set MOONLAB_LIB to the compatible
+CPU library and MINGW_BIN to its runtime DLL directory before running.
+
+  $env:OMP_NUM_THREADS = '1'
+  py -3.12 -B tools/check_moonlab_singlet.py $env:MOONLAB_LIB --dll-dir $env:MINGW_BIN
+
+Observed standard output with exit status 0
+
+length columns rank max_abs_error
+1 4 2 0
+2 5 4 0
+3 4 4 4.4408920985006262e-16
+4 5 5 3.3306690738754696e-16
+5 4 4 5.5511151231257827e-17
+6 5 5 5.5511151231257827e-17
+7 4 4 1.1102230246251565e-16
+8 5 5 5.5511151231257827e-17
+9 4 4 5.5511151231257827e-17
+10 5 5 4.163336342344337e-17
+11 4 4 2.7755575615628914e-17
+12 5 5 1.3877787807814457e-17
+8190 coordinates, maximum absolute error 4.4408920985006262e-16
+
+In an additional diagnostic process, replacing the Z gate by the identity
+made the signed two-qubit overlap control reject the positive Bell state.
+The state preparation and SVD provide a floating-point check of the finite
+projection formula. The infinite-dimensional conjecture and the proof for
+arbitrary lengths require separate mathematical arguments.

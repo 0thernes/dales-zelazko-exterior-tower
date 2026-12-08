@@ -169,27 +169,23 @@ def phase_cycle():
     return {"word_phase_cases": cases, "strict_inequalities": strict}
 
 
+def run_rust_oracle(name, directory):
+    import os
+
+    binary = Path(directory) / (name + (".exe" if os.name == "nt" else ""))
+    subprocess.run(
+        ["rustc", "--edition=2021", "-O", "-C", "overflow-checks=yes",
+         str(ROOT / "tools" / (name + ".rs")), "-o", str(binary)],
+        check=True,
+    )
+    return subprocess.run([str(binary)], check=True, capture_output=True, text=True)
+
+
 def check_rust(values):
     with tempfile.TemporaryDirectory() as tmp:
-        import os
-
-        binary = Path(tmp) / ("window.exe" if os.name == "nt" else "window")
-        subprocess.run(
-            [
-                "rustc",
-                "--edition=2021",
-                "-O",
-                "-C",
-                "overflow-checks=yes",
-                str(ROOT / "tools/window.rs"),
-                "-o",
-                str(binary),
-            ],
-            check=True,
-        )
-        result = subprocess.run(
-            [str(binary)], check=True, capture_output=True, text=True
-        )
+        result = run_rust_oracle("window", tmp)
+        boundary = run_rust_oracle("second_stage", tmp)
+        require("383 covers all 192 offsets." in boundary.stdout, "incomplete Rust stage-two check")
     seen = set()
     for line in result.stdout.splitlines():
         n, w, a, b = map(int, line.split())
