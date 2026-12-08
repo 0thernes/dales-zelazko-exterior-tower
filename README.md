@@ -36,7 +36,7 @@ The submitted counterexample also passed **nanoda**, a separately implemented Ru
 | How long can a matrix pencil survive before its first zero power? | [Sharp index and explicit witness](research/matrix-pencil-indices.md) · [Paper](papers/lamplighter/lamplighter.pdf) |
 | Which positive classification and which radius inequalities did Lean verify? | [Definitions, source and replay](lean/README.md) |
 | How many consecutive bits look exactly fair in the unique measure of maximal entropy? | [Exact window laws and first correlation](research/local-marginals.md) |
-| Which published files can I verify against their tagged Git objects? | [File-by-file release index](audit/review-index.md) |
+| Which published files can I verify against their tagged Git objects? | [0.2.0 release verification](audit/release-0.2.0.md) · [0.1.0 file-by-file index](audit/review-index.md) |
 | Which build and research standards were checked? | [Review 1](audit/campaign/pass-0001.md) · [Review 2](audit/campaign/pass-0002.md) · [Review 3](audit/campaign/pass-0003-3e13632.md) · [90-item disposition](audit/standards.md) |
 | What can I reuse? | [Licensing and attribution](NOTICE.md) |
 
