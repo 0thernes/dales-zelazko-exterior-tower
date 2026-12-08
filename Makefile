@@ -1,5 +1,6 @@
 .PHONY: verify paper
 verify:
+	python -B -m unittest discover -s tests -v
 	python tools/agent_context.py --check
 	python tools/verify.py --rust
 	python tools/singlet_check.py
@@ -7,3 +8,4 @@ verify:
 
 paper:
 	tectonic paper/tower.tex
+	tectonic -X compile papers/generator-changes/generator-changes.tex

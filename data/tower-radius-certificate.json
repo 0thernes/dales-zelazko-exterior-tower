@@ -1,0 +1,13 @@
+{
+  "quantity": "k_1 (1 - 4 L_1 log(sqrt(2) rho))",
+  "assumptions": "PDF stage parameters; every admissible continuation",
+  "first_multiplier": 128,
+  "k_1_power_of_two": 512,
+  "L_1_over_k_1": 1024,
+  "taylor_order": 3,
+  "denominator_power_of_two": 64,
+  "interval_numerators": [
+    12297829382473034410,
+    12297829382473034411
+  ]
+}

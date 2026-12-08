@@ -21,6 +21,7 @@ The numerical bound uses the explicit multiplier rule on manuscript page 3. Our 
 | Where does the PDF's argument fail? What is the spectrum of the operator-valued witness? | [Eight-page referee report](audit/referee.md) |
 | How fast does the polynomial algebra grow? Why are all positive-degree polynomial matrices nilpotent? | [Growth and finite-codimension proofs](research/positive.md) |
 | Can we compute the finite window projections analytically? | [Singlet model, every degree](research/singlet-windows.md) |
+| What does a change of the two generators do to their radius? Which substitutions are bounded? | [Generator-change paper](papers/generator-changes/generator-changes.pdf) · [Proofs, word indices and exact checks](research/generator-index.md) |
 | Which part of our radius estimate does Lean verify? | [Finite-phase recurrence and replay](lean/README.md) |
 | Which build and research standards were checked? | [90-item disposition](audit/standards.md) · [Finite evidence](evidence/finite-models.json) |
 | What can I reuse? | [Licensing and attribution](NOTICE.md) |
@@ -34,6 +35,7 @@ python tools/verify.py
 python tools/verify.py --rust
 python tools/singlet_check.py
 python tools/tensor_check.py
+python -B -m unittest discover -s tests -v
 python tools/agent_context.py --check
 ```
 

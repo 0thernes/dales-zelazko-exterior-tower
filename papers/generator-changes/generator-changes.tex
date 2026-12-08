@@ -1,0 +1,297 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[unicode,colorlinks=true,urlcolor=blue!50!black,linkcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Var}{Var}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\radj}{\rho}
+\title{Determinant covariance of the joint spectral radius\\in a binary exterior tower}
+\author{0thernes research workspace\\ \small AI-assisted working paper}
+\date{December 8, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the binary exterior tower in the Gadikian--Astra--Neon--Hydrogen
+Dales--\.Zelazko submission, we determine how a linear change of the two
+generators affects their joint spectral radius. A matrix \(T\) multiplies
+the radius by \(\sqrt{|\det T|}\). In particular, an arbitrarily large shear
+preserves the radius. A nonunitary shear nevertheless gives an unbounded
+substitution on the completed algebra. We classify all bounded homogeneous
+linear substitutions. The proof uses concentration of the Hamming weights of
+an exterior basis and decay of dimension per tensor letter. We also derive
+the original pair's exact radius as an infinite product. The results concern
+the Hilbert-fiber norm with a subexponential degree weight.
+\end{abstract}
+\tableofcontents
+
+\section{The mathematical question}
+Let \(x_0,x_1\) be the generators of the weighted graded algebra in the
+December 8 counterexample manuscript~\cite{tower} for the original
+conjecture of Dales and \.Zelazko~\cite{dz}. The question of this note
+is what happens to mixed products under substitution
+\(y_i=\sum_{a=0}^1 T_{ai}x_a\), \(T\in M_2(\C)\).
+For a finite family \(F\) in a normed algebra, use the joint radius
+\[
+ \radj(F)=\lim_{n\to\infty}\max_{z_i\in F}\|z_1\cdots z_n\|^{1/n}.
+\]
+The limit exists by submultiplicativity. Zero spectral radius for every
+single element of the radical is compatible with positive joint radius
+for a pair in that construction. Shul'man posed the corresponding
+finite-quasinilpotence question~\cite{shulman}. Here the pair's radius responds only to the
+absolute determinant of the substitution.
+
+\paragraph{Attribution and verification.}
+The construction, radicality proof, and disproof of the unrestricted conjecture
+are the work of the submitting collaboration~\cite{tower}. A local Lean replay
+of their artifact checks the formal negative result. The propositions in this
+note have mathematical proofs below. The accompanying Lean file
+\texttt{Balance.lean} checks the scalar optimization and limit squeeze under
+their stated hypotheses. The laboratory's exact finite experiments exercise
+the combinatorial identities. A formal derivation of determinant covariance
+from the tower definitions and independent peer review remain open.
+
+\section{Construction and two structural facts}
+Write \(V=\C^2\) with orthonormal letter basis \(e_0,e_1\). Start with
+\(L_0=1,\ E_0=V,\ q_0=2\). At stage \(j\ge1\), abbreviate
+\(q=q_{j-1}\), \(L=L_{j-1}\), and use the manuscript's parameters
+\[
+ r=8m_j,\quad k=q^{4m_j},\quad B=rL,\quad L_j=kB,\qquad
+ E_j=\bigwedge\nolimits^k(E_{j-1}^{\otimes r}),\quad
+ q_j=\binom{k^2}{k}.
+\]
+Here \(m_j\) satisfies the manuscript's size requirements, and wedge powers
+are the alternating subspaces of the Hilbert tensor powers. We write \(k_j\)
+for the value of \(k\) at stage \(j\). For fixed \(j\), let \(H_n^{[j]}\)
+be the span of all length-\(n\) windows obtained by arbitrary prefix and
+suffix contractions of aligned powers of \(E_j\). Put
+\(H_n=\bigcap_j H_n^{[j]}\), \(P_n=P_{H_n}\). The algebraic product
+in degrees \(a,b\) sends \(u,v\) to \(P_{a+b}(u\otimes v)\). The
+Banach algebra \(A_g\) has norm \(\sum_n e^{g(n)}\|a_n\|_2\) with
+\(g(n)=o(n)\), and \(x_i=P_1 e_i\). Nonzero fibers and the inclusion
+\(H_{a+b}\subset H_a\otimes H_b\) give
+\(x_{i_1}\cdots x_{i_n}=P_ne_{i_1\cdots i_n}\).
+
+\begin{lemma}\label{l:structure}
+For every \(j\), \(E_j\subset H_{L_j}\).
+Moreover \(h_j=(\log q_j)/L_j\to0\).
+\end{lemma}
+\begin{proof}
+Every basis vector of the packet space \(E_j^{\otimes r_{j+1}}\) is a first
+slot of an alternating tensor, after contracting its other slots against
+the duals of distinct basis vectors. Such vectors exist since the packet
+dimension is \(k_{j+1}^2\). Further suffix contractions recover \(E_j\).
+Iteration gives this prefix-slice inclusion at every later stage. Earlier
+stages contain \(E_j\) inside aligned tensor powers. For the second claim,
+\(\binom{k^2}{k}\le(ek)^k\) gives
+\(h_j\le h_{j-1}/2+1/B\). The bounded sequence \(0\le h_j\le\log2\)
+therefore has limit superior zero since \(B\to\infty\).
+\end{proof}
+
+\section{Balanced words from sampling without replacement}
+For a binary word \(w\) write \(b(w)=\#\{i:w_i=1\}-|w|/2\).
+Build the orthonormal basis \(\mathcal B_j\) of \(E_j\) recursively by
+taking unit wedges of \(k\) distinct packet basis vectors. Every coordinate
+word in one such basis vector has the same imbalance, denoted by \(b(v)\):
+packet concatenation adds imbalances and permutation preserves the sum.
+
+\begin{lemma}\label{l:balance}
+For \(v\) uniform on \(\mathcal B_j\), let \(Z_j=b(v)\). Then
+\[
+ \E e^{tZ_j}\le(\cosh(t/2))^{L_j}\le e^{L_jt^2/8},\qquad
+ \frac{\Var Z_j}{L_j}=\frac14\prod_{a=1}^j\frac{k_a}{k_a+1}.
+\]
+If \(\Delta_n=\max\{|b(w)|:P_ne_w\ne0\}\), then
+\(\Delta_n/n\to0\) and \(\sup_n\Delta_n=\infty\).
+\end{lemma}
+\begin{proof}
+The imbalance of a uniform packet basis vector is the sum of \(r\)
+independent copies of \(Z_{j-1}\). Its mean is zero. A uniform wedge basis
+vector then selects \(k\) of the \(D=k^2\) packet labels without replacement.
+For positive numbers \(a_1,\ldots,a_D\), Maclaurin's inequality gives
+\[
+ \binom Dk^{-1}\sum_{|S|=k}\prod_{i\in S}a_i
+ \ \le\ \left(D^{-1}\sum_i a_i\right)^k.
+\]
+Apply it to \(a_i=e^{t b(i)}\) and iterate to stage zero, where the
+moment generating function is \(\cosh(t/2)\). Integrating
+\(\tanh u\le u\) for \(u\ge0\) gives the exponential bound. For variance,
+two distinct uniform draws without replacement from a centered population
+of variance \(s^2\) have covariance \(-s^2/(D-1)\). This comparison between
+sampling schemes is classical~\cite{sampling}. The selected sum has
+variance \(ks^2(D-k)/(D-1)\). Substitute \(s^2=r\Var Z_{j-1}\) and
+\((D-k)/(D-1)=k/(k+1)\).
+
+Write \(M_j=\max_{v\in\mathcal B_j}|b(v)|\). For any \(t>0\), the
+atom realizing this maximum gives \(e^{tM_j}\le q_j e^{L_jt^2/8}\)
+using the appropriate sign of \(t\). Minimization yields
+\(M_j/L_j\le\sqrt{h_j/2}\).
+A supported length-\(n\) coordinate word in \(H_n\subset H_n^{[j]}\)
+occurs in a coordinate of some stage-\(j\) slice: a nonzero inner product
+with the span is nonzero on at least one spanning vector. Its complete
+aligned blocks contribute at most \(nM_j/L_j\) to absolute imbalance.
+The two partial ends contribute at most \(L_j\). Thus
+\(\limsup_n\Delta_n/n\le M_j/L_j\), which tends to zero by
+Lemma~\ref{l:structure}. Conversely \(\Var Z_j\ge L_j 2^{-j}/4\)
+diverges since \(L_j/L_{j-1}\ge 4\) here. Lemma~\ref{l:structure}
+puts each extremal basis vector in \(H_{L_j}\), so
+\(\Delta_{L_j}\ge M_j\ge\sqrt{\Var Z_j}\).
+\end{proof}
+
+\section{Change of generators and bounded substitutions}
+\begin{theorem}\label{t:det}
+For \(T\in M_2(\C)\) and \(y_i=\sum_aT_{ai}x_a\),
+\[
+ \boxed{\ \radj(\{y_0,y_1\})=\sqrt{|\det T|}\,\radj(\{x_0,x_1\}).\ }
+\]
+Substitution defines a graded endomorphism \(S_T\) of the algebraic core.
+Its bounded extensions to \(A_g\) are classified as follows.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Matrix & Operator on \(A_g\)\\\midrule
+\(\rank T\le1\) & finite rank\\
+\(0<|\det T|<1\) & compact, infinite rank\\
+\(T\) unitary & isometric automorphism\\
+\(|\det T|=1,\ T\) nonunitary, or \(|\det T|>1\) & unbounded on the core\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}
+Each \(E_j\) is invariant under \(U^{\otimes L_j}\) for every unitary
+\(U\) on \(V\): induction follows by tensoring and alternating. Slicing
+commutes with simultaneous unitary action if the exterior functionals
+are transformed too. Thus every \(H_n\) reduces \(U^{\otimes n}\).
+In particular the diagonal unitaries split \(H_n\) into Hamming weight
+sectors, by integrating individual characters over the circle. A positive
+diagonal tensor power acts by a scalar on each such sector and commutes
+with \(P_n\). Singular value decomposition now shows that \(P_n\)
+commutes with \(T^{\otimes n}\) for every \(T\), including singular ones.
+Consequently \(S_T\) acts on \(H_n\) as \(T_n=T^{\otimes n}|_{H_n}\)
+and respects multiplication.
+
+For invertible \(T\) let its singular values be \(s_1\ge s_2>0\),
+put \(d=\sqrt{s_1s_2}\), \(c=s_1/s_2\). The flip of the two letters
+preserves \(H_n\), so both extreme sectors occur. Unitary factors act
+isometrically, and the exact extreme singular values of \(T_n\) are
+\[
+   d^n c^{-\Delta_n},\qquad d^n c^{\Delta_n}.
+\]
+These bound the change in norm of \emph{each} nonzero \(P_ne_w\). Taking
+maxima and \(n\)-th roots proves the radius formula by Lemma~\ref{l:balance}.
+If \(T\) has rank at most one, its diagonal singular-value form kills every
+sector except possibly an all-equal word. For large \(n\) both such sectors
+are absent, again by Lemma~\ref{l:balance}. This gives radius zero and
+finite rank on the whole graded sum.
+
+The norm of a block diagonal operator on the weighted \(\ell^1\) sum is
+the supremum of its block norms. If \(d<1\), the block norms tend to zero,
+and finite-rank truncations converge in operator norm. If \(0<d<1\),
+every \(T_n\) is invertible on the nonzero fiber \(H_n\), proving infinite
+rank. If \(d>1\), the block norms
+diverge. If \(d=1<c\), they are unbounded along a subsequence by the last
+assertion of Lemma~\ref{l:balance}. Finally, for unitary \(T\) both \(T\)
+and \(T^{-1}\) act isometrically in every degree.
+\end{proof}
+
+\paragraph{Example.}
+The pair \((x_0,tx_0+x_1)\) has the original radius for every
+\(t\in\C\). For \(t\ne0\) its substitution is unbounded. By contrast,
+the two scalar multiples \(s x_0,s x_1\) give a compact substitution
+when \(0<|s|<1\), with joint radius \(|s|\radj(\{x_0,x_1\})\).
+The classification concerns homogeneous linear generator changes.
+An arbitrary automorphism may act nonlinearly on the generators.
+
+\section{Exact radius of the original pair}
+\begin{theorem}\label{t:radius}
+In the Hilbert-fiber norm,
+\[
+ \log\radj(\{x_0,x_1\})
+       =-\frac12\sum_{j\ge1}\frac{\log(k_j!)}{L_j}.
+\]
+In particular \(2^{-1/2}<\radj(\{x_0,x_1\})<1\). The same formula holds
+after omitting the subexponential scalar weight \(e^{g(n)}\).
+\end{theorem}
+\begin{proof}
+At each stage the wedge basis has disjoint coordinate supports of a
+common size \(s_j\), on which coefficients have equal modulus. Indeed,
+the packet labels are read uniquely by splitting into previous blocks.
+Alternation permits exactly \(k!\) different orders of the distinct packet
+labels. Hence \(s_0=1,\ s_j=k_j!s_{j-1}^{r_j k_j}\). The maximum
+coordinate projection norm on \(E_j\) is \(\alpha_j=s_j^{-1/2}\).
+Put \(b_n=\max_w\|P_ne_w\|_2\). Submultiplicativity gives a limit of
+\(b_n^{1/n}\); by Lemma~\ref{l:structure}, \(b_{L_j}\ge\alpha_j\).
+The decreasing \(\alpha_j^{1/L_j}\) thus give the required lower limit.
+
+For the upper bound fix \(j\), set \(L=L_j,\alpha=\alpha_j\), and split
+a word into \(m\) consecutive macroblocks of length \(pL\), \(p\ge2\).
+There are \(L\) possible alignments. For each alignment, every macroblock
+contains at least \(p-1\) disjoint aligned full \(E_j\)-blocks. The projection
+testing those \(p-1\) factors jointly accepts a coordinate tensor with
+squared norm at most \(a=\alpha^{2(p-1)}\). Every stage-window tensor of
+that alignment belongs to the range of that test, on every macroblock.
+
+Test the alignments in fixed order on successive fresh macroblocks. Keep
+the current alignment after acceptance, and advance after rejection.
+Discard a branch when all \(L\) alignments have been rejected, taking
+the identity on any remaining factors. Each
+discarded branch is orthogonal to every alignment subspace: for each
+alignment its rejected test occurs on a separate macroblock. Branch
+projections are mutually orthogonal since they differ first by complementary
+projections on the same factor. The sum of the surviving ranges therefore
+contains \(H_{mpL}\). On a coordinate word, the squared norms factor across
+fresh macroblocks. With \(i\) rejections, each leaf has mass at most
+\(a^{m-i}\), and there are at most \(\binom mi\) such leaves. Thus
+\[
+ b_{mpL}^2\le\sum_{i=0}^{\min(m,L-1)}\binom mi a^{m-i}.
+\]
+First let \(m\to\infty\), holding \(p,L\) fixed, then \(p\to\infty\).
+This gives \(\lim b_n^{1/n}\le\alpha^{1/L}\). Taking \(j\to\infty\)
+and using the recursion for \(s_j\) proves the formula. Multiplication by
+\(e^{g(n)/n}\) at the root level leaves the limit unchanged.
+
+For strictness at the lower endpoint, put
+\(p_j=\prod_{i=0}^{k_j-1}(1-i/k_j^2)\). Counting ordered samples gives
+\(q_j k_j!=q_{j-1}^{r_jk_j}p_j\), whence
+\[
+ \sum_{j=1}^J\frac{\log(k_j!)}{L_j}
+    =\log2-h_J+\sum_{j=1}^J\frac{\log p_j}{L_j}.
+\]
+Every \(p_j<1\) and \(h_J\to0\). The sum on the left is positive from
+its first term and bounded above by \(\log2+(\log p_1)/L_1<\log2\).
+\end{proof}
+
+\paragraph{Scope of the correction.}
+Section 3 of the source uses a Hilbert quotient in each degree. The
+parenthesis in its Corollary 1.2 assigns radius one to an ``unweighted
+quotient norm.'' Theorem~\ref{t:radius} excludes this value for the
+unweighted Hilbert-fiber quotient. The degreewise quotient of the free
+coefficient \(\ell^1\) norm gives a different result: in every nonzero
+degree that quotient map has norm one, attained on a coordinate vector.
+This explains precisely where the two norms diverge. In either case
+the positive lower bound required by the source's spectral corollary survives.
+
+\begin{thebibliography}{9}
+\bibitem{dz} H.\ G. Dales and W. \.Zelazko, \emph{Generators of maximal left
+ideals in Banach algebras}, Studia Math. 212 (2012), 173--193.
+\href{https://doi.org/10.4064/sm212-2-5}{Publisher record}.
+\bibitem{tower} faddat (Jacob Anthony Gadikian), OpenAI Astra, Gemini 4 Neon
+and Hydrogen Collaborators, \emph{A Counterexample to the Dales--\.Zelazko
+Conjecture}, supplied manuscript, December 8, 2026.
+\href{https://github.com/lefttosolve2/open-math-agents/pull/227766}{Submission and discussion}.
+\bibitem{shulman} V.\ S. Shul'man, \emph{Invariant subspaces and spectral
+mapping theorems}, Banach Center Publ. 30 (1994), 313--325.
+\href{https://doi.org/10.4064/-30-1-313-325}{Publisher record}.
+\bibitem{sampling} W. Hoeffding, \emph{Probability inequalities for sums of
+bounded random variables}, J. Amer. Statist. Assoc. 58 (1963), 13--30.
+\href{https://doi.org/10.1080/01621459.1963.10500830}{Publisher record}.
+\end{thebibliography}
+\end{document}

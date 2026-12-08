@@ -14,3 +14,5 @@
 | C10 | For the one-stage binary singlet the limiting generator radius is $2^{-1/4}$. | [All-degree Gram calculation](research/singlet-windows.md), [exact tests](tools/singlet_check.py) and [census](evidence/finite-models.json). Every degree through 12 is also checked independently by Rust. This model has a different tower from C03. |
 
 The original Lean declaration proves C01. This repository supplies mathematical deductions C02–C10 with the limitations stated in the table. Historical priority and outside peer review of these deductions are unverified.
+
+The [generator and operator claim ledger](research/generator-index.md) covers determinant covariance, bounded substitutions, sharp word indices, the maximizing measure on the support shift and essential multiplication norms. Each entry names its proof and a way to challenge it.
