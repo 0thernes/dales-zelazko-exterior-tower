@@ -6,6 +6,25 @@ import unittest
 
 
 class MatrixImages(unittest.TestCase):
+    def test_truncated_word_shifts(self):
+        for depth in range(1, 7):
+            nodes = [w for n in range(depth + 1) for w in itertools.product((0, 1), repeat=n)]
+            # Compose the two actual partial maps, including their truncated boundary.
+            letters = [{w: (i,) + w for w in nodes if len(w) < depth} for i in (0, 1)]
+            current = [{w: w for w in nodes}]
+            for length in range(depth + 2):
+                expected_domain = {w for w in nodes if len(w) + length <= depth}
+                seen = set()
+                for partial in current:
+                    self.assertEqual(set(partial), expected_domain)
+                    image = set(partial.values())
+                    self.assertEqual(len(image), len(partial))
+                    self.assertTrue(image.isdisjoint(seen))
+                    seen.update(image)
+                self.assertEqual(seen, {w for w in nodes if len(w) >= length})
+                current = [{w: letter[v] for w, v in partial.items() if v in letter}
+                           for partial in current for letter in letters]
+
     def test_affine_words_and_fixed_points(self):
         for m in range(2, 12):
             modulus = (1 << m) - 1

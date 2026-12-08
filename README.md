@@ -22,7 +22,7 @@ The numerical bound uses the explicit multiplier rule on manuscript page 3. Our 
 | How fast does the polynomial algebra grow? Why are all positive-degree polynomial matrices nilpotent? | [Growth and finite-codimension proofs](research/positive.md) |
 | Can we compute the finite window projections analytically? | [Singlet model, every degree](research/singlet-windows.md) |
 | What does a change of the two generators do to their radius? Which substitutions are bounded? | [Generator-change paper](papers/generator-changes/generator-changes.pdf) · [Proofs, word indices and exact checks](research/generator-index.md) |
-| Can a tensor have disk spectrum if every finite matrix image on its coefficient factor is nilpotent? | [Affine permutation construction](research/matrix-images.md) · [Quantitative disk bound and product-state overlap](papers/generator-changes/generator-changes.pdf) |
+| Can a tensor have disk spectrum if every finite matrix image on its coefficient factor is nilpotent? | [Exact unit disk, nilpotence indices and resolvents on finite trees](research/tree-images.md) · [Affine unitary variant](research/matrix-images.md) · [Quantitative disk bound and product-state overlap](papers/generator-changes/generator-changes.pdf) |
 | Which part of our radius estimate does Lean verify? | [Finite-phase recurrence and replay](lean/README.md) |
 | Which build and research standards were checked? | [90-item disposition](audit/standards.md) · [Finite evidence](evidence/finite-models.json) |
 | What can I reuse? | [Licensing and attribution](NOTICE.md) |
