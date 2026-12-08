@@ -16,7 +16,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We construct an element of a projective tensor product whose spectrum is a disk of positive radius. A separating sequence of finite matrix representations of its coefficient algebra reproduces every prescribed finite initial segment of its power norms exactly, although every represented element is nilpotent. We compute sharp nilpotence indices for short periods and a lower bound for the boundary resolvents that grows linearly in the period. The completed algebra itself admits separating finite-dimensional representations. All such representations send the element to nilpotents. The ingredients are the exterior tower of faddat and collaborators, the lamplighter group, and a contractive coordinate recovery map for cylinder functions.
+We construct an element of a projective tensor product whose spectrum is a disk of positive radius. A separating sequence of finite matrix representations of its coefficient algebra reproduces every prescribed finite initial segment of its power norms exactly, although every represented element is nilpotent. We compute sharp nilpotence indices for short periods and a lower bound for the boundary resolvents that grows linearly in the period. The completed algebra itself admits separating finite-dimensional representations. All such representations send the element to nilpotents. For arbitrary matrix coefficients we determine the maximal nilpotence index on both sides of the first exterior threshold. The ingredients are the exterior tower of faddat and collaborators, the lamplighter group, and a contractive coordinate recovery map for cylinder functions.
 \end{abstract}
 
 \section{The algebra and the question}
@@ -100,6 +100,15 @@ Cutting off all degrees above $N$ gives a finite-dimensional quotient algebra $A
 For a representation $\varphi$ on $V$, let $E=\varphi(1\otimes\A)$ and $N=\varphi(1\otimes J)$. The image of the positive-degree polynomial core is a finite-dimensional linear subspace, hence closed. By density its image is all of $N$. Every element of the core is nilpotent by the exterior-block argument in \cite[companion growth note, \S3]{radius}. Thus $N$ is a nil ideal of $E$. For $b\in N$ and $e\in E$, the finite geometric series in $eb$ inverts $1-eb$, giving $N\subseteq\rad E$. The radical of a finite-dimensional algebra is nilpotent. The descending spaces $V,NV,N^2V,\ldots$ decrease strictly until zero (an equality would persist), so $N^dV=0$. Images of $D\otimes1$ commute with $E$, whence $\varphi(T)^dV\subseteq N^dV$. Moreover $NV$ is invariant under both factors, hence under the completed product. For irreducible $V$, nilpotence rules out $NV=V$ and forces $NV=0$.
 \end{proof}
 
+This conclusion for the completed product extends to all unital
+finite-dimensional complex algebra representations. Indeed the simple factors
+of a composition series are cyclic quotients by maximal left ideals.
+Each such ideal is closed: its closure is a left ideal and, if it were
+dense, it would contain an invertible element by the Neumann series.
+The quotient norm makes the simple representation continuous, since
+all norms on the finite-dimensional factor are equivalent. Thus $T$
+annihilates each factor and its $d$th power annihilates the module.
+
 \section{How long can a matrix pencil survive?}
 The finite coefficient models still have an infinite-dimensional second
 factor. Their powers obey a different bound from that for representations
@@ -160,9 +169,120 @@ $H_{4dB-2}$ evaluates to a nonzero multiple of $E_{11}$.
 With $B=1024$ the range is $1\le d\le2^{511}$. At its endpoint the
 largest index is $2^{523}-1$. This value follows from the theorem;
 the matrix dimension precludes direct enumeration at that endpoint.
-For $2d>k$ one can take a later stage $j$ with $k_j\ge2d$ and apply
-the same upper argument to raw packets of length $B_j$. The corresponding
-bound $4dB_j-1$ has no matching lower bound established here.
+\section{The jump at the second exterior block}
+Write $I(d)$ for the maximum over coefficient pairs in Theorem~\ref{th:pencil}.
+The first increase in matrix size beyond its range changes which packet
+length controls the answer.
+
+\begin{theorem}\label{th:jump}
+For $k_1/2<d\le k_1$ one has $I(d)=4dB_2-1$. A nonempty Zariski-open
+set of matrix pairs attains this value and contains integer pairs. In
+particular, writing $q=k_1/2$, one has
+\[
+ I(q)=4qB_1-1,\qquad I(q+1)=4(q+1)B_2-1 .
+\]
+\end{theorem}
+
+\begin{proof}
+Write $B=B_1$, $k=k_1$, $F_1=(\mathbb R^2)^{\otimes B}$ and work on
+real tensors. Choose invertible integer matrices $M_0,M_1$ such that
+$A=\Phi_B:F_1\to M_d(\mathbb R)$ is onto. The nonzero spanning minor
+in \cite[Theorem 2.2]{ks} has word length $2\lceil\log_2 d\rceil=B$
+in this range. Multiply it by both matrix determinants and choose an
+integer point at which the product is nonzero.
+
+The image of $E_1$ is the span of the values of $s_k$ on $M_d$.
+It is exactly the traceless subspace. Cyclicity of trace and evenness
+of $k$ give one inclusion. For the other, writing $k=2q$ and $q<d$,
+use the $q$ loops $E_{ii}$ and the $q$ edges $E_{i,i+1}$ for
+$1\le i\le q$. Only the order following the path survives, yielding
+$E_{1,q+1}$. Conjugating by permutations gives all off-diagonal units.
+Conjugating $E_{ij}$ by $I+E_{ji}$ then gives $E_{jj}-E_{ii}$ modulo
+off-diagonal terms. Products of two traceless matrices span $M_d$:
+use $E_{ij}E_{ji}=E_{ii}$ and multiply a traceless invertible diagonal
+matrix by a multiple of $E_{ij}$ for $i\ne j$. Extra factors of that
+invertible diagonal preserve the span.
+
+Here is the point at which a single raw bit matters. Let
+$F_2=E_1^{\otimes r_2}$ and let $P$ be its full matrix evaluation.
+Write $T$ for evaluation after contraction of the first raw bit with
+$e_1^*$. We claim $T$ is nonzero on $\ker P$. Suppose otherwise, so
+$T=K P$ for a linear map $K:M_d\to M_d$. For $e\in E_1$ write
+$U(e)$ for its full evaluation and $V(e)$ for its first-bit contraction
+followed by evaluation. Since $r_2-1\ge2$, the remaining factors span
+all matrices under evaluation. Thus
+$K(U(e)Y)=V(e)Y$ for every $Y$. These $U(e)Y$ span $M_d$, which
+implies $K(XZ)=K(X)Z$ for all $X,Z$. Therefore $K(X)=C X$ for a
+fixed matrix $C$, and $V(e)=C U(e)$.
+
+For a raw packet $p\in F_1$, let $b(p)$ be its evaluation after the
+first-bit contraction. Each row $g(p)$ of $b(p)-C A(p)$ satisfies
+\[
+  \operatorname{Alt}_{p_1,\ldots,p_k}
+       g(p_1)A(p_2)\cdots A(p_k)=0 .
+\]
+Here $\operatorname{Alt}$ denotes the unnormalized signed sum.
+If $p_1\in\ker A$, only the terms with that argument first can survive.
+The column spaces of the values of $s_{k-1}$ together span
+$\mathbb R^d$: the values include a nonzero matrix by the loop-and-path
+construction, and their combined column space is conjugation invariant.
+Consequently $g$ factors through $A$. Denote the resulting row-valued
+map on $M_d$ again by $g$.
+
+Take any rank-one $X=u\ell$, with $\ell$ a nonzero row, and put
+$W=\ker\ell$. In the alternating identity take the other $k-1$
+matrices in $\operatorname{End}(W)$, extended by zero on a chosen
+complement. Multiply on the right by the projection onto $W$. Every
+term with $X$ outside the first position vanishes. Since $k-1<2(d-1)$,
+the column spaces of $s_{k-1}$ on $W$ span $W$ by the same argument
+(the path of $q$ vertices with all its loops has length $2q-1$).
+Thus $g(u\ell)$ is proportional to $\ell$. For fixed $u$ a linear
+operator preserving every row line is scalar. Evaluating on a fixed
+nonzero row shows this scalar depends linearly on $u$. It follows that
+$g(X)=vX$ for a fixed row $v$ and every $X$. Substitution now gives
+$v s_k=0$. The column spaces of the conjugates of $E_{1,q+1}$ span
+$\mathbb R^d$, forcing $v=0$.
+
+Applying this to each row yields $b(p)=C A(p)$ on all raw packets.
+The packet $0^B$ gives $C M_0^B=0$, so $C=0$, while $10^{B-1}$
+gives $b(p)=M_0^{B-1}\ne0$. This contradiction proves the claim.
+Reversing words and transposing the matrices gives the corresponding
+last-bit assertion for the same pair, since its transposed pair has
+the same spanning property and reversal preserves the exterior spaces.
+
+Choose a left distinguished packet $h\in\ker P$ with first-bit
+evaluation $L\ne0$, and a right one with last-bit evaluation $R\ne0$.
+Choose indices $a,c$ for which column $a$ of $L$ and row $c$ of $R$
+are nonzero, and $b$ distinct from both ($d\ge3$). The full packet
+map $P$ is onto. Use ordinary packets with the $2d-1$ loop-and-path
+evaluations whose alternating product is $E_{ab}$ on the left and
+$E_{bc}$ on the right. In each block the ordinary packets are
+independent and the distinguished one is independent of them by
+its zero full evaluation. Extend to $k_2$ independent packets
+($k_2\ge2d$ and $\dim F_2=k_2^2$), alternate, and contract the added
+outer packets as in Theorem~\ref{th:pencil}. Contracting one raw bit
+at the left or right endpoint eliminates, \emph{after evaluation},
+every term with an uncut distinguished packet. Two adjacent stage-two
+blocks persist. Their window of length $4dB_2-2$ therefore evaluates
+to a nonzero scalar multiple of $L E_{ab}E_{bc}R$, an outer product
+of two nonzero vectors. The upper bound follows from $s_{2d}=0$ on
+a run of $2d$ complete stage-two packets as in Theorem~\ref{th:pencil}.
+Nonvanishing of the preceding power is an open polynomial condition.
+\end{proof}
+
+For $m_1=128$ the change occurs between $2^{511}$ and $2^{511}+1$.
+The ratio of the two indices exceeds $B_2/B_1=8m_2k_1$. Equation~(1)
+of the submitted manuscript gives $m_2\ge 27 L_1^6 2^{4L_1}$.
+Since $L_1=2^{522}$, one additional row and column increase the maximum
+index by a factor exceeding $2^{\,2^{524}}$.
+For $d>k_1$ the argument still gives the upper bound $4dB_j-1$ at
+any later stage with $k_j\ge2d$; sharpness throughout that remaining
+range is open here. A finite model makes the offset visible: take
+$B_1=k_1=4$, $r_2=2$, $k_2=6$ and $d=3$ with adjacent second-stage
+blocks persistent. The \href{https://github.com/0thernes/dales-zelazko-exterior-tower/blob/main/tools/check_second_stage.py}{integer certificate}
+exhibits a nonzero power of degree 382, while the standard identity
+annihilates degree 383. Its small packet parameters describe the
+scaled model.
 
 \paragraph{Verification and scope.}
 The finite oracle in the accompanying repository computes signed group-ring products independently of the cylinder action and enumerates small exterior-packet models. The infinite-dimensional assertions above are paper proofs. Neither the small models nor the Lean replay of \cite{tower} formalizes them. This draft has not received independent external mathematical review.

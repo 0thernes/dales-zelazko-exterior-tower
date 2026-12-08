@@ -1,3 +1,4 @@
+.DEFAULT_GOAL := verify
 .PHONY: verify lint paper tower-paper generator-paper lamplighter-paper affine-paper
 
 lint:
@@ -14,6 +15,7 @@ verify:
 	python -B tools/check_marginals.py
 	python -B tools/check_principal_ideals.py
 	python -B tools/check_matrix_pencil.py
+	python -B tools/check_second_stage.py
 	python -B examples/word_powers.py
 
 paper: tower-paper generator-paper lamplighter-paper affine-paper
