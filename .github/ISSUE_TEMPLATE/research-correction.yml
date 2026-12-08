@@ -1,0 +1,42 @@
+name: Research correction
+description: Report a mathematical error, attribution issue or reproduction discrepancy.
+title: "[Correction] "
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Revision and location
+      description: Give the commit and claim ID, theorem, page, source line or command.
+    validations:
+      required: true
+  - type: dropdown
+    id: classification
+    attributes:
+      label: Finding class
+      description: Choose the single closest class. The maintainer can refine it during review.
+      multiple: false
+      options:
+        - bug
+        - error
+        - issue
+        - problem
+        - concern
+        - dilemma
+        - conflict
+        - gap
+        - hole
+        - blindspot
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What fails or needs attention?
+      description: Include the inference, witness, source, or command and output that lets a reader check the finding.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Affected conclusions or suggested correction
+      description: Identify which claims depend on the step. Attach a smaller example or corrected argument if available.

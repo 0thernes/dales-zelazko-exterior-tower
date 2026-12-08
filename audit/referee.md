@@ -22,6 +22,8 @@ At the status check on December 8, the receipt identified the same bytes and dis
 
 ## Page-by-page review
 
+A local source replay subsequently compiled the exact proof and freshly compiled catalogue statement, then checked the root-qualified target and an independently written literal restatement. The three reported axioms agree with the public replay. [Local replay](replay.md)
+
 | Pages | Claim and dependency | Assessment |
 |---|---|---|
 | 1–2 | Abstract, Theorem 1.1 and choice of conjecture | The infinite-dimensional local algebra genuinely addresses algebraic maximal left ideals. The prose also asserts right generation and the spectral corollary. The final Lean declaration alone does not assert those extra conclusions. |
@@ -111,6 +113,17 @@ The first factor has norm one by orthogonality of word ranges, and the homogeneo
 Finally let $\pi_n$ denote the norm-one degree projection on $A_g$, extended contractively as $1\otimes\pi_n$ on $\mathcal B$. If $0<|\lambda|<1$ and $(\lambda1-T)Y=1$, the degree-zero coefficient and recursion in successive degrees give $(1\otimes\pi_n)Y=\lambda^{-n-1}T^n$. The right side is unbounded in norm, which contradicts $\|(1\otimes\pi_n)Y\|\le\|Y\|$. At zero the degree-zero equation excludes invertibility. Closedness of the spectrum gives the unit circle, and radius one excludes all larger moduli.
 
 **Meaning for the three questions.** The subalgebra $1\otimes J_g$ is closed and isometric to $J_g$, hence radical. Take coefficient elements $S_i\otimes1$ and radical elements $1\otimes x_i$. All cross commutators vanish, yet the sum of their products has the unit disk as its spectrum. This is a negative instance of Question 13. The ideal $\mathcal O_2\widehat\otimes_\pi J_g$ embeds isometrically because the projection $A_g\to J_g$ dropping degree zero is contractive. It contains the same $T$ with radius one, so this specific tensor factor fails to preserve radicality, an instance of Question 14. A classification of factors is a larger question. The positive joint radius established above gives the negative instance of Question 15 already claimed by the manuscript. The disk computation and these identifications are paper proofs, with no formalization or publication-priority claim here.
+
+**Finite quotients and resolvent growth.** Put $A_{\le N}=A_g/\bigoplus^{\ell^1}_{n>N}H_n$ with its quotient norm (the tail carries the same degree weights). Its image $T_N$ has $T_N^{N+1}=0$ and spectrum $\{0\}$. Nevertheless its resolvent at any $\lambda\ne0$ has the exact norm
+
+$$
+\left\|(\lambda1-T_N)^{-1}\right\|_\pi
+=\sum_{n=0}^N |\lambda|^{-n-1} e^{g(n)}d_n .
+$$
+
+The finite geometric series gives the upper bound. For the lower bound, sum the bilinear coefficient functionals in the power norm proof over $0\le n\le N$, multiplying each by the unit scalar that makes $\lambda^{-n-1}$ positive real after rotation. On a simple tensor $S\otimes a$ the absolute sum of their values is bounded by $\|S\|\sum_n e^{g(n)}\|a_n\|_2$, so the sum is still a dual functional of norm at most one. It attains the upper bound. The same proof with the infinite geometric series gives the infinite sum for the full resolvent when $|\lambda|>1$. For $0<|\lambda|\le1$ the finite resolvent norms tend to infinity although all finite spectra equal $\{0\}$.
+
+The divergence outside the disk as $|\lambda|\downarrow1$ exceeds every fixed power of $(|\lambda|-1)^{-1}$. Indeed $T_j=2L_j\ge2^j$ for $j\ge1$ and the slopes on $[T_{j-1},T_j)$ are $1/j$. Thus $g(n)\ge n/(1+\log_2 n)$ for integers $n\ge1$. With $n=\lfloor1/(|\lambda|-1)\rfloor$, the $n$th summand is at least $e^{g(n)}/4$ since $(1+1/n)^{n+1}\le4$. This explains why spectra of exact finite truncations alone give no indication of the full disk. The [finite complex coefficient check](../tools/tensor_check.py) exercises the conjugations in the power norm identity on a different, explicitly rotated two-letter model.
 
 ## Attribution and bibliographic repairs
 

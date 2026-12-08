@@ -1,6 +1,6 @@
 # Research and build standards audit
 
-**Review date:** December 8, 2026. **Scope:** the [0thernes research repository](https://github.com/0thernes/dales-zelazko-exterior-tower) and its supplied sources. This records the pre-push review of the initial public draft. Hosted verification after the push has its own [run history](https://github.com/0thernes/dales-zelazko-exterior-tower/actions). The [full owner-authored standard](../docs/build-standard.md) defines the checks for all 90 identifiers.
+**Review date:** December 8, 2026. **Scope:** the [0thernes research repository](https://github.com/0thernes/dales-zelazko-exterior-tower) and its supplied sources. The initial working-tree checks, clean public restore and hosted checks described here used different revisions. The [hardening record](hardening.md) ties outcomes to each snapshot. The [owner-authored standard](../docs/build-standard.md) defines the checks for all 90 identifiers.
 
 ## Contents
 
@@ -44,6 +44,9 @@ A read-only GitHub search found this target in two 0thernes catalog mirrors. The
 
 ## Checks performed
 
+* A fresh public checkout of `43b2699d4bb8b9d689151916c83edcd95e0a251b` reproduced the finite commands and the paper. With Tectonic 0.17.0 and `SOURCE_DATE_EPOCH=1796688000`, the rebuilt PDF's SHA-256 was `e77f887f1735c2f5aad777101155f94f9a4a461de08d8db51bc9965f472bf156`. The GitHub Actions API showed all three jobs successful for `2dc628dcd4408ca6f0739f6d39031c7a97fcd74a`. The earlier hosted run records the Ubuntu interpreter provisioning failure. [Clean restore and both runs](hardening.md)
+* The maintainer enabled a public research correction route with the ten finding classes. The issue-form YAML passed schema validation and all ten GitHub label definitions were read back through the API. The security reporting endpoint returned `enabled: true`. Repository settings recorded passive secret scanning and vulnerability alerts enabled. Automated Dependabot security-update PRs and push-time secret blocking were disabled on this repository to match the owner's direct-to-main policy. [Public labels](https://github.com/0thernes/dales-zelazko-exterior-tower/labels) · [Reporting guide](../CONTRIBUTING.md)
+
 * Compared SHA-256 values using PowerShell `Get-FileHash` on all named inputs and both sets of standards. The value for the manuscript identifies the private input used by the auditors.
 * Fetched the author's public PDF attachment and independently hashed the 417,071 bytes. They match the supplied PDF exactly. [Author's public copy](https://github.com/user-attachments/files/36046512/dales-zelazko-disproof.pdf)
 * Checked the two action identities in the workflow against their GitHub release commits. The workflow specifies read-only repository access, an exact Python version and three operating systems. Hosted execution requires a push to a configured remote. [Checkout v7.0.1](https://github.com/actions/checkout/commit/3d3c42e5aac5ba805825da76410c181273ba90b1) · [setup-python v7.1.0](https://github.com/actions/setup-python/commit/6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
@@ -76,41 +79,41 @@ The last two changes were tested with `--rust`. The six selected faults assess t
 
 | ID | Disposition and evidence |
 |---|---|
-| A01 | README opens with the purpose, links the evidence and licence, and supplies finite and formal reproduction instructions. All 20 local destinations in the reviewed README resolved. Clean-clone testing follows the first commit. |
+| A01 | README explains the purpose and links the evidence, licence and replay instructions. The finite commands reproduced from the published clone at `43b2699`. The local link review covered the initial 20 file destinations. [Clean restore](hardening.md) |
 | A02 | Public-repository recommendation. No badge has been verified for this audit. |
-| A03 | Open pending clean-environment execution of the complete README quickstart. |
+| A03 | The finite quickstart reproduced from a clean clone at `43b2699`. The same checkout also reproduced the PDF with the recorded timestamp. The original and additional Lean proofs use separately documented toolchains. [Clean restore](hardening.md) |
 | A04 | Open pending concordance between every documented example, a documented rejection example and actual output. |
-| A05 | Open. The verifier has visible output. The acceptance test calls for reproducible demo media. |
+| A05 | The README shows the degree-eight singlet window projections. The figure source documents the regeneration command and the PNG is 156,197 bytes. [Figure source](../tools/plot_singlet.py) |
 | A06 | `LICENSE` contains Apache 2.0. `NOTICE.md` specifies CC BY 4.0 for research prose, Apache 2.0 for original software and separate attribution for outside works. Both codes are in `CITATION.cff`. |
-| A07 | `CHANGELOG.md` records version 0.1.0. The prescribed Unreleased section and a matching release tag were not verified in this pre-push review. |
+| A07 | `CHANGELOG.md` records version 0.1.0. A matching published release tag remains open. |
 | A08 | Open pending tag and version consistency across the release artifacts. |
-| A09 | Open pending a recorded clean-clone run and count of the finite checks. |
-| A10 | Open. The push workflow exists in `.github/workflows/ci.yml`; latest-commit success and remote settings require remote evidence. |
+| A09 | The public-clone rerun reproduced the Rust-backed finite report, including 8,190 projector comparisons. The separate analytical oracle agreed on all 8,190 coordinates and 12 maxima. [Clean restore](hardening.md) |
+| A10 | `main` was unprotected with zero required status checks. No repository rulesets were returned. The post-push run at `2dc628d` passed on all three hosts. [Hosted run](https://github.com/0thernes/dales-zelazko-exterior-tower/actions/runs/48171139796) |
 | A11 | Open for a downloadable release with checksums and notes. |
-| A12 | `.gitignore` covers bytecode, Lean objects, PDF side products and the local Rust executable. A post-build clean-checkout status remains a separate check. |
-| A13 | `.gitattributes` and `.editorconfig` specify LF and UTF-8 text. Index-wide line-ending check is required after the first commit. |
-| A14 | Open for a public contributing guide with tested commands. |
-| A15 | Open for a public code of conduct with a real contact method. |
-| A16 | Open for supported versions and a verified private security channel on the public repository. |
-| A17 | Open for a public support guide with verified links. |
-| A18 | Open for hosted issue forms and a finding-class dropdown. |
+| A12 | The fresh-clone rerun reproduced the tracked outputs and left them unchanged. `.gitignore` covers the Python, TeX, Lean and native temporary files. [Clean restore](hardening.md) |
+| A13 | `.gitattributes` and `.editorconfig` specify LF. `git ls-files --eol` showed no mixed index entries. Two working copies had CRLF, while both indexed blobs used LF. |
+| A14 | `CONTRIBUTING.md` describes direct maintainer commits to main, informational CI and a public path for proposed corrections. Its three finite commands completed successfully. [Contributor guide](../CONTRIBUTING.md) |
+| A15 | `CODE_OF_CONDUCT.md` identifies the maintainer for public moderation and links GitHub's private abuse reporting instructions. [Conduct](../CODE_OF_CONDUCT.md) |
+| A16 | The repository API returned `enabled: true` for private vulnerability reporting. `SECURITY.md` identifies the supported draft and directs sensitive reports to its private channel. [Security reporting](../SECURITY.md) |
+| A17 | `SUPPORT.md` routes mathematical questions, reproduction problems and sensitive disclosures. Its local files resolve. Hosted issue-form availability follows deployment to `main`. [Support](../SUPPORT.md) |
+| A18 | The correction form contains a required single-choice dropdown with all ten finding classes. The YAML validated against SchemaStore's GitHub issue-form schema. No PR template is tracked. Hosted rendering of the new form follows its push to `main`. [Form source](../.github/ISSUE_TEMPLATE/research-correction.yml) |
 | A19 | GitHub's repository API returned a matching description and five topics (banach-algebras, functional-analysis, joint-spectral-radius, lean4 and reproducible-research). |
 | A20 | Open. The project has a docs directory. The full standard additionally asks for architecture and navigation checks. |
 | A21 | Open for documenting any design decisions that materially affect the mathematical checks. |
 | A22 | Official CFF schema validation passed for `CITATION.cff`, version 0.1.0. This review used jsonschema directly rather than the cffconvert wrapper. |
-| A23 | Open pending verification of the project's commits and branch identity. |
+| A23 | The first two public commits on main attribute the work to 0thernes. GitHub maps commit `2dc628d` to the 0thernes account. [Revision](https://github.com/0thernes/dales-zelazko-exterior-tower/commit/2dc628dcd4408ca6f0739f6d39031c7a97fcd74a) |
 | A24 | Open pending full-history and tracked-file inspection. A release PDF and generated agent context are intentional artifacts worth identifying explicitly. |
-| A25 | Open. Three hosted operating systems are configured. No hosted matrix result is claimed in this review. |
+| A25 | At `2dc628d`, GitHub Actions returned success separately for Ubuntu 24.04, macOS and Windows. All three ran the Rust-backed golden-file comparison. The initial Ubuntu image failure and its correction are recorded. [Run evidence](hardening.md) |
 | A26 | Open for a verified custom social preview. |
 | A27 | Outside scope for this local paper and executable draft without a deployed site. |
 | A28 | Outside scope for scripts run directly from a checkout. |
 | A29 | Open for the ongoing research program if a release roadmap is maintained. |
-| A30 | Open for inspection of the ten labels on the hosted issue tracker. |
+| A30 | All ten finding classes were verified through the GitHub labels API, each with its definition. Existing labels unrelated to this taxonomy were retained. [Public labels](https://github.com/0thernes/dales-zelazko-exterior-tower/labels) |
 | A31 | `Makefile` has working command definitions for finite verification and building the paper. The standard's separate setup, test and reproduce menu is open. |
 | A32 | The canonical file is under 32 KiB, all its commands ran, and all three pointers and the llms.txt destinations resolve. The generated context matches both sources and rejected deliberate corruption. |
 | A33 | Open pending verification that every configurable option and required input is documented. |
 | A34 | Outside scope for batch scripts without a service or persistent job. |
-| A35 | Public GitHub hosting provides a remote once the snapshot has been pushed. An additional mirror's recency requires separate verification. The project has no persistent application database. |
+| A35 | The public remote was cloned independently of the working directory and its finite artifacts reproduced. The project has no persistent application database. [Clean restore](hardening.md) |
 | A36 | Outside scope because the draft deploys no running service. |
 | A37 | Outside scope because the project makes no software performance claim. |
 | A38 | Open for the language support statement. The draft uses English; interactive UI testing concerns any later interface. |
@@ -126,14 +129,14 @@ The last two changes were tested with `--rust`. The six selected faults assess t
 
 | ID | Disposition and evidence |
 |---|---|
-| B01 | Open pending complete clean-environment reproduction tied to a specific revision. |
+| B01 | At `43b2699` a fresh clone reproduced the finite report and rebuilt the six-page PDF with Tectonic 0.17.0 and the fixed timestamp, matching the archived SHA-256. [Reproduction record](hardening.md) |
 | B02 | Open. Python, Rust and the CI actions are pinned. The hosted runner images can change. |
-| B03 | Outside scope for deterministic finite arithmetic. A repeated-output test can still detect drift in archive files. |
+| B03 | Five Python hash seeds reproduced byte-identical Python-only output. Fixing `SOURCE_DATE_EPOCH=1796688000` also reproduced the original public paper PDF. [Clean restore](hardening.md) |
 | B04 | `CLAIMS.md` lists C01–C10 with evidence and challenges, and identifies the scope of the Lean checks. We resolved all 15 local file links in the reviewed ledger. The full paper proofs continue to require mathematical review. |
 | B05 | Open pending per-claim mutation or falsification checks. A finite witness exercises a stated finite calculation only. |
 | B06 | Missing, changed and corrupted context inputs were tested. Open for the other documented input boundaries. |
 | B07 | Open for the per-fix mapping in a release changelog. |
-| B08 | Golden finite report reproduced locally; the workflow recomputes it and reports any Git diff. Hosted execution and release history remain open. |
+| B08 | The archived finite report reproduced byte for byte locally. Each of the three hosted jobs at `2dc628d` also regenerated it and checked for an empty Git diff. [Three-platform run](https://github.com/0thernes/dales-zelazko-exterior-tower/actions/runs/48171139796) |
 | B09 | Open if machine-readable evidence is distributed. Its parser and acceptance/rejection conditions need review. |
 | B10 | Open pending property coverage per module. Case counts belong to the individual property and its input domain. |
 | B11 | The rational orthogonalization and fraction-free determinant implementations agree exhaustively on all 8,190 specified window words. The audit uses exhaustive enumeration on this bounded domain. |
@@ -165,10 +168,10 @@ The last two changes were tested with `--rust`. The six selected faults assess t
 | B37 | Open pending freeze and verification of every distributed artifact. |
 | B38 | Outside scope for an unpublished working draft. A published attestation requires a real release. |
 | B39 | Input digests appear above. Open pending checks of all computational evidence files. |
-| B40 | Open until the final evidence is bound to a particular repository revision and reproduction command. |
+| B40 | The public-clone and hosted finite checks are tied to commit IDs, commands and environments. For the additional formal work, the replay record identifies the upstream input bytes and compiler revisions. [Clean restore](hardening.md) · [Formal replay](replay.md) |
 | B41 | README states the scope of the finite checks and the need for external review and priority research. The ledger distinguishes the formal disproof from paper proofs and finite witnesses. |
 | B42 | Open for explicit falsifiers and inspection instructions for every headline result. |
-| B43 | Open until the *new lab's* documented reproduction has been completed by a second machine. |
+| B43 | All three hosted machines independently executed the finite verification commands. A clean local clone additionally rebuilt the PDF. An outside operator's full reproduction of the added research remains open. [Reproduction record](hardening.md) |
 | B44 | The report linked above supplies outside reproduction for the upstream target. The new lab needs its own outside reproduction. |
 | B45 | Open. Internal adversarial review and an independent outside expert's review of the new manuscript carry different evidence. |
 

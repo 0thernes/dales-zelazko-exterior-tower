@@ -45,3 +45,5 @@ bash "$root/tools/replay.sh" "$scratch/mathlib" "$scratch/inputs"
 ```
 
 The script keeps the fresh project directory named in the log so its statement and proof objects can be inspected. The dependency setup requires internet access. With the pinned checkouts and cached libraries in place, replay operates on local files. [Replay script](../tools/replay.sh)
+
+An optional invocation with `DZ_RECHECK_OBJECT=1` also asks the pinned `leanchecker` executable to replay the freshly written module's declarations against their imports. Our first successful run ended after elaboration, both proposition guards and the axiom check. During a separate attempt to add the object check, the shared WSL service reset amid competing Lean jobs and an observed out-of-memory kill. The retained partial log ends before the object check and supplies no verdict for it. The default command reproduces the successful procedure. [Partial second-build record](../evidence/lean-replay-module.log)
