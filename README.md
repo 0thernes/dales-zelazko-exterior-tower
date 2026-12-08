@@ -20,7 +20,7 @@ The numerical bound uses the explicit multiplier rule on manuscript page 3. Our 
 
 The positive result extends on paper to every algebra with finite-dimensional semisimple quotient. All its maximal left ideals are principal exactly when it is a finite product of matrix algebras over truncated polynomial rings. The proof recovers a single radical generator from the maximal ideals, then determines the matrix blocks. [Theorem 7.2](paper/tower.pdf) · [Proof source](paper/tower.tex)
 
-**An affine tensor has a disk slightly larger than the unit disk.** In the printed tower its radius satisfies $1<R<\exp(2^{-523})$. Every rational phase eventually gives zero, and almost every phase has exponential decay. An uncountable set of irrational phases attains the positive growth rate. Its Hausdorff dimension is strictly below one. [Affine endpoint paper](papers/affine-endpoint/affine-endpoint.pdf) · [Proof and hypotheses](research/affine-endpoint.md)
+**An affine tensor has a disk slightly larger than the unit disk.** In the printed tower its radius satisfies $1<R<\exp(2^{-523})$. Every rational phase eventually gives zero, and almost every phase has exponential decay. Phases with a positive limiting growth rate have Haar measure zero, yet their Hausdorff dimension lies strictly between $1-2^{-521}$ and one. The exact dimension of the phases attaining the maximum rate $\log R$ remains open. [Affine endpoint paper](papers/affine-endpoint/affine-endpoint.pdf) · [Proof and hypotheses](research/affine-endpoint.md)
 
 The submitted counterexample also passed **nanoda**, a separately implemented Rust kernel. It checked all 54,927 declarations in the exported proof dependency closure. Replacing the final theorem’s proof with an invalid reference made the same checker reject it. [Independent replay and reproduction](audit/nanoda.md) · [Recorded verdicts](evidence/nanoda-replay.txt)
 
@@ -39,7 +39,7 @@ The submitted counterexample also passed **nanoda**, a separately implemented Ru
 | Which positive classification and which radius inequalities did Lean verify? | [Definitions, source and replay](lean/README.md) |
 | How many consecutive bits look exactly fair in the unique measure of maximal entropy? | [Exact window laws and first correlation](research/local-marginals.md) |
 | Which published files can I verify against their tagged Git objects? | [0.2.0 release verification](audit/release-0.2.0.md) · [0.1.0 file-by-file index](audit/review-index.md) |
-| Which build and research standards were checked? | [Review 1](audit/campaign/pass-0001.md) · [Review 2](audit/campaign/pass-0002.md) · [Review 3](audit/campaign/pass-0003-3e13632.md) · [Review 4](audit/campaign/pass-0004-e305c1e.md) · [90-item disposition](audit/standards.md) |
+| Which build and research standards were checked? | [Four reviews and offline inventory check](audit/campaign/README.md) · [90-item disposition](audit/standards.md) |
 | What can I reuse? | [Licensing and attribution](NOTICE.md) |
 
 ## Reproduce

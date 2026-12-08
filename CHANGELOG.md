@@ -4,6 +4,8 @@
 
 A one-dimensional increase in the matrix size at the first exterior threshold raises the maximum nilpotence index by a factor exceeding $2^{2^{524}}$ for the minimal first multiplier. Two proofs compute the exact second-stage index through $d=2^{512}$. A scaled integer witness reaches degree 382. [Transition theorem](research/second-stage-transition.md) · [Cropped alternator proof](research/cropped-alternator.md) · [Finite witness](tools/check_second_stage.py)
 
+The expanded affine paper bounds the Hausdorff dimension of phases with a positive growth limit strictly between $1-2^{-521}$ and one. It gives an exact dimension formula at an existential positive growth rate. [Revised paper](papers/affine-endpoint/affine-endpoint.pdf) · [Proof and definitions](research/affine-endpoint.md#7-entropy-and-the-dimension-of-positive-fourier-growth)
+
 The completed lamplighter tensor has a nilpotent image under every finite-dimensional unital complex algebra representation. The formal verification now checks the literal statements and axiom sets of five companion theorems. [Representation proof](research/lamplighter-representations.md) · [Formal contracts](lean/CompanionContracts.lean)
 
 Added command-line regression cases for the documented word examples and stricter checks for rational Fourier Gram expressions. The verification receipt records a fresh download and byte comparison of all six v0.2.0 assets. [Release receipt](audit/release-0.2.0.md)

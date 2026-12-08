@@ -1,0 +1,122 @@
+"""Check the published review inventories against their recorded Git trees offline."""
+
+import os
+import re
+import subprocess
+import sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+REPO_URL = "https://github.com/0thernes/dales-zelazko-exterior-tower"
+PATH_HEADERS = {
+    "Tracked path at audited revision", "Audited path", "Pinned path",
+    "Pinned source", "Path at audited revision",
+}
+REPORT_NAME = r"(?:pass-\d{4}(?:-[0-9a-f]+)?|\d{4}-[a-z-]+)\.md"
+
+
+def read_index(directory):
+    reviews = {}
+    listed = []
+    for line in (directory / "README.md").read_text(encoding="utf-8").splitlines():
+        if not re.match(r"^\|\s*\d", line):
+            continue
+        fields = [cell.strip() for cell in line.strip("|").split("|")]
+        if len(fields) != 5:
+            raise ValueError(f"invalid index row: {line}")
+        number, pin, total, links, finding = fields
+        commit = re.fullmatch(r"`([0-9a-f]{40})`", pin)
+        reports = re.findall(r"\[[^\]]+\]\(([^)]+)\)", links)
+        if (not re.fullmatch(r"\d{4}", number) or number in reviews or not commit
+                or not total.isdigit() or not finding or not reports):
+            raise ValueError(f"invalid or duplicate index entry for review {number}")
+        if (not re.fullmatch(rf"pass-{number}(?:-[0-9a-f]+)?\.md", reports[0])
+                or any(not re.fullmatch(rf"{number}-[a-z-]+\.md", p) for p in reports[1:])):
+            raise ValueError(f"unexpected report name in review {number}")
+        reviews[number] = (commit[1], int(total), reports)
+        listed.extend(reports)
+    published = {p.name for p in directory.glob("*.md") if re.fullmatch(REPORT_NAME, p.name)}
+    if not reviews or len(listed) != len(set(listed)) or set(listed) != published:
+        raise ValueError("index must list each published review report exactly once")
+    return reviews
+
+
+def file_rows(report, revision):
+    lines = report.read_text(encoding="utf-8").splitlines()
+    intro = next((line for line in lines if line.strip() and not line.startswith("#")), "")
+    tree_link = re.search(re.escape(REPO_URL) + r"/tree/([0-9a-f]{40})/?\)", intro)
+    code_pin = re.search(r"(?:Revision reviewed:|baseline is commit) `([0-9a-f]{40})`", intro)
+    pin = tree_link or code_pin
+    if not pin or pin[1] != revision:
+        raise ValueError(f"{report.name}: declared revision must be {revision}")
+
+    table_header = None
+    for number, line in enumerate(lines, start=1):
+        if not line.startswith("|"):
+            table_header = None
+            continue
+        cell, _, rest = line[1:].partition("|")
+        cell = cell.strip()
+        if cell in PATH_HEADERS:
+            table_header = cell
+            continue
+        if not table_header or re.fullmatch(r":?-+:?", cell):
+            continue
+        if not rest.strip("| "):
+            raise ValueError(f"{report.name}:{number}: missing file disposition")
+        link = re.fullmatch(r"\[([^\]]+)\]\(([^)]+)\)", cell)
+        if table_header not in {"Pinned source", "Pinned path"}:
+            if not link:
+                raise ValueError(f"{report.name}:{number}: expected a pinned Git link")
+            path, url = link.groups()
+            if url != f"{REPO_URL}/blob/{revision}/{path}":
+                raise ValueError(f"{report.name}:{number}: wrong target or revision for {path}")
+            yield path
+        else:
+            source = re.fullmatch(r"`([^`]+)`(?: \(\d+(?: lines)?\))?", cell)
+            if not source:
+                raise ValueError(f"{report.name}:{number}: invalid path cell {cell!r}")
+            yield source[1]
+
+
+def git_paths(root, revision):
+    result = subprocess.run(
+        ["git", "--no-replace-objects", "-C", str(root), "ls-tree", "-rz", "--name-only",
+         revision + "^{commit}"], check=False, capture_output=True,
+        env={**os.environ, "GIT_NO_LAZY_FETCH": "1", "GIT_ALLOW_PROTOCOL": ""},
+    )
+    if result.returncode:
+        raise ValueError(
+            f"cannot read commit {revision} and its tree locally. "
+            "In a shallow clone run 'git fetch --unshallow origin', then retry. "
+            + result.stderr.decode(errors="replace").strip()
+        )
+    return set(result.stdout.decode("utf-8").split("\0")[:-1])
+
+
+def validate(root):
+    directory = root / "audit" / "campaign"
+    results = []
+    for number, (revision, total, reports) in read_index(directory).items():
+        expected = git_paths(root, revision)
+        rows = Counter(path for name in reports for path in file_rows(directory / name, revision))
+        differences = {
+            "missing": expected - rows.keys(), "unexpected": rows.keys() - expected,
+            "duplicate": {path for path, count in rows.items() if count > 1},
+        }
+        problems = [f"{kind}: {', '.join(sorted(paths))}" for kind, paths in differences.items()
+                    if paths]
+        if total != len(expected):
+            problems.append(f"index reports {total} files, Git has {len(expected)}")
+        if problems:
+            raise ValueError(f"review {number}: " + "; ".join(problems))
+        results.append(f"{number}  {revision}  {len(expected)} tracked files")
+    return results
+
+
+if __name__ == "__main__":
+    try:
+        print("\n".join(validate(ROOT)))
+    except (OSError, ValueError) as error:
+        sys.exit(str(error))
