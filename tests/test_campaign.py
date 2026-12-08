@@ -1,0 +1,85 @@
+"""Negative controls for revision-aware, path-by-path campaign records."""
+
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import check_campaign as campaign
+
+REV = "a" * 40
+OTHER = "b" * 40
+
+
+class CampaignInventory(unittest.TestCase):
+    def setUp(self):
+        self.work = tempfile.TemporaryDirectory()
+        self.addCleanup(self.work.cleanup)
+        self.root = Path(self.work.name)
+        archive = self.root / "audit" / "campaign"
+        archive.mkdir(parents=True)
+        self.report = archive / "pass-0003-aaaaaaa.md"
+        self.part = archive / "0003-mathematics.md"
+        self.index = archive / "README.md"
+        self.index.write_text(
+            f"| 0003 | `{REV}` | 2 | [Review]({self.report.name}) · "
+            f"[Math]({self.part.name}) | Found a boundary case. |\n", encoding="utf-8"
+        )
+        self.report.write_text(
+            f"Review at [aaaaaaa]({campaign.REPO_URL}/tree/{REV}/).\n\n"
+            "| Class | Result |\n|---|---|\n| Bug | not a path |\n\n"
+            "| Audited path | Review |\n|---|---|\n"
+            f"| [README.md]({campaign.REPO_URL}/blob/{REV}/README.md) | Read. |\n",
+            encoding="utf-8",
+        )
+        self.part.write_text(
+            f"Revision reviewed: `{REV}`.\n\n| Pinned source | Result |\n|---|---|\n"
+            "| `proof.lean` (10 lines) | Checked. |\n", encoding="utf-8",
+        )
+        git = patch.object(campaign, "git_paths", return_value={"README.md", "proof.lean"})
+        self.tree = git.start()
+        self.addCleanup(git.stop)
+
+    def change(self, path, old, new):
+        text = path.read_text(encoding="utf-8")
+        self.assertIn(old, text)
+        path.write_text(text.replace(old, new), encoding="utf-8")
+
+    def test_split_tables_and_line_annotations(self):
+        self.assertEqual(campaign.validate(self.root), [f"0003  {REV}  2 tracked files"])
+        self.tree.assert_called_once_with(self.root, REV)
+
+    def test_wrong_path_with_correct_row_count(self):
+        self.change(self.part, "proof.lean", "other.lean")
+        with self.assertRaisesRegex(ValueError, "missing: proof.lean; unexpected: other.lean"):
+            campaign.validate(self.root)
+
+    def test_duplicate_across_reports(self):
+        self.change(self.part, "proof.lean", "README.md")
+        with self.assertRaisesRegex(ValueError, "missing: proof.lean; duplicate: README.md"):
+            campaign.validate(self.root)
+
+    def test_link_label_and_revision_must_match_destination(self):
+        original = self.report.read_text(encoding="utf-8")
+        for wrong in (f"/blob/{OTHER}/README.md", f"/blob/{REV}/proof.lean"):
+            with self.subTest(wrong=wrong):
+                self.report.write_text(original, encoding="utf-8")
+                self.change(self.report, f"/blob/{REV}/README.md", wrong)
+                with self.assertRaisesRegex(ValueError, "wrong target or revision"):
+                    campaign.validate(self.root)
+
+    def test_wrong_revision_in_split_report(self):
+        self.change(self.part, REV, OTHER)
+        with self.assertRaisesRegex(ValueError, "declared revision"):
+            campaign.validate(self.root)
+
+    def test_omitted_split_report(self):
+        self.change(self.index, f" · [Math]({self.part.name})", "")
+        with self.assertRaisesRegex(ValueError, "list each published review report"):
+            campaign.validate(self.root)
+
+
+if __name__ == "__main__":
+    unittest.main()

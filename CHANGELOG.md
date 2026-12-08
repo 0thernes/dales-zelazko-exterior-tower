@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+The expanded affine paper bounds the Hausdorff dimension of phases with a positive growth limit strictly between $1-2^{-521}$ and one. It gives an exact dimension formula at an existential positive growth rate. [Revised paper](papers/affine-endpoint/affine-endpoint.pdf) · [Proof and definitions](research/affine-endpoint.md#7-entropy-and-the-dimension-of-positive-fourier-growth)
+
 The completed lamplighter tensor has a nilpotent image under every finite-dimensional unital complex algebra representation. The formal verification now checks the literal statements and axiom sets of five companion theorems. [Representation proof](research/lamplighter-representations.md) · [Formal contracts](lean/CompanionContracts.lean)
 
 Added command-line regression cases for the documented word examples and stricter checks for rational Fourier Gram expressions. The verification receipt records a fresh download and byte comparison of all six v0.2.0 assets. [Release receipt](audit/release-0.2.0.md)

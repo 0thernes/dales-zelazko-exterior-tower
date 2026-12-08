@@ -4,6 +4,8 @@ This note concerns the two affine unitaries in $C^*(BS(1,2))$ paired with the su
 
 [Typeset paper](../papers/affine-endpoint/affine-endpoint.pdf) · [TeX source](../papers/affine-endpoint/affine-endpoint.tex) · [Affine coefficient algebra](matrix-images.md) · [Generator-change paper](../papers/generator-changes/generator-changes.pdf)
 
+**Revised edition, December 8, 2026.** The [entropy and dimension theorem](#7-entropy-and-the-dimension-of-positive-fourier-growth) identifies an exact positive exponent level and confines the Hausdorff dimension of all positive-limit phases to $(1-2^{-521},1)$.
+
 ## Contents
 
 - [1. The Fourier functions](#1-the-fourier-functions)
@@ -12,6 +14,7 @@ This note concerns the two affine unitaries in $C^*(BS(1,2))$ paired with the su
 - [4. A negative Haar block forces a positive supremum exponent](#4-a-negative-haar-block-forces-a-positive-supremum-exponent)
 - [5. Scope and periodic controls](#5-scope-and-periodic-controls)
 - [6. A singular maximizing measure and a dimension bound](#6-a-singular-maximizing-measure-and-a-dimension-bound)
+- [7. Entropy and the dimension of positive Fourier growth](#7-entropy-and-the-dimension-of-positive-fourier-growth)
 - [Appendix A. Recovering the radius from the Fourier envelope](#appendix-a-recovering-the-radius-from-the-fourier-envelope)
 - [Appendix B. An alternative implication by entropy](#appendix-b-an-alternative-implication-by-entropy)
 - [Finite controls and Lean replay](#finite-controls-and-lean-replay)
@@ -156,6 +159,72 @@ $$
 
 Fix $0<a\le(\log 2)/2$. For $0<b<a$ at most $(1+4\pi)2^n d_n e^{-2bn}$ cells meet the level $F_n\ge e^{bn}$. Every phase with $\limsup_n f_n(t)/n\ge a$ belongs to these cells at infinitely many lengths. For $s>1-2b/\log 2$ the sum over all sufficiently large $n$ of these covering counts times $2^{-ns}$ is the tail of a convergent series, since $d_n^{1/n}\to1$. The Hausdorff $s$-measure of the limsup set is zero. Taking $b\uparrow a$ gives dimension at most $1-2a/\log2$. Applying this to $a=\alpha$, which is at most $(\log2)/2$ by the uniform input norm, proves (3).
 
+## 7. Entropy and the dimension of positive Fourier growth
+
+Let $E_\beta=\{t:\lim_{n\to\infty} f_n(t)/n=\beta\}$, where $f_n=\log F_n$ and $\log 0=-\infty$. Put $G=\bigcup_{\beta>0}E_\beta$, $U=\{t:\limsup_n f_n(t)/n\ge0\}$ and $\alpha=\log R$. For some $\beta\in(0,\alpha]$ there is an ergodic doubling-invariant probability $\eta$ on the circle with $\eta(E_\beta)=1$ and
+$$
+\dim_{\mathrm H} E_\beta=\frac{h_\eta(T)}{\log 2}
+=1-\frac{2\beta}{\log 2}.
+$$
+For the printed parameters the dimensions also satisfy
+$$
+1-2^{-521}<1-\frac{2\alpha}{\log 2}
+\le\dim_{\mathrm H}G\le\dim_{\mathrm H}U
+\le1+\frac{\log c}{bN\log 2}<1,
+$$
+with $b,N,c$ from the negative Haar block estimate. All logarithms are natural. The result leaves open whether any level attaining the dimension formula has $\beta=\alpha$.
+
+**The finite partition sums.** Let $\Sigma=\{0,1\}^{\mathbb N}$ with left shift $\sigma$, fair Bernoulli measure $m$ and continuous coding $\kappa(x)=\sum_{j\ge1}x_j2^{-j}\bmod1$. Then $\kappa\sigma=T\kappa$ and $\kappa_*m$ is Haar. Pull $F_n,f_n$ back along $\kappa$, retaining their names. Cylinders $[w]$ are clopen and their images are the closed dyadic intervals. For $Z_n=\sum_{|w|=n}\sup_{[w]}F_n^2$, Parseval and the dyadic supremum estimate give
+$$
+2^n d_n\le Z_n\le (1+4\pi)2^n d_n.
+$$
+The lower bound uses the average on each cell. Since $\log d_n=o(n)$, the exponential growth rate of $Z_n$ is $\log 2$. We now identify this pressure with an entropy supremum. The general subadditive thermodynamic formalism is classical. The finite argument below allows zeros of the Fourier norms. [Cao, Feng and Huang](https://doi.org/10.3934/dcds.2008.20.639)
+
+For a probability $\xi$ on $\Sigma$ let $H_n(\xi)=-\sum_{|w|=n}\xi[w]\log\xi[w]$, with $0\log 0=0$. For an invariant $\xi$, write $h_\xi=\lim H_n(\xi)/n$ and $\lambda_\xi=\inf_{n\ge1}n^{-1}\int f_n\,d\xi$. Subadditivity makes this infimum the limit, possibly $-\infty$. The log-sum inequality for the cell weights $\sup_{[w]}F_n^2$ yields
+$$
+H_n(\xi)+2\int f_n\,d\xi\le\log Z_n.
+$$
+Consequently $h_\xi+2\lambda_\xi\le\log 2$ for every invariant $\xi$.
+
+**An invariant measure attaining equality.** For $d\nu_n=F_n^2\,dm/d_n$, Jensen's inequality on each length-$n$ cylinder applied to $s\log s$ yields
+$$
+n\log 2-H_n(\nu_n)\le
+\int\log(d\nu_n/dm)\,d\nu_n=2\int f_n\,d\nu_n-\log d_n.
+$$
+The zero-density terms have value zero. The integrals are finite because the density is bounded at each fixed $n$. Put $\xi_n=n^{-1}\sum_{i=0}^{n-1}\sigma_*^i\nu_n$. Compactness gives a subsequential limit $\xi$, invariant by telescoping. Fix $k\ge1$, $n\ge2k$ and $A>0$. Set $C=(\log 2)/2$ and $g_{k,A}=\log\max(F_k,e^{-A})$, a bounded continuous majorant of $f_k$. For each initial offset $0\le r<k$, partition the first $n$ symbols into its leading $r$ symbols, full $k$-blocks, and the final remainder. Sum the $k$ inequalities from entropy subadditivity and use concavity of $H_k$. The boundary pieces have at most $2(k-1)$ symbols and every admissible block start appears exactly once. Thus
+$$
+\frac{H_n(\nu_n)}n
+\le\frac{H_k(\xi_n)}k+\frac{2(k-1)\log 2}{n}.
+$$
+Each $f_s\le sC$. The same offset count for subadditivity of $f_n$ gives the sum over starts $0,\ldots,n-k$ divided by $k$, plus $2(k-1)C$. Replace the summands by $g_{k,A}$ and add the last $k-1$ starts at a cost of at most $(k-1)A/k$. Integration gives
+$$
+\frac1n\int f_n\,d\nu_n\le
+\frac1k\int g_{k,A}\,d\xi_n+
+\frac{2(k-1)C+(k-1)A/k}{n}.
+$$
+The cylinder probabilities and $g_{k,A}$ are continuous in the required weak-limit tests. Combine the three inequalities, let $n$ tend to infinity along the chosen subsequence, and then let $A\to\infty$ by monotone truncation from above. For every $k$,
+$$
+k\log 2\le H_k(\xi)+2\int f_k\,d\xi.
+$$
+In particular $\int f_k\,d\xi\ge0$, and $f_k$ is integrable. Sending $k\to\infty$ and using the upper bound proves
+$$
+h_\xi+2\lambda_\xi=\max_{\zeta\ {\rm invariant}}(h_\zeta+2\lambda_\zeta)=\log 2.
+$$
+
+**Ergodic components and an exact level.** Let $\tau$ be the ergodic decomposition law of $\xi$. For each invariant $\eta$, the sequence $a_j(\eta)=2^{-j}\int f_{2^j}\,d\eta$ decreases to $\lambda_\eta$ by subadditivity and Fekete's lemma. Monotone convergence applied to $C-a_j(\eta)\ge0$ yields $\lambda_\xi=\int\lambda_\eta\,d\tau(\eta)$, including possible negative infinite values of $\lambda_\eta$. Since $\lambda_\xi$ is finite here, almost every component has finite $\lambda_\eta$. The upper bounds on $f_n$ then give integrability of every $f_n$ on such a component. Kingman's subadditive theorem identifies its almost sure exponent with $\lambda_\eta$. Metric entropy also decomposes affinely. Since each component satisfies $h_\eta+2\lambda_\eta\le\log 2$, equality holds for almost every component. [Kingman](https://doi.org/10.1214/aop/1176996798) · [Morris, Appendix A](https://arxiv.org/abs/1109.4615) · [Lindenstrauss, Meiri and Peres, §9](https://www.emis.de/journals/Annals/149_3/lindens.pdf#page=27)
+
+Choose such an ergodic component. Its exponent $\beta=\lambda_\eta$ is nonnegative since $h_\eta\le\log 2$. Equality $\beta=0$ would force $h_\eta=\log 2$, hence $H_k(\eta)=k\log 2$ for every $k$ and uniform probability for every cylinder. This characterizes the fair Bernoulli measure, whose exponent is strictly negative by the Haar estimate. Thus $\beta>0$. The uniform envelope gives $\beta\le\alpha$. Rational phases eventually have $F_n=0$, so the component gives zero mass to every code of a rational phase. Away from the countable set of double codings the shift and doubling are measurably conjugate. Its projection, also written $\eta$, therefore has the same entropy and gives full measure to $E_\beta$. The circle and shift entropy suprema agree. A doubling-invariant probability lifts by the binary expansion using terminal zeros at dyadic points, and the equilibrium just constructed projects with its entropy unchanged.
+
+For an ergodic doubling-invariant probability, the Hausdorff dimension of the measure equals $h_\eta(T)/\log 2$ by Shannon--McMillan--Breiman and the dyadic covering lemma. In particular that number lower-bounds the dimension of every full-measure Borel set. One direct lower-bound proof restricts to a positive-measure subset of $E_\beta$ on which the masses of all sufficiently fine cylinders containing the point are at most $2^{-ns}$, for $s<h_\eta(T)/\log 2$. An interval of length between $2^{-n-1}$ and $2^{-n}$ meets at most two such cells up to endpoints. Its restricted measure is at most $2^{1+s}$ times its length to the power $s$. The earlier level-set cover gives $\dim_{\mathrm H} E_\beta\le1-2\beta/\log 2$. The entropy identity proves equality. [Lindenstrauss, Meiri and Peres, equation (30)](https://www.emis.de/journals/Annals/149_3/lindens.pdf#page=27)
+
+**A strict bound for the whole nondecaying set.** Use the dyadic majorant $Y$, $\gamma=-\int Y$ and $0<c<1$ from the deviation argument. For $h\ge1$ set $m=bh$ and
+$$
+B_h=\left\{t:\sum_{i=0}^{m-1}Y(T^{iN}t)\ge-\gamma m/2\right\}.
+$$
+In the terminal-zero convention $B_h$ is a union of half-open dyadic cells of depth $D_h=(bh+b-1)N$. Indeed the last sampled block starts after $(bh-1)N$ digits and uses $bN$ more. Its Haar probability is at most $bc^h$, so it uses at most $bc^h2^{D_h}$ cells. Outside $B_h$ one has $f_{bhN}<-\gamma bh/2$. If only finitely many $B_h$ contain a phase, writing $n=bhN+r$ with $0\le r<bN$ gives $f_n\le f_{bhN}+rC$ and hence $\limsup f_n/n\le-\gamma/(2N)$. Thus $U\subset\limsup_h B_h$. For $s>1+\log c/(bN\log 2)$ the cover costs at most $\sum_{h\ge h_0}bc^h2^{(1-s)D_h}$, a geometric tail tending to zero. This proves the strict upper bound. The lower bound follows from $E_\beta\subset G\subset U$, $\beta\le\alpha<2^{-523}$ and $\log 2>1/2$. It also gives $\beta\ge-\log c/(2bN)$ for every ergodic component attaining the entropy identity.
+
+**Scope of the exponent.** For a separate shift model choose $p=(3/4,1/4)$ and set $W_n^2(x)=\prod_{i=1}^n 2p_{x_i}$. Then $\int W_n^2\,dm=1$. For Bernoulli symbol frequencies $q$, its entropy plus twice its exponent is $\log 2-\sum_i q_i\log(q_i/p_i)$. The pressure is attained at $q=p$, where the exponent is strictly below the supremum attained on the all-zero sequence. This illustrates why the pressure identity alone cannot identify the exterior tower's $\beta$ with $\alpha$.
+
 ## Appendix A. Recovering the radius from the Fourier envelope
 
 For completeness, $V=\mathbb C^2$, $E_0=V$, $q_0=2$ and $L_0=1$. Set $r_j=8m_j$, $k_j=q_{j-1}^{4m_j}$, $L_j=r_j k_j L_{j-1}$, $E_j=\bigwedge^{k_j}(E_{j-1}^{\otimes r_j})$ in the Hilbert tensor power, and $q_j=\binom{k_j^2}{k_j}$. The strict lower bound uses $m_j\ge17$. The previously established numerical upper bound $R<\exp(2^{-523})$ also uses the printed $m_1\ge128$. For each $j$ the space of length-$n$ windows is the span of arbitrary prefix and suffix contractions of aligned tensor powers of $E_j$. The stabilized space $H_n$ is the intersection over $j$ of these spaces. The algebra multiplies homogeneous tensors by concatenation followed by Hilbert projection and completes the direct sum in the norm $\sum_n e^{g(n)}\|a_n\|$, where the printed weight is monotone, submultiplicative after exponentiation and satisfies $g(n)=o(n)$. We use the submitted nonzero fibers and the inclusion $H_{n+s}\subset H_n\otimes H_s$. Completeness and the claimed radicality of the augmentation ideal play different roles. The strict endpoint proof uses the graded norm and the fiber properties alone.
@@ -195,3 +264,7 @@ Integrate against $\nu_n$ and divide by $n$. The left integral is nonnegative. T
 The exact checker tests the exterior projection at packet dimension four, complex Fourier products against nonorthogonal alignments, and a binary deviation bound with dependent residue classes. Run `python -B tools/check_affine_endpoint.py`. It enumerates 43,688 binary strings. The infinite-stage assertions have the proofs above. [Checker](../tools/check_affine_endpoint.py)
 
 Lean 4.35.0 verified the final scalar implication of §4. Under the eventual finite mass inequality, convergence of the global root limit and the positivity assumptions, the theorem gives $c^{-1/(2bN)}\le R$ and $1<R$. Every declaration in this file reports only `propext`, `Classical.choice` and `Quot.sound`. The tower and ergodic arguments supplying its hypotheses are proved above. [Formal statement](../lean/AffineEndpoint.lean) · [Compiler receipt](../evidence/affine-endpoint-lean.txt) · [Pinned replay](../lean/README.md)
+
+The finite-block entropy inequalities, ergodic decomposition and Hausdorff dimension conclusions in §7 are paper proofs. The Lean endpoint declaration covers the scalar implication of §4.
+
+The Bernoulli comparison in §7 is also checked exactly. Over 256 binary words of length eight, the exponential of eight times the fair, pressure-selected and maximal growth rates is respectively $9/16$, $27/16$ and $81/16$. This tests the distinction between the two extremization problems in that comparison model.

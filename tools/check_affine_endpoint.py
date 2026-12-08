@@ -295,6 +295,40 @@ def deviation_controls():
     }
 
 
+def bernoulli_pressure_control():
+    """Exact eight-symbol check for the separate Bernoulli comparison."""
+    n = 8
+    tilted_mass = F(0)
+    tilted_zeros = F(0)
+    fair_zeros = F(0)
+    max_squared_norm = F(0)
+    for word in itertools.product((0, 1), repeat=n):
+        zeros = word.count(0)
+        squared_norm = F(3**zeros, 2**n)
+        mass = squared_norm / 2**n
+        tilted_mass += mass
+        tilted_zeros += zeros * mass
+        fair_zeros += F(zeros, 2**n)
+        max_squared_norm = max(max_squared_norm, squared_norm)
+    require(tilted_mass == 1, "incorrect normalized Fourier mass in Bernoulli toy")
+    require((fair_zeros, tilted_zeros) == (4, 6), "incorrect Bernoulli frequencies")
+    # exp(8 * growth) = 3 ** (4 * zero frequency) / 16.
+    fair = F(3 ** int(4 * fair_zeros / n), 16)
+    tilted = F(3 ** int(4 * tilted_zeros / n), 16)
+    peak = F(81, 16)
+    require(max_squared_norm == peak**2, "incorrect Bernoulli peak growth")
+    require(
+        fair == F(9, 16) < 1 < tilted == F(27, 16) < peak,
+        "pressure-selected and maximal growth must differ in the Bernoulli toy",
+    )
+    return {
+        "words": 2**n,
+        "exp_eight_times_fair_rate": str(fair),
+        "exp_eight_times_pressure_rate": str(tilted),
+        "exp_eight_times_peak_rate": str(peak),
+    }
+
+
 if __name__ == "__main__":
     print(
         json.dumps(
@@ -302,6 +336,7 @@ if __name__ == "__main__":
                 "wedge": wedge_controls(),
                 "adaptive": phase_controls(),
                 "large_deviation_toy": deviation_controls(),
+                "bernoulli_comparison": bernoulli_pressure_control(),
             },
             indent=2,
         )
