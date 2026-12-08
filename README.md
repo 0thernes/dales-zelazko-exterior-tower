@@ -29,6 +29,7 @@ The positive result extends on paper to every algebra with finite-dimensional se
 | Can we compute the finite window projections analytically? | [Singlet model, every degree](research/singlet-windows.md) |
 | What does a change of the two generators do to their radius? Which substitutions are bounded? | [Generator-change paper](papers/generator-changes/generator-changes.pdf) · [Proofs, word indices and exact checks](research/generator-index.md) |
 | Can a tensor have disk spectrum if every finite matrix image on its coefficient factor is nilpotent? | [Exact unit disk, nilpotence indices and resolvents on finite trees](research/tree-images.md) · [Affine unitary variant](research/matrix-images.md) · [Quantitative disk bound and product-state overlap](papers/generator-changes/generator-changes.pdf) |
+| How long can a matrix pencil survive before its first zero power? | [Sharp index and explicit witness](research/matrix-pencil-indices.md) · [Paper](papers/lamplighter/lamplighter.pdf) |
 | Which positive classification and which radius inequalities did Lean verify? | [Definitions, source and replay](lean/README.md) |
 | How many consecutive bits look exactly fair in the unique measure of maximal entropy? | [Exact window laws and first correlation](research/local-marginals.md) |
 | Which published files can I verify against their tagged Git objects? | [File-by-file release index](audit/review-index.md) |
@@ -47,6 +48,7 @@ python tools/tensor_check.py
 python -B tools/check_lamplighter.py
 python -B tools/check_marginals.py
 python -B tools/check_principal_ideals.py
+python -B tools/check_matrix_pencil.py
 python -B -m unittest discover -s tests -v
 python tools/agent_context.py --check
 ```

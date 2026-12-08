@@ -53,6 +53,8 @@ jobs:
         run: |
           python -B tools/check_lamplighter.py
           python -B tools/check_marginals.py
+      - name: Verify the signed matrix-pencil witness
+        run: python -B tools/check_matrix_pencil.py
       - name: Enumerate principal maximal ideals in finite models
         run: python -B tools/check_principal_ideals.py
       - name: Verify the complex tensor coefficients

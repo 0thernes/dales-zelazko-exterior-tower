@@ -8,6 +8,7 @@ verify:
 	python -B tools/check_lamplighter.py
 	python -B tools/check_marginals.py
 	python -B tools/check_principal_ideals.py
+	python -B tools/check_matrix_pencil.py
 
 paper: tower-paper generator-paper lamplighter-paper
 

@@ -100,6 +100,70 @@ Cutting off all degrees above $N$ gives a finite-dimensional quotient algebra $A
 For a representation $\varphi$ on $V$, let $E=\varphi(1\otimes\A)$ and $N=\varphi(1\otimes J)$. The image of the positive-degree polynomial core is a finite-dimensional linear subspace, hence closed. By density its image is all of $N$. Every element of the core is nilpotent by the exterior-block argument in \cite[companion growth note, \S3]{radius}. Thus $N$ is a nil ideal of $E$. For $b\in N$ and $e\in E$, the finite geometric series in $eb$ inverts $1-eb$, giving $N\subseteq\rad E$. The radical of a finite-dimensional algebra is nilpotent. The descending spaces $V,NV,N^2V,\ldots$ decrease strictly until zero (an equality would persist), so $N^dV=0$. Images of $D\otimes1$ commute with $E$, whence $\varphi(T)^dV\subseteq N^dV$. Moreover $NV$ is invariant under both factors, hence under the completed product. For irreducible $V$, nilpotence rules out $NV=V$ and forces $NV=0$.
 \end{proof}
 
+\section{How long can a matrix pencil survive?}
+The finite coefficient models still have an infinite-dimensional second
+factor. Their powers obey a different bound from that for representations
+of the entire product on a finite-dimensional space. The following
+result deals with arbitrary matrix coefficients, including pairs that
+do not satisfy the lamplighter relations.
+
+\begin{theorem}\label{th:pencil}
+Write $B=B_1=8m_1$, $k=k_1=2^{B/2}$. For each $1\le d\le k/2$, the
+maximum nilpotence index of
+$S=M_0\otimes x_0+M_1\otimes x_1$ over $M_0,M_1\in M_d(\C)$ equals
+$4dB-1$. Integer matrices attain the maximum.
+\end{theorem}
+\begin{proof}
+Define $\Phi_n(e_w)=M_{w_1}\cdots M_{w_n}$. The vector-space quotient
+in degree $n$ is by $H_n^\perp$, and $H_n$ is stable under coordinate
+conjugation. Thus $S^n=0$ exactly when $\Phi_n$ annihilates $H_n$.
+Every length-$4dB-1$ window contains at least $4d-1$ complete packets.
+If it meets at most two exterior blocks, one contains at least $2d$
+consecutive complete packets; otherwise there is a whole block with at
+least $2d$ slots. For every stage-one slice in this alignment the tensor
+is alternating in those $2d$ slots. Matrix evaluation contracts them by
+the standard polynomial $s_{2d}$ of $M_d$, which vanishes by
+Amitsur--Levitzki \cite{al}. Expanding the surrounding coordinates into
+elementary tensors proves the upper bound in every alignment.
+
+For the reverse bound choose real integer matrices with $M_0$ invertible
+and with $\Phi_{B-1}$ onto $M_d(\mathbb R)$ on real tensors. For $d=1$
+take $M_0=M_1=1$. Otherwise, put $h=\lceil\log_2 d\rceil$. By
+Klep--\v Spenko \cite[Theorem 2.2]{ks}, some $d^2$ words of length
+$2h$ have a coordinate determinant which is a nonzero polynomial in
+the entries of two matrices. Its product with $\det M_0$ is nonzero
+at some integer point by the polynomial identity principle. Since
+$2h\le B-2$, prefixing by $M_0^{B-1-2h}$ gives the required span.
+
+Make the list $A_i$ of $2d-1$ matrix units by traversing the directed
+path $1\to2\to\cdots\to d$ and inserting a loop at each vertex before
+leaving it, including the terminal loop. In their alternating product
+the only nonzero ordering is this traversal, giving $E_{1d}$. In a
+left exterior block take packets $e_0\otimes u_i$ with
+$\Phi_{B-1}(u_i)=M_0^{-1}A_i$ and a distinguished packet
+$e_1\otimes u$ with $\Phi_{B-1}(u)=I$. These $2d$ real packets are
+independent by independence of the matrix units and the marked first
+bit. Extend them to $k$ independent packets, antisymmetrize, and
+contract the first $k-2d$ packet slots with dual vectors selecting the
+added ones. Contract the next single bit with $e_1^*$. The distinguished
+packet must occur there, so the remaining contiguous $2dB-1$ bits
+evaluate to a nonzero multiple of $I E_{1d}$. In a right block use the
+reversed directed path to obtain $E_{d1}$, place the marked bit at
+the end, and take the ordinary packet evaluations via
+$\Phi_{B-1}(u'_i)=A'_iM_0^{-1}$. Suffix contractions yield another
+$2dB-1$ bits with evaluation a nonzero multiple of $E_{d1}I$.
+Together these are a single window across the block boundary.
+Two adjacent exterior blocks persist under all later tower stages
+\cite[companion computation, \S3]{radius}. The resulting real window in
+$H_{4dB-2}$ evaluates to a nonzero multiple of $E_{11}$.
+\end{proof}
+With $B=1024$ the range is $1\le d\le2^{511}$. At its endpoint the
+largest index is $2^{523}-1$. This value follows from the theorem;
+the matrix dimension precludes direct enumeration at that endpoint.
+For $2d>k$ one can take a later stage $j$ with $k_j\ge2d$ and apply
+the same upper argument to raw packets of length $B_j$. The corresponding
+bound $4dB_j-1$ has no matching lower bound established here.
+
 \paragraph{Verification and scope.}
 The finite oracle in the accompanying repository computes signed group-ring products independently of the cylinder action and enumerates small exterior-packet models. The infinite-dimensional assertions above are paper proofs. Neither the small models nor the Lean replay of \cite{tower} formalizes them. This draft has not received independent external mathematical review.
 
@@ -108,5 +172,7 @@ The finite oracle in the accompanying repository computes signed group-ring prod
 \bibitem{radius} 0thernes research project. \emph{The joint spectral radius of an exterior tower}, with \href{https://github.com/0thernes/dales-zelazko-exterior-tower/blob/main/research/positive.md}{proofs of graded growth and stable nilpotence} and the \href{https://github.com/0thernes/dales-zelazko-exterior-tower/blob/main/research/computation.md}{companion computation of periodic word indices}, 2026.
 \bibitem{lamp} R. Flores, S. Pooya and A. Valette. \emph{K-homology and K-theory for the lamplighter groups of finite groups}. Proc. Lond. Math. Soc. \href{https://doi.org/10.1112/plms.12061}{doi:10.1112/plms.12061}.
 \bibitem{st} V. S. Shulman and Y. V. Turovskii. \emph{Topological radicals, I. Basic properties, tensor products and joint quasinilpotence}. \href{https://arxiv.org/abs/1208.4573}{arXiv:1208.4573}.
+\bibitem{al} A. S. Amitsur and J. Levitzki. \emph{Minimal identities for algebras}. Proc. Amer. Math. Soc. 1 (1950), 449--463. \href{https://doi.org/10.2307/2032312}{Publisher record}.
+\bibitem{ks} I. Klep and \v S. \v Spenko. \emph{Sweeping words and the length of a generic vector subspace of $M_n(\mathbb F)$}. J. Combin. Theory Ser. A 143 (2016), 56--65. \href{https://arxiv.org/abs/1506.03460}{Author manuscript}.
 \end{thebibliography}
 \end{document}
