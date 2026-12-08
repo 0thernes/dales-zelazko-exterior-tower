@@ -4,7 +4,7 @@ Let $A_g$ be the submitted exterior-tower Banach algebra of faddat, OpenAI Astra
 $$
 T=U_0\otimes x_0+U_1\otimes x_1\in C\widehat\otimes_\pi A_g
 $$
-whose spectrum is a closed disk of radius $R$ with $1\le R\le\sqrt2$. For **every** finite-dimensional representation $\rho:C\to M_d(\mathbb C)$ by *-homomorphisms, the element $(\rho\otimes1)T$ is nilpotent. The coefficient algebra is nuclear, stably finite, and has a separating countable family of finite-dimensional representations. The norm throughout is the Banach projective tensor norm. [Submitted construction](https://github.com/lefttosolve2/open-math-agents/pull/227766)
+whose spectrum is a closed disk of radius $R$ with $1\le R\le\sqrt2$. For **every** finite-dimensional representation $\rho:C\to M_d(\mathbb C)$ by *-homomorphisms, the element $(\rho\otimes1)T$ is nilpotent. The coefficient algebra is nuclear, stably finite, and has a separating countable family of finite-dimensional representations. The norm throughout is the Banach projective tensor norm. The strict lower bound $1<R$ for the printed parameters follows from a Haar-average estimate and Parseval's identity. [Endpoint proof](affine-endpoint.md) · [Submitted construction](https://github.com/lefttosolve2/open-math-agents/pull/227766)
 
 ## Contents
 
@@ -44,7 +44,7 @@ The tower gives $d_n\ge1$, $d_n^{1/n}\to1$ and $\omega(n)^{1/n}\to1$. The spectr
 
 The [generator-change paper, §6](../papers/generator-changes/generator-changes.pdf) sharpens the interval from §2 to $1\le R<\sqrt2\,\rho<\exp(2^{-523})$ for the printed tower parameters. It reduces the exact value to a one-variable extremum at each exterior stage. The strict upper estimate uses both the projective tensor norm and the Fourier structure of these particular affine permutations.
 
-At the first exterior stage, let $k$ be the exterior degree and $\delta_k$ the negative logarithm of the maximum normalized Fourier-packet Gram determinant. For the printed parameters, $(1-2^{-500})/(2k^2)<\delta_k<1/(2k^2)$. Using this optimum and the same later-stage estimates removes less than a fraction $1/[k(k-1)]$ of $\log(\sqrt2\,\rho)$. The resulting bound still allows both $R=1$ and $R>1$. [First-stage proof and reproducible checks](affine-gram.md)
+At the first exterior stage, let $k$ be the exterior degree and $\delta_k$ the negative logarithm of the maximum normalized Fourier-packet Gram determinant. For the printed parameters, $(1-2^{-500})/(2k^2)<\delta_k<1/(2k^2)$. Using this optimum and the same later-stage estimates removes less than a fraction $1/[k(k-1)]$ of $\log(\sqrt2\,\rho)$. That upper estimate alone allows equality at the lower endpoint. A separate proof using all Fourier phases establishes $R>1$. [Strict lower bound](affine-endpoint.md) [First-stage proof and reproducible checks](affine-gram.md)
 
 For $\lambda\ne0$, a solution of $(\lambda1-T)Y=1$ in the completed projective tensor algebra must have $n$-th degree component $Y_n=\lambda^{-n-1}T^n$. This follows from $Y_0=\lambda^{-1}1$ and $\lambda Y_{n+1}=TY_n$. The identities extend from finite sums by continuity of multiplication and the degree projections $1\otimes\pi_n$, each of norm at most one. If $0<|\lambda|<R$ the required components have unbounded norm by the spectral radius formula, whereas $\|Y_n\|\le\|Y\|$. At zero the degree-zero equation is impossible. Closedness gives the boundary, and $|\lambda|>R$ belongs to the resolvent set. This proves the full disk assertion.
 

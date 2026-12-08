@@ -4,6 +4,11 @@ import argparse
 import sys
 from pathlib import Path
 
+if __package__:
+    from .generated_output import write_generated_bytes
+else:
+    from generated_output import write_generated_bytes
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = (ROOT / "AGENTS.md", ROOT / "docs" / "build-standard.md")
 OUTPUT = ROOT / "llms-full.txt"
@@ -21,7 +26,7 @@ def main():
             return 0
         print("Regenerate llms-full.txt with python tools/agent_context.py.", file=sys.stderr)
         return 1
-    OUTPUT.write_bytes(expected)
+    write_generated_bytes(OUTPUT, expected)
     return 0
 
 

@@ -1,6 +1,6 @@
 name = "ExteriorTowerPhase"
 version = "0.2.0"
-defaultTargets = ["PhaseBound", "FiniteDivision"]
+defaultTargets = ["PhaseBound", "FiniteDivision", "AffineEndpoint"]
 
 [[require]]
 name = "mathlib"
@@ -12,3 +12,6 @@ name = "PhaseBound"
 
 [[lean_lib]]
 name = "FiniteDivision"
+
+[[lean_lib]]
+name = "AffineEndpoint"

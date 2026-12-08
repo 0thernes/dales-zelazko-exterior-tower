@@ -22,3 +22,5 @@
 The original Lean declaration proves C01 and the additional formalization proves C11. The other claims have the specific evidence listed above. Historical priority and external peer review of the additional deductions are unverified.
 
 The [generator and operator claim ledger](research/generator-index.md) covers determinant covariance, bounded substitutions, sharp word indices, the maximizing measure on the support shift and essential multiplication norms. Each entry names its proof and a way to challenge it.
+
+For the printed affine model, G8 has the strict lower bound $R>1$. Its proof combines a first-stage Jensen deficit, control of nonorthogonal window spaces and a finite-block deviation estimate. The new proof and its numerical controls have distinct scopes. [Affine endpoint paper](papers/affine-endpoint/affine-endpoint.pdf) · [Detailed argument](research/affine-endpoint.md)

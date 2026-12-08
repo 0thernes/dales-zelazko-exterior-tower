@@ -1,0 +1,10 @@
+Finite-block endpoint proof. Native Windows replay with existing compiled dependencies.
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Source SHA-256 e3d893d83824bffe0dbd0283dda9f62906b671739cb75d1c520f697a568e91a7
+Command: lean -j1 -M4096 -DmaxHeartbeats=700000 -DwarningAsError=true AffineEndpoint.lean
+Assumptions: positive block lengths, decay, 0<c<1, positive peaks and limiting radius, global root-limit convergence, and eventual finite mass lower estimate. The determinant, phase, and large-deviation arguments supplying the hypotheses remain mathematical proofs in the paper.
+'ExteriorTower.Affine.endpoint_from_root_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExteriorTower.Affine.mass_forces_log_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExteriorTower.Affine.endpoint_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit code 0
