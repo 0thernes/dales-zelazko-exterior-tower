@@ -4,6 +4,9 @@
 \usepackage[unicode,colorlinks=true,urlcolor=blue!50!black,linkcolor=blue!50!black]{hyperref}
 \usepackage{xcolor}
 \usepackage{enumitem}
+\hypersetup{pdftitle={Determinant covariance of the joint spectral radius in a binary exterior tower},
+pdfauthor={0thernes research workspace},pdfsubject={Banach algebras, exterior powers and product-state overlap},
+pdfkeywords={Dales-Zelazko, joint spectral radius, geometric entanglement, finite matrix images}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -28,7 +31,11 @@ substitution on the completed algebra. We classify all bounded homogeneous
 linear substitutions. The proof uses concentration of the Hamming weights of
 an exterior basis and decay of dimension per tensor letter. We also derive
 the original pair's exact radius as an infinite product. The results concern
-the Hilbert-fiber norm with a subexponential degree weight.
+the Hilbert-fiber norm with a subexponential degree weight. The same
+radius determines the minimum logarithmic geometric entanglement per qubit
+in the stabilized fibers. A tensor over the group \(C^*\)-algebra of \(BS(1,2)\)
+has disk spectrum although all its finite-dimensional coefficient images
+are nilpotent.
 \end{abstract}
 \tableofcontents
 
@@ -279,6 +286,145 @@ degree that quotient map has norm one, attained on a coordinate vector.
 This explains precisely where the two norms diverge. In either case
 the positive lower bound required by the source's spectral corollary survives.
 
+\section{Product-state overlap and finite matrix images}
+Let \(\beta_n\) be the supremum of \(\|P_n(v_1\otimes\cdots\otimes v_n)\|_2\)
+over unit vectors \(v_i\in\C^2\), chosen independently at every site.
+The maximal overlap of a unit vector \(h\) with a pure product state
+defines its logarithmic geometric entanglement
+\(E_G(h)=-2\log_2\max_v|\langle h,v\rangle|\)~\cite{ent}.
+
+\begin{theorem}\label{t:product}
+With \(\rho=\radj(\{x_0,x_1\})\), one has
+\[
+ \lim_{n\to\infty}\beta_n^{1/n}=\rho,\qquad
+ \lim_{n\to\infty}\frac1n\min_{\substack{h\in H_n\\\|h\|_2=1}}
+       E_G(h)=-2\log_2\rho .
+\]
+\end{theorem}
+\begin{proof}
+The maximal product overlap with \(E_j\) is exactly \(\alpha_j\) from
+Theorem~\ref{t:radius}. For the upper bound, project the product input
+in each packet onto \(E_{j-1}^{\otimes r}\), obtaining vectors
+\(z_1,\ldots,z_k\) with \(\|z_i\|\le\alpha_{j-1}^r\) by induction.
+Antisymmetrization is an orthogonal projector and its squared projection
+norm on \(\bigotimes_i z_i\) is
+\(\det[\langle z_i,z_\ell\rangle]_{i,\ell}/k!\), by expanding the
+alternating sum. Hadamard's inequality bounds this by
+\(\alpha_{j-1}^{2rk}/k!=\alpha_j^2\).
+A supported coordinate word attains equality. The initial bound is one.
+The fresh-macroblock projection argument in Theorem~\ref{t:radius} uses
+only factorization of the input and this stage-wise maximum. It therefore
+gives \(\limsup_n\beta_n^{1/n}\le\alpha_j^{1/L_j}\) for every \(j\):
+the subsequence argument applies since window splitting also gives
+\(\beta_{a+b}\le\beta_a\beta_b\). The coordinate inputs supply
+\(\beta_n\ge b_n\). Finally the maximum over both \(v\) and unit \(h\in H_n\)
+equals \(\beta_n\), by the Hilbert projection identity.
+\end{proof}
+
+\begin{corollary}\label{c:disk}
+There exist two unitaries \(U_0,U_1\) generating the nuclear, stably finite
+coefficient algebra \(C=C^*(BS(1,2))\) for which
+\[
+    T=U_0\otimes x_0+U_1\otimes x_1\in C\widehat\otimes_\pi A_g,\qquad
+    \sigma(T)=\{z:|z|\le R\},\qquad
+    1\le R<\sqrt2\,\rho<\exp(2^{-523}).
+\]
+Every finite-dimensional coefficient representation maps \(T\) to a
+nilpotent element. The group algebra has a separating family of such
+representations.
+\end{corollary}
+\begin{proof}
+Use the affine model \(BS(1,2)=\mathbb Z[1/2]\rtimes\mathbb Z\)~\cite{bs}.
+Let \(D,P\) represent multiplication by two and translation by one,
+and take \(U_0=D,\ U_1=PD\). Then \(U_w=P^{b(w)}D^n\) for a word
+of length \(n\), where \(b(w)=\sum_{i=1}^n2^{i-1}w_i\) in this proof.
+Reduce the affine action modulo \(2^m-1\) for \(m\ge2\). The coordinate
+permutations separate the group algebra: normalized fixed-point counts
+of any nonidentity affine map converge to zero. Indeed, after clearing
+dyadic denominators the congruence for a fixed point has boundedly many
+solutions if the slope differs from one, and a nonzero translation has
+none for large \(m\). The coordinate traces therefore converge to the
+canonical group trace, which is faithful on the full group algebra by
+amenability. The solvable group is amenable, hence its group algebra is
+nuclear, and its separating finite representations give stable finiteness.
+
+At \(m=n+1\), the \(2^n\) vectors \(U_w e_0\) in the finite permutation
+representation are distinct coordinate vectors. Pair the vector of their
+coefficients in \(S e_0\) with the coordinates of \(e^{g(n)}a_n\) using
+the bilinear coordinate pairing, of norm one. Evaluation on
+\(T^n=\sum_w U_w\otimes P_n e_w\) gives
+\(e^{g(n)}\operatorname{tr}P_n=e^{g(n)}d_n\), where \(d_n=\dim H_n\).
+This lower bound in the projective norm implies \(R\ge1\).
+
+For an orthonormal basis \(\{h\}\) of \(H_n\), expand \(T^n\) as the sum
+over \(h\) of \((\sum_w\overline{h(w)}P^{b(w)}D^n)\otimes h\).
+By functional calculus for the unitary \(P\), the first factor has norm
+at most \(\sup_{|z|=1}|\sum_w\overline{h(w)}z^{b(w)}|\).
+The vector with entries \(z^{b(w)}\) is the tensor product of the
+\(e_0+z^{2^{i-1}}e_1\); each has norm \(\sqrt2\).
+Put \(v_n(z)=\bigotimes_i(e_0+z^{2^{i-1}}e_1)\) and
+\(M_n=\max_{|z|=1}\|P_nv_n(z)\|\). The supremum is at most
+\(M_n\le2^{n/2}\beta_n\). Conversely \(P\) has the full circle as
+spectrum since its finite permutation images contain roots of unity of
+orders \(2^m-1\). Extend evaluation at \(z\) on \(C^*(P)\) to a
+norm-one functional on \(C\) by Hahn--Banach. Composing with right
+multiplication by \(D^{-n}\) gives a contractive functional taking
+\(U_w\) to \(z^{b(w)}\). Slicing \(T^n\) with this functional gives
+\[
+ e^{g(n)}M_n\le\|T^n\|_\pi\le e^{g(n)}d_n M_n .
+\]
+At any fixed stage the phase count gives
+\(d_n\le L_j2^{2L_j}q_j^{n/L_j}\)
+by allowing both partial end blocks arbitrary letters. Lemma~\ref{l:structure}
+thus gives \(d_n^{1/n}\to1\). In particular \(R=\lim M_n^{1/n}\);
+the same number equals \(\inf_n M_n^{1/n}\) over positive \(n\), by
+window splitting and \(v_{n+m}(z)=v_n(z)\otimes v_m(z^{2^n})\).
+Theorem~\ref{t:product} gives \(R\le\sqrt2\,\rho\).
+To see strictness, put \(A_j=\max_{|z|=1}\|P_{E_j}v_{L_j}(z)\|\).
+The same macroblock proof as for \(\beta_n\), using inputs
+\(2^{-n/2}v_n(z)\) whose consecutive blocks stay in the same family,
+gives \(R\le A_j^{1/L_j}\). Conversely \(M_{L_j}\ge A_j\) by
+Lemma~\ref{l:structure}, hence \(R=\lim_j A_j^{1/L_j}\).
+The determinant bound gives \(A_j\le A_{j-1}^{rk}/\sqrt{k!}\).
+At stage one, the unnormalized packet vectors have coordinates
+\((\zeta^a)_{0\le a<K}\) in binary-value order,
+\(K=2^{B_1}\), with successive parameters \(\zeta,\zeta^K,\zeta^{K^2},\ldots\).
+If the first two were orthogonal their ratio would be a nontrivial
+\(K\)-th root of unity; raising both parameters to \(K\) would make
+the second and third identical. All \(k_1\ge3\) packets can therefore
+never be mutually orthogonal. By compactness the first-stage Hadamard
+bound is strict, \(A_1<2^{L_1/2}\alpha_1\). Applying the two recursions
+gives \(A_j^{1/L_j}/(\sqrt2\,\alpha_j^{1/L_j})
+\le A_1^{1/L_1}/(\sqrt2\,\alpha_1^{1/L_1})<1\) for all \(j\).
+For the numerical bound, the factors \(p_j\) of the last
+proof obey
+\(-\log p_j\le k_j(k_j-1)/(2(k_j^2-k_j+1))<1/2\) by
+\(-\log(1-x)\le x/(1-x)\). As lengths at least double and
+\(L_1\ge2^{522}\), this gives
+\(\log(\sqrt2\,\rho)<1/(2L_1)\le2^{-523}\).
+
+For \(0<|\lambda|<R\), any right inverse to \(\lambda-T\) would have
+degree \(n\) component \(\lambda^{-n-1}T^n\), by the degree recursion.
+Their norms are unbounded even though degree projections are contractive.
+At zero the degree-zero equation fails. Closedness and the spectral radius
+formula give the asserted disk.
+Finally fix any \(d\)-dimensional coefficient representation and write
+\(B_i\) for its two generator images. Choose a stage with \(k_j>d^2\).
+Every length-\(2L_j\) window contains a complete aligned exterior block.
+On this block the matrix evaluation of a word maps each of the \(k_j\)
+packets linearly into \(M_d(\C)\) and multiplies the images in order.
+Alternating in more than \(d^2\) slots annihilates that product.
+Pairing with window slices gives zero for every coefficient of the
+projected power (one may use the real exterior basis).
+Hence \((B_0\otimes x_0+B_1\otimes x_1)^{2L_j}=0\).
+\end{proof}
+
+In particular the disk radius is determined here within an explicit interval.
+Whether its lower endpoint is attained remains open in this calculation.
+The tensor norm, the placement of the finite-dimensional representation on
+the coefficient factor, and the dependence of the exponent on its dimension
+are essential to the assertion.
+
 \begin{thebibliography}{9}
 \bibitem{dz} H.\ G. Dales and W. \.Zelazko, \emph{Generators of maximal left
 ideals in Banach algebras}, Studia Math. 212 (2012), 173--193.
@@ -293,5 +439,12 @@ mapping theorems}, Banach Center Publ. 30 (1994), 313--325.
 \bibitem{sampling} W. Hoeffding, \emph{Probability inequalities for sums of
 bounded random variables}, J. Amer. Statist. Assoc. 58 (1963), 13--30.
 \href{https://doi.org/10.1080/01621459.1963.10500830}{Publisher record}.
+\bibitem{ent} T.-C. Wei and P. M. Goldbart, \emph{Geometric measure of
+entanglement and applications to bipartite and multipartite quantum states},
+Phys. Rev. A 68 (2003), 042307.
+\href{https://doi.org/10.1103/PhysRevA.68.042307}{Publisher record}.
+\bibitem{bs} S. Pooya and A. Valette, \emph{K-theory for the
+\(C^*\)-algebras of the solvable Baumslag--Solitar groups},
+\href{https://arxiv.org/abs/1604.05607}{arXiv:1604.05607}.
 \end{thebibliography}
 \end{document}

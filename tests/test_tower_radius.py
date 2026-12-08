@@ -50,6 +50,11 @@ class TowerChecks(unittest.TestCase):
         decoded = json.loads(result.stdout, parse_int=lambda text: int(Decimal(text)))
         self.assertEqual(decoded, certificate(128, 3, bits))
 
+    def test_committed_certificate(self):
+        record = ROOT / "data" / "tower-radius-certificate.json"
+        saved = json.loads(record.read_text(encoding="utf-8"))
+        self.assertEqual(saved, certificate(128, 3, 64))
+
     def test_collision_series_against_direct_sums(self):
         for k in range(2, 31):
             xs = [F(i, k * k) for i in range(k)]

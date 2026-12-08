@@ -13,6 +13,14 @@ These notes study the graded algebra constructed by faddat (Jacob Anthony Gadiki
 | G5 | The support shift has positive entropy, no periodic trajectory, and a unique invariant measure of maximal entropy. The Rényi entropy rates of its normalized word weights agree. Parameter choices give a Cantor family of mutually nonconjugate support shifts. | Check survival inside all later stages, the entropy deficit and the conditional phase law. The weighted-word statement also uses the phase upper bound. [Symbolic dynamics proof](pdf-audit.md) |
 | G6 | The positive finite-dimensionality theorem assumes a finite-dimensional semisimple quotient and scalar commutation modulo compact operators for a finite radical generating family. In the tower the left and right essential norms of the quadratic commutator are both $\sqrt2$. | Verify the essential division bound and the fixed-suffix witness for the tower. Every nonzero multiplier remains noncompact. [Calkin proofs](proof-route.md) |
 
+Two further deductions use product vectors and finite permutation matrices.
+
+| ID | Result and scope | Proof or falsification check |
+|---|---|---|
+| G7 | The maximal fully separable overlap with the stabilized fiber has exponential rate $\rho$. Its least logarithmic geometric entanglement per qubit tends to $-2\log_2\rho$. | Check the Gram determinant for exterior projection and the uniform bound on arbitrary unit product inputs. [Paper, Theorem 5](../papers/generator-changes/generator-changes.pdf) |
+| G8 | Over the nuclear, stably finite coefficient algebra $C^*(BS(1,2))$, a two-term tensor has disk spectrum of radius $1\le R<\sqrt2\,\rho$, although every finite-dimensional coefficient representation sends it to a nilpotent element. | Encode words by affine permutations, check the degree-recursion obstruction and the failure of equality in the first-stage determinant bound. [Matrix images](matrix-images.md) · [Sharp upper estimate, Corollary 6](../papers/generator-changes/generator-changes.pdf) · [Finite controls](../tests/test_matrix_images.py) |
+| G9 | With truncated Fock shifts as coefficients, the tensor spectrum is exactly the closed unit disk. Its depth-$m$ coordinate has nilpotence index exactly $m+1$. The matrix evaluations separate the whole tensor algebra. | Check common initial projections, recover the word coefficients at the vacuum and sum the homogeneous projective norms to obtain the exact resolvents. [Tree proof](tree-images.md) |
+
 The numerical radius and short-period index also arose in parallel 0thernes investigations. Their agreement supports the derivations. It supplies no separate historical priority, independent human replication or additional solved-conjecture count. The determinant formula, boundedness classification, symbolic dynamics and Calkin statements above have paper proofs. No claim of publication priority or peer review has been established.
 
 ## Reproduction
@@ -28,6 +36,16 @@ python src/dimer_window.py --alphabet 2 --length 12
 ~~~
 
 The index calculator applies the proved range condition and reports an error for inputs outside that range. The certificate encodes a rigorously rounded residual. This preserves information that ordinary floating point loses near $1/\sqrt2$. The last command computes the full diagonal multiplicity distribution for the finite dimer model. Tests use direct tensor contraction as a second calculation. None of these commands expands the actual first exterior space.
+
+### Eshkol Fourier check
+
+The optional [Eshkol control](../tools/fourier_packets.esk) checks the strict first-stage determinant argument in Corollary 6 by exact arithmetic in cyclotomic rings. It tests all 1,016 choices of angle and packet size obtained from the dyadic orders 2 through 128 and the four packet sizes 2, 4, 8 and 16. Of these, 136 choices give orthogonal first and second Fourier packets. In all 136 the second and third parameters coincide, so the third packet prevents equality in Hadamard’s bound. An independent Python count using multiplicative orders of roots of unity returned 136.
+
+Run the source in a configured Eshkol environment with the command below. The expected output is 136. Both the JIT and a native x64 executable produced that output on Windows with Eshkol 1.3.6-evolve, LLVM 21.1.8, MSVC and Windows SDK libraries. The installed CUDA-flavor compiler also linked its CUDA runtime. The executed calculation uses integer arithmetic on the CPU.
+
+~~~sh
+eshkol-run -r tools/fourier_packets.esk
+~~~
 
 Build the generator paper with Tectonic 0.17.0 using the command below. The recorded PDF used the source-date epoch 1796716800.
 
