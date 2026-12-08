@@ -4,6 +4,31 @@ permissions:
   contents: read
 
 jobs:
+  positive-lean:
+    runs-on: ubuntu-24.04
+    env:
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          lake-package-directory: lean
+          auto-config: "false"
+          build: "false"
+          use-mathlib-cache: "false"
+          use-github-cache: "false"
+      - name: Fetch the pinned imports and compile both proofs
+        working-directory: lean
+        shell: bash
+        run: |
+          lake update
+          mapfile -t imports < <(awk '/^import Mathlib\./ {print $2}' PhaseBound.lean FiniteDivision.lean | sort -u)
+          lake exe cache get "${imports[@]}"
+          lake env lean -DwarningAsError=true PhaseBound.lean
+          lake env lean -DwarningAsError=true FiniteDivision.lean
   verify:
     env:
       RUSTUP_TOOLCHAIN: "1.94.1"
@@ -25,6 +50,12 @@ jobs:
         run: python -B -m unittest discover -s tests -v
       - name: Verify the analytical singlet projections
         run: python tools/singlet_check.py
+      - name: Verify signed lamplighter products and exact local marginals
+        run: |
+          python -B tools/check_lamplighter.py
+          python -B tools/check_marginals.py
+      - name: Enumerate principal maximal ideals in finite models
+        run: python -B tools/check_principal_ideals.py
       - name: Verify the complex tensor coefficients
         run: python tools/tensor_check.py
       - name: Install the Rust toolchain used for the window census

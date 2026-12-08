@@ -1,12 +1,15 @@
-.PHONY: verify paper tower-paper generator-paper
+.PHONY: verify paper tower-paper generator-paper lamplighter-paper
 verify:
 	python -B -m unittest discover -s tests -v
 	python tools/agent_context.py --check
 	python tools/verify.py --rust
 	python tools/singlet_check.py
 	python tools/tensor_check.py
+	python -B tools/check_lamplighter.py
+	python -B tools/check_marginals.py
+	python -B tools/check_principal_ideals.py
 
-paper: tower-paper generator-paper
+paper: tower-paper generator-paper lamplighter-paper
 
 tower-paper: export SOURCE_DATE_EPOCH = 1796688000
 tower-paper:
@@ -15,3 +18,7 @@ tower-paper:
 generator-paper: export SOURCE_DATE_EPOCH = 1796716800
 generator-paper:
 	tectonic -X compile papers/generator-changes/generator-changes.tex
+
+lamplighter-paper: export SOURCE_DATE_EPOCH = 1796688000
+lamplighter-paper:
+	tectonic -X compile papers/lamplighter/lamplighter.tex

@@ -1,0 +1,112 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={A disk spectrum with nilpotent finite representations},pdfauthor={0thernes research project},pdfsubject={Lamplighter group and exterior-tower projective tensor spectra}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\A}{A_{g,p}}
+\newcommand{\pr}{\widehat{\otimes}_{\pi}}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\rad}{rad}
+\title{A disk spectrum with nilpotent finite representations\\
+\large The lamplighter group acting on an exterior tower}
+\author{0thernes research project}
+\date{December 8, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct an element of a projective tensor product whose spectrum is a disk of positive radius. A separating sequence of finite matrix representations of its coefficient algebra reproduces every prescribed finite initial segment of its power norms exactly, although every represented element is nilpotent. We compute sharp nilpotence indices for short periods and a lower bound for the boundary resolvents that grows linearly in the period. The completed algebra itself admits separating finite-dimensional representations. All such representations send the element to nilpotents. The ingredients are the exterior tower of faddat and collaborators, the lamplighter group, and a contractive coordinate recovery map for cylinder functions.
+\end{abstract}
+
+\section{The algebra and the question}
+Suppose finite matrix experiments recover $\|T^j\|$ exactly, for every fixed $j$ once the experiment is large enough. How much can the resulting spectra miss? Here they miss a whole punctured disk. The coefficient algebra stays fixed while the norm on the tower can vary continuously. We use the Banach projective tensor norm throughout. For background on tensor radicality see Shulman and Turovskii \cite{st}. The construction of the radical algebra and the disproof of the Dales--\.Zelazko conjecture are due to the authors of \cite{tower}. Our claims here concern this particular tensor product. Historical priority for these consequences has not been established.
+
+Here are the inputs from the tower, to specify the deductions in this paper. Start with $E_0=\C^2$ and $L_0=1$. For the admissible multipliers $m_j$ of \cite{tower}, put $r_j=8m_j$, $k_j=(\dim E_{j-1})^{4m_j}$, $B_j=r_j L_{j-1}$ and $L_j=k_j B_j$. Regard $E_j=\bigwedge^{k_j}(E_{j-1}^{\otimes r_j})$ as the antisymmetric subspace on $k_j$ consecutive packets. In each degree $n$ intersect, over $j$, the spans of all length-$n$ slices of tensor powers of $E_j$. Denote the resulting subspace by $H_n$. Give $\C^{2^n}/H_n^\perp$ its quotient coordinate $\ell^p$ norm, $1\le p\le\infty$, multiplied by $e^{g(n)}$, and call this space $X_n$. Here $g$ is nondecreasing and subadditive, $g(0)=0$ and $g(n)=o(n)$. Write
+\[
+  \A=\bigoplus_{n\ge0}^{\ell^1} X_n,\qquad
+  J=\bigoplus_{n\ge1}^{\ell^1} X_n .
+\]
+Concatenation induces the quotient multiplication, the empty word is $1$, and $x_w$ denotes a binary word in the two degree-one generators. The previous paper \cite{radius} and its growth note establish
+\begin{equation}
+ d_n=\dim H_n,\quad \lim d_n^{1/n}=1,\qquad
+ \gamma_n=\max_{|w|=n}\|x_w\|,\quad
+ \lim\gamma_n^{1/n}=\rho_p=\exp[-(1-1/p)\beta]>0. \label{eq:inputs}
+\end{equation}
+Here $\beta=\sum_{j\ge1}\log(k_j!)/L_j$ and $1/\infty=0$. These estimates and the antisymmetry of a full packet block suffice for the main spectral theorem. For the radicality consequence we use the submitted harmonic weight at $p=2$, or the other exponents subject to the transfer assumptions in \cite[\S5]{radius}.
+
+\section{Recovering the word coordinates}
+Let $G=(\bigoplus_{\mathbb Z}\mathbb Z/2)\rtimes\mathbb Z$. Write $a$ for the lamp at the origin and $U$ for translation by one. The coefficient algebra $D=C^*(G)=C^*_r(G)$ is separable and nuclear by amenability of this abelian-by-abelian group. Its faithful canonical trace, applied also at matrix levels, gives stable finiteness. See \cite{lamp} for the group algebra and shift. In its abelian lamp subalgebra $C(\{0,1\}^{\mathbb Z})$, define
+\[
+ P_i=(1+(-1)^i a)/2,\quad s_i=P_iU,\qquad
+ T=s_0\otimes x_0+s_1\otimes x_1\in D\pr\A .
+\]
+Choose site numbering so that $U a_j U^{-1}=a_{j+1}$. For a word $w$ of length $n$, $s_w=P_w U^n$ where $P_w$ projects onto the cylinder specifying the consecutive sites $0,\ldots,n-1$. These nonzero, orthogonal projections sum to $1$.
+
+\begin{theorem}\label{th:disk}
+For every $n\ge1$,
+$\gamma_n\le\|T^n\|_\pi\le d_n\gamma_n$. Its spectrum is the closed disk of radius $\rho_p$.
+\end{theorem}
+\begin{proof}
+The map $(c_w)\mapsto\sum_w c_wP_wU^n$ is an isometry from $\ell^\infty_{2^n}$, by orthogonality and unitarity. It has a contractive left inverse $b\mapsto(\varphi_w(bU^{-n}))_w$ where each $\varphi_w$ is a state with $\varphi_w(P_w)=1$. Such a state exists by extending a cylinder evaluation from the lamp algebra. Thus its projective tensor with the identity is still isometric. Since $T^n=\sum_w P_wU^n\otimes x_w$, coordinate recovery gives the lower bound. Choose an Auerbach basis $(h_j,f_j)_{j=1}^{d_n}$ of the weighted space $X_n$, so all vectors and coordinate functionals have norm one. Then
+\[
+ T^n=\sum_{j=1}^{d_n}\Big(\sum_w f_j(x_w)P_wU^n\Big)\otimes h_j .
+\]
+Each parenthesized coefficient has norm at most $\gamma_n$. The spectral radius follows from \eqref{eq:inputs}. The augmentation sends $T$ to zero. For $0<|\lambda|<\rho_p$, an inverse $Y$ of $\lambda1-T$ would satisfy $Y_n=\lambda^{-n-1}T^n$ under the contractive degree projections, by recursion from $Y_0=\lambda^{-1}1$. The norms on the right grow without bound. Closedness of the spectrum gives the boundary.
+\end{proof}
+
+The contractive projection onto $J$ splits its Banach-space inclusion into $\A$. Since $T\in D\pr J$, Theorem~\ref{th:disk} yields a nonquasinilpotent element in the projective tensor product with the submitted radical ideal for the harmonic Hilbert case. Thus even this nuclear stably finite coefficient algebra fails to preserve radicality in that example.
+
+\section{Finite coefficients with exact initial power norms}
+For $m\ge1$ let $\pi_m$ act on the $2^m$ basis vectors indexed by binary cycles of length $m$ with a distinguished origin. A lamp acts as the sign of its bit and $U_m$ permutes the cycles by one shift, in the direction implementing $a_j\mapsto a_{j+1}$. This defines a unital representation of $G$ and of $D$. Write $T_m=(\pi_m\otimes1)T$, taking the projective norm in $M_{2^m}(\C)\pr\A$ with its operator-norm matrix factor.
+\begin{theorem}\label{th:finite}
+The representations $\pi_m$ separate points of $D$. For $0\le n\le m$ one has
+$\|T_m^n\|_\pi=\|T^n\|_\pi$. For every $m$, $T_m$ is nilpotent. If $1\le m\le B_1$, its exact nilpotence index is
+\[
+                 2B_1\big(1+m/\gcd(m,B_1)\big)-1 .
+\]
+\end{theorem}
+\begin{proof}
+On a nonidentity group element with translation zero, the normalized matrix trace is eventually zero, since a nonempty finite set of distinct lamp sites remains distinct modulo all sufficiently large $m$. For a translation $s\ne0$, at most $2^{\gcd(m,|s|)}$ cycles are fixed, so the absolute normalized trace tends to zero. On the identity the trace is one. By density and contractivity the traces converge pointwise on $D$ to its faithful canonical trace. Applied to $b^*b$, this proves separation.
+
+For $n\le m$, every cylinder projection remains nonzero in the finite action. The same isometry and contractive left inverse as in Theorem~\ref{th:disk} identify both power norms with the norm of $\sum_w e_w\otimes x_w$ in $\ell^\infty_{2^n}\pr\A$. For $n>m$ only factors of $m$-periodic configurations remain; distinct surviving cylinders are still disjoint. Choose $j$ with $k_j>m$. Any word of length $2L_j-1$ in any alignment contains a full stage-$j$ block. Among its $k_j$ raw packets two coincide by periodicity. The coordinate of that raw word is zero on the entire alternating space, including when the packet vectors are themselves restricted by earlier stages. This kills every coordinate in every sliced alignment, hence $x_w=0$. We have $T_m^{2L_j-1}=0$.
+
+For a primitive period $d\le B_1$, the sharp periodic-factor bound \cite[companion computation, \S7]{radius} is $2B_1(1+d/\gcd(d,B_1))-2$ for the largest surviving length. Its upper bound counts repeated packets in one of two adjacent blocks; the preceding length survives by extending the two partial boundary packets with a changed letter and then completing distinct packet sets on each side. The two-block slice persists at every later stage. The possible primitive periods divide $m$, and $d/\gcd(d,B_1)$ divides $m/\gcd(m,B_1)$. A primitive binary cycle of length $m$ exists (use a single marked site for $m>1$). Cylinder recovery detects its surviving word, giving the index claimed.
+\end{proof}
+
+For $m_1=128$, $B_1=1024$, and both the period-one and period-two models first vanish at power 4095. The theorem also explains why every finite-dimensional $*$-representation of the \emph{coefficient} algebra gives a nilpotent image after tensoring with the identity. Its restriction to the commutative lamp algebra is a direct sum of point evaluations. The shift permutes this finite set of characters, so they all have finite periods. Pick $k_j$ larger than their maximum period and repeat the full-block argument. Multiplicities and the unitary on an orbit after a full turn do not affect the cylinder supports.
+
+\section{Resolvents and separation in the completed product}
+\begin{corollary}
+For $\lambda\ne0$ one has
+\[
+ \|(\lambda1-T_m)^{-1}\|_\pi
+ \ \ge\ {1\over|\lambda|}\sum_{n=0}^{m}
+                \left({\rho_p\over|\lambda|}\right)^n.
+\]
+For $|\lambda|>\rho_p$ these norms converge to $\|(\lambda1-T)^{-1}\|_\pi$.
+\end{corollary}
+\begin{proof}
+For any Banach space $F$, $F\pr(\bigoplus^{\ell^1}X_n)$ identifies isometrically with $\bigoplus^{\ell^1}(F\pr X_n)$. The coordinate sum is contractive on simple tensors by the definition of the $\ell^1$ norm, and the inverse is the sum of the coordinate inclusions, also contractive. Thus the norm of the finite geometric inverse is the sum of the norms of its homogeneous terms. Up to degree $m$ these are exactly $|\lambda|^{-n-1}\|T^n\|_\pi$, with $\|T^n\|_\pi\ge\rho_p^n$. Outside the disk the geometric series for $T$ converges absolutely. Its initial segments supply lower bounds approaching the full inverse norm, while contractivity of $\pi_m\otimes1$ gives the matching upper bound.
+\end{proof}
+In particular the boundary resolvents have norm at least $(m+1)/\rho_p$ even though every one of the finite coefficient spectra is $\{0\}$.
+
+\begin{theorem}
+The unital Banach algebra $D\pr\A$ has a separating family of continuous finite-dimensional representations. For every weight and exponent in Section~1, every unital continuous representation on a complex space of dimension $d\ge1$ sends $T$ to a matrix whose $d$th power is zero. Every finite-dimensional irreducible representation sends it to zero.
+\end{theorem}
+\begin{proof}
+Cutting off all degrees above $N$ gives a finite-dimensional quotient algebra $A_{\le N}$. Its truncation map has a contractive linear section. After re-inclusion, these maps tend strongly to the identity in $\A$ and on $D\pr\A$, by density of finite sums. Some truncation therefore detects any given nonzero tensor. Expand that truncation in a basis of $A_{\le N}$; at least one $D$-coefficient is nonzero. Theorem~\ref{th:finite} provides a $\pi_m$ detecting that coefficient. The resulting finite-dimensional algebra $M_{2^m}\otimes A_{\le N}$ embeds into matrices by its left regular action.
+
+For a representation $\varphi$ on $V$, let $E=\varphi(1\otimes\A)$ and $N=\varphi(1\otimes J)$. The image of the positive-degree polynomial core is a finite-dimensional linear subspace, hence closed. By density its image is all of $N$. Every element of the core is nilpotent by the exterior-block argument in \cite[companion growth note, \S3]{radius}. Thus $N$ is a nil ideal of $E$. For $b\in N$ and $e\in E$, the finite geometric series in $eb$ inverts $1-eb$, giving $N\subseteq\rad E$. The radical of a finite-dimensional algebra is nilpotent. The descending spaces $V,NV,N^2V,\ldots$ decrease strictly until zero (an equality would persist), so $N^dV=0$. Images of $D\otimes1$ commute with $E$, whence $\varphi(T)^dV\subseteq N^dV$. Moreover $NV$ is invariant under both factors, hence under the completed product. For irreducible $V$, nilpotence rules out $NV=V$ and forces $NV=0$.
+\end{proof}
+
+\paragraph{Verification and scope.}
+The finite oracle in the accompanying repository computes signed group-ring products independently of the cylinder action and enumerates small exterior-packet models. The infinite-dimensional assertions above are paper proofs. Neither the small models nor the Lean replay of \cite{tower} formalizes them. This draft has not received independent external mathematical review.
+
+\begin{thebibliography}{9}
+\bibitem{tower} faddat, OpenAI Astra, Gemini 4 Neon and the Hydrogen collaborators. \emph{A Counterexample to the Dales--\.Zelazko Conjecture}, submitted manuscript and \href{https://github.com/lefttosolve2/open-math-agents/pull/227766}{formal proof}, 2026.
+\bibitem{radius} 0thernes research project. \emph{The joint spectral radius of an exterior tower}, with \href{https://github.com/0thernes/dales-zelazko-exterior-tower/blob/main/research/positive.md}{proofs of graded growth and stable nilpotence} and the \href{https://github.com/0thernes/dales-zelazko-exterior-tower/blob/main/research/computation.md}{companion computation of periodic word indices}, 2026.
+\bibitem{lamp} R. Flores, S. Pooya and A. Valette. \emph{K-homology and K-theory for the lamplighter groups of finite groups}. Proc. Lond. Math. Soc. \href{https://doi.org/10.1112/plms.12061}{doi:10.1112/plms.12061}.
+\bibitem{st} V. S. Shulman and Y. V. Turovskii. \emph{Topological radicals, I. Basic properties, tensor products and joint quasinilpotence}. \href{https://arxiv.org/abs/1208.4573}{arXiv:1208.4573}.
+\end{thebibliography}
+\end{document}

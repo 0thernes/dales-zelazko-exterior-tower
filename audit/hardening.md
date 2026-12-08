@@ -17,6 +17,16 @@ For the new paper we tested whether a phase argument could silently assume ortho
 | Negative controls | Six deliberate changes to the algorithms produced six rejections, including an incorrect sign and a missing degree. [Details](standards.md) |
 | Source-level Lean | The 8,185-line submitted proof and a literal guard compiled with pinned dependencies. The additional phase recurrence compiled with warnings treated as errors. The geometric argument, norm formula and growth results have written proofs. [Disproof](replay.md) · [Phase estimate](../lean/README.md) |
 
+## December 8 follow-up checks
+
+The submitted object was rebuilt, guarded against the literal conjecture, and accepted by the pinned Lean object checker. The separate principal-radical source compiled with warnings fatal and eight declarations audited for axioms. [Original object replay](replay.md) · [Positive classification](../lean/README.md)
+
+Two concrete projection errors were corrected. A row containing only explicit zero coefficients could enter rational orthogonalization with zero norm, and the analytical projector accepted words wider than the supplied bit length. Tests now exercise both inputs. The three exact-arithmetic calculators print computed decimal integers without changing the interpreter's global conversion limit. The default radius CLI output is compared with the archived certificate byte for byte.
+
+The lamplighter oracle checked 491 word products and 10,850 Fourier-character rows, including 372 products wrapping around a finite cycle. It found 248 zero products. Enumeration over packet permutations and offsets reproduced all six small-model nilpotence indices. Separate disposable changes to lamp signs, translation, character permutation, packet repetition and partial-block alignment failed the oracle. The signed marginal oracle expanded 20,160 upper words and matched all cylinder probabilities in its two-level model through degree five. [Lamplighter checks](../tools/check_lamplighter.py) · [Marginal checks](../tools/check_marginals.py)
+
+The principal-ideal oracle directly enumerated candidate generators of 1,702 maximal left ideals in 597 finite path algebras with radical square zero over the two-element field. Exactly 14 of these algebras have all maximal left ideals principal. In the two-by-two matrix ring over the dual numbers over the same field, full multiplication identified all three maximal left ideals and 24 generators for each. These are finite checks of the module argument in the complex Banach classification. [Finite multiplication and rank verifier](../tools/check_principal_ideals.py)
+
 ## Package and restore review
 
 We cloned the public repository at commit `43b2699d4bb8b9d689151916c83edcd95e0a251b` into a fresh directory. The Rust-backed report, analytical singlet oracle, complex tensor check and generated agent context all reproduced. Rebuilding the six-page PDF with Tectonic 0.17.0 and `SOURCE_DATE_EPOCH=1796688000` reproduced its exact SHA-256, `e77f887f1735c2f5aad777101155f94f9a4a461de08d8db51bc9965f472bf156`. Git reported no change to the tracked artifacts after this restore. [Restored commit](https://github.com/0thernes/dales-zelazko-exterior-tower/tree/43b2699d4bb8b9d689151916c83edcd95e0a251b)

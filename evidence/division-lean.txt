@@ -1,0 +1,16 @@
+Local Lean elaboration of bounded principal division and the classification of complex Banach algebras with scalar residue and principal left radical.
+Source SHA-256 f685dc9e663068f0266c641480fa6b79fc239939685634844561c6e6d529dcf6
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Command (from repository root, with pinned Mathlib oleans on LEAN_PATH): lean -DwarningAsError=true lean/FiniteDivision.lean
+'ExteriorTower.finrank_eq_truncation_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExteriorTower.principal_radical_iff_truncated_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExteriorTower.finrank_le_of_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExteriorTower.nilpotent_of_mem_jacobson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExteriorTower.exists_truncated_polynomial_of_principal_radical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExteriorTower.powerSpan_eq_top_of_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExteriorTower.finite_of_principal_division_radius_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExteriorTower.finite_of_principal_radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit code 0

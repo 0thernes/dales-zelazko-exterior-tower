@@ -44,6 +44,8 @@ A read-only GitHub search found this target in two 0thernes catalog mirrors. The
 
 ## Checks performed
 
+* The public v0.1.0 prerelease, published December 8, 2026 at 22:06:30 UTC, resolves to commit `adf7b6e818fb019e15e4b1148a9f7433ab6781fb`. The four downloaded attachments matched the release API digests. The archive matched all 62 Git blobs, and both separate PDFs matched fresh Tectonic rebuilds of the frozen sources. All 10 historical unit tests passed on the restored snapshot. Nine deliberate changes to disposable archive or download copies were detected. [Path index, digests and reproduction commands](review-index.md) · [Public research release](https://github.com/0thernes/dales-zelazko-exterior-tower/releases/tag/v0.1.0)
+
 * A fresh public checkout of `43b2699d4bb8b9d689151916c83edcd95e0a251b` reproduced the finite commands and the paper. With Tectonic 0.17.0 and `SOURCE_DATE_EPOCH=1796688000`, the rebuilt PDF's SHA-256 was `e77f887f1735c2f5aad777101155f94f9a4a461de08d8db51bc9965f472bf156`. The GitHub Actions API showed all three jobs successful for `2dc628dcd4408ca6f0739f6d39031c7a97fcd74a`. The earlier hosted run records the Ubuntu interpreter provisioning failure. [Clean restore and both runs](hardening.md)
 * The maintainer enabled a public research correction route with the ten finding classes. The issue-form YAML passed schema validation and all ten GitHub label definitions were read back through the API. The security reporting endpoint returned `enabled: true`. Repository settings recorded passive secret scanning and vulnerability alerts enabled. Automated Dependabot security-update PRs and push-time secret blocking were disabled on this repository to match the owner's direct-to-main policy. [Public labels](https://github.com/0thernes/dales-zelazko-exterior-tower/labels) · [Reporting guide](../CONTRIBUTING.md)
 
@@ -85,11 +87,11 @@ The last two changes were tested with `--rust`. The six selected faults assess t
 | A04 | Open pending concordance between every documented example, a documented rejection example and actual output. |
 | A05 | The README shows the degree-eight singlet window projections. The figure source documents the regeneration command and the PNG is 156,197 bytes. [Figure source](../tools/plot_singlet.py) |
 | A06 | `LICENSE` contains Apache 2.0. `NOTICE.md` specifies CC BY 4.0 for research prose, Apache 2.0 for original software and separate attribution for outside works. Both codes are in `CITATION.cff`. |
-| A07 | `CHANGELOG.md` records version 0.1.0. A matching published release tag remains open. |
-| A08 | Open pending tag and version consistency across the release artifacts. |
+| A07 | The changelog, release date and public v0.1.0 tag agree. The frozen changelog lacks the standard's Unreleased section. [Release index](review-index.md) |
+| A08 | The v0.1.0 public tag, release title, archive prefix, changelog, CFF version and Lake manifest version agree. The historical tag points directly to the commit. The frozen tree has no root VERSION file or cross-file version test. [Release index](review-index.md) |
 | A09 | The public-clone rerun reproduced the Rust-backed finite report, including 8,190 projector comparisons. The separate analytical oracle agreed on all 8,190 coordinates and 12 maxima. [Clean restore](hardening.md) |
 | A10 | `main` was unprotected with zero required status checks. No repository rulesets were returned. The post-push run at `2dc628d` passed on all three hosts. [Hosted run](https://github.com/0thernes/dales-zelazko-exterior-tower/actions/runs/48171139796) |
-| A11 | Open for a downloadable release with checksums and notes. |
+| A11 | Verified for v0.1.0. GitHub published the research prerelease with notes consistent with its changelog, source ZIP, two PDFs and a SHA-256 manifest. All four uploaded assets were checked. [Download and verification](review-index.md) |
 | A12 | The fresh-clone rerun reproduced the tracked outputs and left them unchanged. `.gitignore` covers the Python, TeX, Lean and native temporary files. [Clean restore](hardening.md) |
 | A13 | `.gitattributes` and `.editorconfig` specify LF. `git ls-files --eol` showed no mixed index entries. Two working copies had CRLF, while both indexed blobs used LF. |
 | A14 | `CONTRIBUTING.md` describes direct maintainer commits to main, informational CI and a public path for proposed corrections. Its three finite commands completed successfully. [Contributor guide](../CONTRIBUTING.md) |
@@ -165,9 +167,9 @@ The last two changes were tested with `--rust`. The six selected faults assess t
 | B34 | Outside scope because the delivered code does not call a generative model. |
 | B35 | Open pending a dated project-level scan and finding disposition for a release. |
 | B36 | Open for any verifier or replay that imports, compiles or interprets a downloaded proof. Pinning bytes and recording the trust boundary matter in that case. |
-| B37 | Open pending freeze and verification of every distributed artifact. |
-| B38 | Outside scope for an unpublished working draft. A published attestation requires a real release. |
-| B39 | Input digests appear above. Open pending checks of all computational evidence files. |
+| B37 | Verified for v0.1.0. The manifest covers all three payloads. The checker pins the manifest's SHA-256 from GitHub, verifies each downloaded payload and compares the entire ZIP and standalone papers with the frozen Git tree. [Checksums and command](review-index.md) |
+| B38 | Open for public v0.1.0. Running `gh attestation verify` on the downloaded tower PDF against this repository returned HTTP 404 for its SHA-256 digest. The two reproducible PDF builds have separate evidence. [Release review](review-index.md) |
+| B39 | Verified the v0.1.0 archive contents against Git, regenerated both the finite-model JSON and rational-radius certificate, and compared their bytes. The historic release lacks a dedicated SHA-256 manifest naming every research input and result individually. [File-level review](review-index.md) |
 | B40 | The public-clone and hosted finite checks are tied to commit IDs, commands and environments. For the additional formal work, the replay record identifies the upstream input bytes and compiler revisions. [Clean restore](hardening.md) · [Formal replay](replay.md) |
 | B41 | README states the scope of the finite checks and the need for external review and priority research. The ledger distinguishes the formal disproof from paper proofs and finite witnesses. |
 | B42 | Open for explicit falsifiers and inspection instructions for every headline result. |

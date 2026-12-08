@@ -26,6 +26,8 @@ orthogonality between phases. In the other direction, a quantitative division
 estimate forces finite dimension of the ambient algebra when an ideal of finite
 codimension has a finite, jointly quasinilpotent generating tuple. The estimate explains
 precisely where a positive proof breaks down for the proposed algebra.
+For algebras with finite-dimensional semisimple quotient we classify those
+in which every maximal left ideal has a single generator.
 \end{abstract}
 \tableofcontents
 \section{The question and the two norms}
@@ -312,8 +314,95 @@ $A\cong\C[t]/(t^m)$ for some $m\ge1$. Indeed $x$ is quasinilpotent,
 so the strict inequality holds for some $n$. Division now shows $A$ is
 spanned by powers of $x$. Its minimal polynomial has only the root
 zero. Two left generators in the submitted example are therefore minimal.
+Peters and Wogen proved finite dimensionality when the generator of the
+radical ideal is central \cite[Proposition 2.2]{pw}. For an arbitrary
+principal left radical ideal of codimension one, finite dimensionality
+also follows from classical operator theory. Indeed, right multiplication
+by $x$ is quasinilpotent and has closed range of codimension one.
+Its semi-Fredholm index is locally constant \cite[Theorem 1(a)]{sch},
+so its small invertible scalar perturbations force its index to be zero.
+It is therefore Fredholm. On an infinite-dimensional space its Calkin
+image would be both invertible by Atkinson's theorem and quasinilpotent.
 Shul'man asked about the joint quasinilpotence of finite subsets of a
 radical algebra in 1994 \cite[Question 15]{sh}.
+\subsection{Principal maximal left ideals over a finite-dimensional quotient}
+\begin{theorem}\label{semilocal}
+Let $A$ be a nonzero unital complex Banach algebra, let $J$ be its
+Jacobson radical, and assume $\dim_\C A/J<\infty$. Every maximal left
+ideal of $A$ is algebraically principal if and only if, as a complex
+algebra,
+\[
+       A\cong\prod_{i=1}^s M_{n_i}\big(\C[t]/(t^{m_i})\big),
+       \qquad n_i,m_i\ge1 .
+\]
+\end{theorem}
+\begin{proof}
+Write $S=A/J=\prod_i M_{n_i}(\C)$ by Wedderburn--Artin. Lift all its
+diagonal matrix units to a family of orthogonal idempotents $e$ summing
+to one in $A$. To see the lifting directly, a lift of one idempotent has
+spectrum contained in $\{0,1\}$, since invertibility lifts modulo the
+radical. Holomorphic functional calculus with values zero near zero and
+one near one gives the required idempotent. Repeat in the complementary
+corner, where the kernel is contained in the corner radical, and finish
+with the complementary identity. For the corner assertion, if $j\in J$
+and $p$ is idempotent, invertibility of $1-cpjp$ for every $c\in pAp$
+implies invertibility of $p-cpjp$ in $pAp$ by taking its corner.
+
+For each lift $e$ write $\bar e=e+J$. The surjection $A\to S\bar e$,
+$a\mapsto \bar a\bar e$, has maximal left kernel
+$M_e=A(1-e)\oplus Je$. By hypothesis $M_e$ is a quotient of the left
+regular module $A$. The induced map $S\to M_e/JM_e$ is surjective, and
+\[
+ M_e/JM_e\cong S(1-\bar e)\oplus Je/J^2e .
+\]
+As a semisimple left module, $S$ is the direct sum of $S(1-\bar e)$ and
+the simple module $S\bar e$. Counting simple multiplicities shows that
+$Je/J^2e$ is either zero or isomorphic to $S\bar e$. Also $Je$ is finitely
+generated since it is a direct summand of the cyclic module $M_e$.
+In the nonzero case, $\bar e$ acts nontrivially on $Je/J^2e$; select
+$y_e\in eJe$ with nonzero image by left multiplying a lift by $e$.
+Its image generates that simple module. In the zero case set $y_e=0$.
+Nakayama's lemma on the finitely generated left module $Je/Ay_e$ gives
+$Je=Ay_e$ in both cases. The element $x=\sum_e y_e$ satisfies
+$ex=y_e$, so $J=Ax$. Since $J$ has finite codimension and $x\in J$ is
+quasinilpotent, Theorem~\ref{positive} forces $\dim_\C A<\infty$.
+In particular $J$ is nilpotent. This step uses the Banach norm;
+the purely algebraic power-series ring $\C[[t]]$ illustrates why a
+convergence or finiteness argument is needed.
+
+For lifts $f,e$ from distinct simple blocks, $fAe\subseteq Je$,
+and therefore $fAe=(fAe)y_e$. Nilpotence gives $fAe=0$. Thus the sums
+of the lifted idempotents within each block are central and split the
+product. For any one lift $e$, its corner is $\C e+eJe$, with
+$eJe=(eAe)y_e$. Repeated division and nilpotence give $eAe=\C[y_e]$
+with identity $e$, isomorphic to $\C[t]/(t^{m_i})$ for the nilpotence
+index $m_i$ (including $m_i=1$ when $y_e=0$).
+
+Within a single block the primitive idempotents are equivalent. Indeed
+lift opposite off-diagonal matrix units to $u\in eAf$, $v\in fAe$.
+Both $uv$ and $vu$ are units in their respective corners because they
+equal the corner identities modulo the nilpotent radical. Replacing
+$v$ by $v(uv)^{-1}$ makes $uv=e$ and $vu=f$: the latter is an
+idempotent congruent to $f$ modulo the radical, hence a unit. Fixing
+one reference corner and such pairs for every other lift yields a full
+set of matrix units (multiply the corresponding column and row
+elements). Its block algebra is $M_{n_i}(eAe)$.
+
+Conversely every maximal left ideal contains the radical. In the
+semisimple quotient it is full on all but one matrix block, and on the
+remaining block has the form $\{a:av=0\}$ for some nonzero column
+$v\in\C^{n_i}$. Indeed a simple quotient of the regular module is a
+column module, and the image of the identity determines its quotient
+map. After a constant change of basis its preimage consists of matrices
+whose first column has entries divisible by $t$. This is the left ideal
+generated by $\operatorname{diag}(t,1,\ldots,1)$ in that factor; use
+the identity in the other factors. This proves the converse.
+\end{proof}
+The elementary module arguments use standard radical and semiperfect-ring
+theory \cite{lam}. In the scalar-residue case the accompanying Lean
+development verifies both directions and the equality of $m_1$ with
+the complex dimension. The matrix-block theorem above has a paper proof.
+
 \section{Verification and attribution}
 The exterior tower, harmonic weight and original disproof are due to
 faddat and collaborators \cite{sub}. This note gives a norm calculation
@@ -349,6 +438,14 @@ collaborators. \emph{A Counterexample to the Dales--Żelazko Conjecture}.
 Supplied manuscript, 8 December 2026.
 \href{https://github.com/lefttosolve2/open-math-agents/pull/227766}{Submission 227766},
 \href{https://lefttosolve.com/r/65731}{receipt 65731}.
+\bibitem{lam} T.\ Y.\ Lam. \emph{A First Course in Noncommutative Rings},
+second edition, Springer, 2001. \href{https://doi.org/10.1007/978-1-4419-8616-0}{Publisher record}.
+\bibitem{pw} J.\ R.\ Peters and W.\ R.\ Wogen. Commutative radical
+operator algebras. \emph{J. Operator Theory} 42 (1999), 405--424.
+\href{https://jot.theta.ro/jot/archive/1999-042-002/1999-042-002-009.pdf}{Publisher PDF}.
+\bibitem{sch} C.\ Schmoeger. Perturbation properties of some classes of
+operators. \emph{Rend. Mat. Appl.} (7) 14 (1994), 533--541.
+\href{https://www.math.kit.edu/iana3/~schmoeger/seite/publikationen/media/perturbation.pdf}{Author PDF}.
 \bibitem{sh} V.\ S.\ Shul'man. Invariant subspaces and spectral mapping theorems. \emph{Banach Center Publ.}
 30 (1994), 313--325. See Questions 13--15 on p.\ 324.
 \href{https://doi.org/10.4064/-30-1-313-325}{doi:10.4064/-30-1-313-325}.

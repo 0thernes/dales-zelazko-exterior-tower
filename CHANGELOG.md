@@ -1,5 +1,9 @@
 # Change history
 
+## 0.2.0 — December 8, 2026
+
+Added a kernel-checked classification of the principal-radical case, a second replay of the submitted proof at the object-file level, and a paper on a lamplighter tensor whose finite matrix models recover initial power norms exactly. The symbolic-dynamics note identifies the first nonuniform cylinder probability. The generator-change paper now treats affine matrix images, and the tree model gives exact resolvent norms. The numerical tools cover large exact outputs, finite group-ring cross-checks and malformed projection input. The Eshkol verifier checks a finite Fourier packet inequality. See the [claim ledger](CLAIMS.md).
+
 ## 0.1.0 — December 8, 2026
 
 Initial public research draft. Added the referee review, joint-radius formula, word counts and norm moments, positive finite-dimensionality criterion, operator-valued spectra, reproducible finite witnesses and two Lean replay records. Research status and assumptions are recorded per claim in [CLAIMS.md](CLAIMS.md).

@@ -12,6 +12,12 @@ $$
 
 The numerical bound uses the explicit multiplier rule on manuscript page 3. Our paper derives a convergent expression for every admissible tower and every quotient norm $1\le p\le\infty$. It also computes the exponential count of nonzero products and their norm moments. Positive joint radius survives the correction. A positive finite-generation theorem shows why a singly generated radical cannot supply this counterexample. [Paper and proofs](paper/tower.pdf) · [TeX source](paper/tower.tex)
 
+**One generator gives a complete positive classification.** If every element of a nonzero unital complex Banach algebra is scalar modulo the radical, then that radical is principal as a left ideal precisely when the algebra is isomorphic to $\mathbb C[X]/(X^m)$ for some $m\ge 1$. Its dimension is $m$. Lean verified both directions. [Lean source and compiler receipt](lean/README.md)
+
+**Finite matrices can agree on every fixed power and miss the spectrum.** For the lamplighter group acting on the exterior tower, the infinite tensor has a disk of radius $\rho_p$. Each period-$m$ matrix model has spectrum $\{0\}$, yet reproduces the exact norm of every power through $m$. At the boundary of the disk its resolvent norm grows at least linearly with $m$. [Lamplighter paper](papers/lamplighter/lamplighter.pdf) · [TeX](papers/lamplighter/lamplighter.tex)
+
+The positive result extends on paper to every algebra with finite-dimensional semisimple quotient. All its maximal left ideals are principal exactly when it is a finite product of matrix algebras over truncated polynomial rings. The proof recovers a single radical generator from the maximal ideals, then determines the matrix blocks. [Theorem 7.2](paper/tower.pdf) · [Proof source](paper/tower.tex)
+
 ## Index
 
 | Question | Where to look |
@@ -23,7 +29,9 @@ The numerical bound uses the explicit multiplier rule on manuscript page 3. Our 
 | Can we compute the finite window projections analytically? | [Singlet model, every degree](research/singlet-windows.md) |
 | What does a change of the two generators do to their radius? Which substitutions are bounded? | [Generator-change paper](papers/generator-changes/generator-changes.pdf) · [Proofs, word indices and exact checks](research/generator-index.md) |
 | Can a tensor have disk spectrum if every finite matrix image on its coefficient factor is nilpotent? | [Exact unit disk, nilpotence indices and resolvents on finite trees](research/tree-images.md) · [Affine unitary variant](research/matrix-images.md) · [Quantitative disk bound and product-state overlap](papers/generator-changes/generator-changes.pdf) |
-| Which part of our radius estimate does Lean verify? | [Finite-phase recurrence and replay](lean/README.md) |
+| Which positive classification and which radius inequalities did Lean verify? | [Definitions, source and replay](lean/README.md) |
+| How many consecutive bits look exactly fair in the unique measure of maximal entropy? | [Exact window laws and first correlation](research/local-marginals.md) |
+| Which published files can I verify against their tagged Git objects? | [File-by-file release index](audit/review-index.md) |
 | Which build and research standards were checked? | [90-item disposition](audit/standards.md) · [Finite evidence](evidence/finite-models.json) |
 | What can I reuse? | [Licensing and attribution](NOTICE.md) |
 
@@ -36,13 +44,16 @@ python tools/verify.py
 python tools/verify.py --rust
 python tools/singlet_check.py
 python tools/tensor_check.py
+python -B tools/check_lamplighter.py
+python -B tools/check_marginals.py
+python -B tools/check_principal_ideals.py
 python -B -m unittest discover -s tests -v
 python tools/agent_context.py --check
 ```
 
 The Rust path independently computes all 8,190 projector diagonals through degree 12 using bordered Gram determinants. Python obtains the same values by rational orthogonalization. The tensor test uses complex coordinates with exact Gaussian-integer arithmetic. The scripts exit on mismatches. The stronger infinite-dimensional statements are justified by the written proofs. [Exact output](evidence/finite-models.json)
 
-For the paper build, use Tectonic 0.17.0 and run `tectonic paper/tower.tex` from the root. For the archived PDF bytes, set the environment variable SOURCE_DATE_EPOCH to 1796688000 before building. Initial setup downloads the TeX resources. For the two Lean projects, follow their separate pinned instructions. The submitted disproof targets Lean 4.33.1, and the additional finite-phase estimate targets 4.35.0. [Original proof replay](audit/replay.md) · [Finite-phase replay](lean/README.md)
+Use Tectonic 0.17.0 and run `make paper` from the root to build all three PDFs at their recorded source dates. The [Makefile](Makefile) also lists the individual commands. Initial setup downloads TeX resources. The submitted disproof targets Lean 4.33.1. The principal classification and finite-phase estimate target Lean 4.35.0. [Disproof and object replay](audit/replay.md) · [Classification and phase proofs](lean/README.md)
 
 ## An exact finite example
 
