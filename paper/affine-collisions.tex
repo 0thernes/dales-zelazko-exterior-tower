@@ -1,0 +1,210 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={A Poisson product law for a Fourier Gram determinant on an expanding orbit},pdfauthor={0thernes research workspace},pdfsubject={Close returns, Fourier packet Gram matrices and an exterior-tower application},pdfkeywords={Poisson approximation, Gram determinant, expanding map, random Vandermonde matrix, exterior powers}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\title{A Poisson product law for a Fourier Gram determinant on an expanding orbit}
+\author{0thernes research workspace\\\small AI-assisted working paper}
+\date{December 8, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Take \(k\) successive points of the map \(t\mapsto k^2t\bmod1\), starting from one Haar phase. Their pairwise circular distances, scaled by \(k^2\), form a unit-intensity Poisson process in the limit. We prove that the determinant of the corresponding normalized Fourier Gram matrix converges to a product over this process. The limit has mean \(e^{-1/2}\) and variance \(e^{-2/3}-e^{-1}\). The determinant estimate uses a matching of close pairs and a quadratic perturbation bound on the remaining entries. For the printed binary exterior tower, a finite six-cutoff estimate gives a Jensen deficit exceeding \(1/4\) and Haar-typical Fourier growth strictly below \(-1/(9L_1)\).
+\end{abstract}
+\tableofcontents
+
+\section{Fourier packets and the determinant law}
+Let \(k\ge2\) be an integer, \(K=k^2\), \(t\) uniform on the circle \(\T\), and \(t_i=K^it\bmod1\) for \(0\le i<k\). The unit vector \(u_i=K^{-1/2}(e^{2\pi i a t_i})_{0\le a<K}\) is the \(i\)-th column of a \(K\)-by-\(k\) matrix \(V\). Write \(G=V^*V\), \(D_k=\det G\), \(x_{ij}=K\|t_i-t_j\|_{\T}\), and \(U=\min_{i<j}x_{ij}\). Each unordered pair is counted once. Set \(s(x)=\sin(\pi x)/(\pi x)\) and \(s(0)=1\).
+
+\begin{theorem}\label{thm:main}
+Let \(\Pi\) be a Poisson point process of unit intensity on \((0,\infty)\). As \(k\to\infty\),
+\[
+ D_k\ \Longrightarrow\ D=\prod_{x\in\Pi}(1-s(x)^2).
+\]
+The product is almost surely positive. For every real \(z>0\),
+\[
+ \lim_{k\to\infty}\E D_k^z=\E D^z=
+ \exp\!\left\{\int_0^\infty \big[(1-s(x)^2)^z-1\big]\,dx\right\}.
+\]
+In particular \(\E D=e^{-1/2}\) and \(\operatorname{Var}D=e^{-2/3}-e^{-1}>0\).
+\end{theorem}
+
+The multiplier and the number of samples grow together. All phases in a single matrix come from the same initial point. Shortest returns in fixed dynamical systems have been studied by Kirsebom, Kunde, Persson and Todd~\cite{closeness}. Ryan and Debbah~\cite{ryan} treat moments of random Vandermonde Gram matrices. Tucci and Whiting~\cite{tucci} study extremal singular values. Historical priority for the product law in this sampling regime is unestablished.
+
+For each finite \(k\), the mean is exactly
+\[
+ p_k:=\E D_k=\frac{k!}{K^k}\binom Kk=\prod_{i=0}^{k-1}(1-i/K)>\tfrac12 .
+\]
+Indeed Cauchy--Binet expresses \(D_k\) as a sum of squared \(k\)-row minors of \(V\). In one minor the \(k!\) permutations give distinct integer frequencies \(\sum_i a_{\sigma(i)}K^i\), by uniqueness of base-\(K\) digits. Its integral is therefore \(k!/K^k\). The product is the probability that \(k\) independent uniform labels from \(K\) labels are all distinct. The chance of a repetition is at most \(\binom{k}{2}/K<1/2\). This count concerns only the mean.
+
+\section{The close-return process}\label{sec:poisson}
+\begin{theorem}\label{thm:poisson}
+On bounded intervals, \(\sum_{i<j}\delta_{x_{ij}}\) converges in distribution to the unit-intensity Poisson process. For any fixed \(a>0\) the count on \([0,a]\) has total variation distance \(O_a(k^{-1})\) from \(\operatorname{Poisson}(a)\), and \(U\) converges in law to \(\operatorname{Exp}(1)\).
+\end{theorem}
+
+\begin{proof}
+The digits \(a_i=\lfloor Kt_i\rfloor\) are independent and uniform on \(\{0,\dots,K-1\}\) because fixing the first \(m\) digits specifies an interval of length \(K^{-m}\). Take terminating expansions at the countably many ambiguous phases. Put \(y_i=a_i/K+a_{i+1}/K^2\) and let \(\tilde x_{ij}=K\|y_i-y_j\|_{\T}\). Lipschitz continuity of circular distance gives \(|x_{ij}-\tilde x_{ij}|\le2/K\). Each \((K^i-K^j)t\) is exactly uniform modulo one, so \(x_{ij}\) has density \(2/K\) on \((0,K/2)\). For one fixed endpoint, a change of side upon truncation thus has probability at most \(8/K^2\) per pair. The sum over all pairs is at most \(4/K\).
+
+For fixed disjoint bins in \([0,A]\), the indicator for a truncated pair \((i,j)\) and one bin depends on the digits at \(\{i,i+1,j,j+1\}\). Its digit set can overlap those of at most \(6k\) pairs including itself, since an endpoint of the other pair must be within one index of \(i\) or \(j\). For a distance in these bins the two leading digits have circular distance modulo \(K\) at most \(A+1\), since the remainders in \(Ky_i\) lie in \([0,1)\). The necessary leading-digit event therefore has probability at most \(c_A/K\), where \(c_A=2\lfloor A+1\rfloor+1\). For two distinct unordered pairs this is at most \((c_A/K)^2\) jointly because their two edges form a forest on independent uniform digits, and after revealing a root each new digit admits at most \(c_A\) choices. For equal pairs, the indicators of distinct disjoint bins are mutually exclusive.
+
+Apply the multivariate Chen--Stein estimate of Arratia, Goldstein and Gordon~\cite[Theorems 1--2]{agg} to indicators indexed by a pair and a bin. Outside its overlap neighborhood an indicator is independent of the entire family. Thus \(b_3=0\) in their notation. For \(b\) bins, both the sum \(b_1\) of neighboring products of marginals and \(b_2\) of joint probabilities over distinct neighbors are bounded by
+\[
+ \binom{k}{2}6k b^2(c_A/K)^2=O_{A,b}(1/k).
+\]
+It follows that the joint bin counts are within \(O_{A,b}(1/k)\) in total variation of independent Poisson variables of the truncated means. Each true bin of length \(l\) has expected count \((1-1/k)l\) once \(K>2A\). The truncation changes this mean by \(O_b(1/K)\) by the endpoint bound. Changing a Poisson mean from \(v\) to \(w\) costs at most \(|v-w|\) in total variation, by coupling with an independent increment. The same truncation couples the true and truncated bin counts with error \(O_b(1/K)\). This proves joint convergence and the one-bin error estimate. The counts on every bounded interval are tight by their bounded expectation. Approximating continuous test functions on that interval by step functions gives point-process convergence. Taking zero counts on \([0,a]\) gives the law of the minimum.
+\end{proof}
+
+For \(k\ge8\) and \(0<a\le 1/8\) this argument gives the uniform finite estimate
+\begin{equation}\label{eq:finite}
+ \big|\Prob\{U>a\}-e^{-a}\big|
+ \le 54/k+8/K+a/k<56/k.
+\end{equation}
+Indeed \(c_a=3\), so \(b_1+b_2\le54/k\), and the zero-count bound in~\cite[Theorem 1]{agg} has coefficient at most one. Only the upper endpoint \(a\) can be crossed, because the distances are nonnegative. The error for that event is at most \(4/K\), and changing the truncated mean to \(a\) costs at most \(4/K+a/k\).
+
+\section{From pair distances to determinants}\label{sec:det}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix \(A\ge1\). Form \(B\) by retaining the diagonal of \(G\) and its entries with \(x_{ij}\le A\). With probability tending to one these pairs form a matching. In fact \(Kt_i=a_i+t_{i+1}\) shows that the same leading-digit condition used in Section~\ref{sec:poisson} is necessary for the true pair distance. Two edges sharing an endpoint satisfy their conditions with probability at most \((c_A/K)^2\). There are at most \(k^3\) such edge pairs. On a matching, a permutation makes \(B\) a direct sum of singletons and two-by-two Gram matrices, with determinant equal to the product of \(1-|G_{ij}|^2\) over retained pairs. At \(x=x_{ij}\) the modulus is
+\[
+ |G_{ij}|=\left|\frac{\sin(\pi x)}{K\sin(\pi x/K)}\right|,
+\]
+with value one at zero. This converges uniformly to \(|s(x)|\) on \([0,A]\). The pair count there is tight. The finite product is continuous under convergence of point measures at simple configurations without endpoint atoms, an event of probability one for \(\Pi\). Thus \(\det B\) converges in law to the product restricted to \(x\le A\); failure of the matching has probability tending to zero.
+
+Write \(H=G-B\). For circular distance \(d>0\), \(\sin(\pi d)\ge2d\), and hence \(|G_{ij}|\le1/(2Kd)\). The distance has density two on \((0,1/2)\). Counting the \(k(k-1)\) ordered off-diagonal entries gives, for \(K>2A\),
+\[
+ \E\|H\|_F^2\le k(k-1)\int_{A/K}^{1/2}\frac{2}{4K^2d^2}\,dd
+ \le\frac1{2A}.
+\]
+For \(0<\epsilon<1\), the probability of a pair with \(x_{ij}<\epsilon\) is at most \(\epsilon\) by the exact pair mean. Exclude that event and any failure of the matching. Then \(B\ge c_\epsilon I\) uniformly in \(A\) for all sufficiently large \(k\). On \([\epsilon,1]\) this follows from uniform kernel convergence to \(|s|\), whose maximum there is strictly less than one. On \(x\ge1\) the modulus is at most \(1/(2x)\le1/2\). Each two-by-two block has least eigenvalue \(1-|G_{ij}|\).
+
+When \(\|H\|_F<c_\epsilon/2\), put \(G_u=B+uH\) for \(0\le u\le1\). All these matrices satisfy \(G_u\ge(c_\epsilon/2)I\). For \(g(u)=\log\det G_u\), one has \(g'(0)=\operatorname{tr}(B^{-1}H)=0\) because \(H\) vanishes on the diagonal blocks supporting \(B^{-1}\). Differentiating a second time gives
+\[
+ |g''(u)|=\|G_u^{-1/2}HG_u^{-1/2}\|_F^2
+ \le 4\|H\|_F^2/c_\epsilon^2 .
+\]
+Taylor's formula bounds \(|\log\det G-\log\det B|\) by \(2\|H\|_F^2/c_\epsilon^2\). Both determinants are at most one by Hadamard, so this bounds their absolute difference as well. For each tolerance \(\delta>0\), Markov's inequality for \(\|H\|_F^2\) now gives
+\[
+ \limsup_{k\to\infty}\Prob\{|D_k-\det B|>\delta\}
+ \le \epsilon+O_{\epsilon,\delta}(1/A).
+\]
+
+The points of \(\Pi\) in \((0,1]\) are almost surely finite in number. The remaining points satisfy
+\[
+ \E\sum_{x\in\Pi,\,x>1}s(x)^2=\int_1^\infty s(x)^2\,dx<\infty.
+\]
+Thus the sum on the left is almost surely finite. As \(|s(x)|<1\) for positive \(x\), the product is positive and the cutoff products converge to it. Sending \(A\to\infty\) and then \(\epsilon\downarrow0\) in the preceding probability estimate proves distributional convergence by approximation.
+
+Since \(0\le D_k\le1\), all positive moments converge. On finitely many disjoint intervals of lengths \(l_j\), a product with factor \(f_j\in[0,1]\) per point has expectation \(\exp(\sum_j l_j(f_j-1))\) by independent Poisson counts. Step-function approximation to \((1-s^2)^z\) on finite intervals and bounded convergence as the cutoff tends to infinity give the moment formula. The integrand is bounded at zero and \(O_z(x^{-2})\) at infinity. Plancherel for the unit-interval indicator gives \(\int_0^\infty s^2=1/2\). The autocorrelation of that indicator is the triangular function with squared integral \(2/3\), so Plancherel also gives \(\int_0^\infty s^4=1/3\). The moment formula at \(z=2\) yields \(\E D^2=e^{-2/3}\), proving the stated variance.
+\end{proof}
+The positive moments determine this compactly supported law. The companion paper \emph{Logarithmic moments of the affine Fourier Gram determinant} controls the small determinants by interpolation and a rare-event estimate, and proves convergence of every positive logarithmic moment.
+
+
+\section{Cells on the orbit and a finite Jensen deficit}
+The exact probability for fixed bins supplies a separate check on dependence between neighboring orbit points. Call \(C_q\) the event that two of the \(t_i\) fall in the same half-open cell of the partition of the circle into \(qK\) equal parts.
+
+\begin{proposition}\label{prop:cells}
+For an integer \(q\ge2\) dividing \(K\) and \(k>q^2\),
+\[
+ \Prob(C_q)\ge1-\exp\!\left[-\frac{1-q^2/k}{2q}\right].
+\]
+For fixed \(q\), along integers \(k\to\infty\) with \(q\mid k^2\), the probability converges to \(1-e^{-1/(2q)}\).
+\end{proposition}
+\begin{proof}
+Write \(M=K/q\) and \(a_i=MA_i+B_i\). The \(A_i\) are uniform on \(q\) symbols, the \(B_i\) uniform on \(M\) symbols, and all are independent. Since \(Kt_i=a_i+t_{i+1}\), its cell index is \(qa_i+A_{i+1}\). Condition on \(A_0,\ldots,A_k\). Partition the indices \(0,\ldots,k-1\) by the pair \(s=(A_i,A_{i+1})\), with group sizes \(n_s\). A collision occurs when a group contains two equal \(B\)-digits. For \(m\) independent digits the no-collision probability is \(p(m)=\prod_{h=0}^{m-1}(1-h/M)\) if \(m\le M\), and zero otherwise~\cite{birthday}. Distinct groups use disjoint digits. The conditional probability of no collision satisfies
+\[
+ \prod_s p(n_s)\le\exp\!\left[-\frac{\sum_s n_s^2-k}{2M}\right]
+ \le\exp\!\left[-\frac{1-q^2/k}{2q}\right],
+\]
+using \(\sum_s n_s^2\ge k^2/q^2\). Average to obtain the inequality.
+
+For fixed \(q\), each \(n_s\) is a sum of \(k\) indicators of mean \(q^{-2}\). Indicators at index distance at least two are independent, so \(\operatorname{Var}(n_s)\le3k\). The proportions \(n_s/k\) converge jointly in probability to \(q^{-2}\). For \(k\ge2q\), all \(h/M\le1/2\) in the products. The bound \(0\le-\log(1-x)-x\le x^2\) on this range makes the error in the total log at most \(\sum_s n_s^3/M^2\le q^2/k\). Thus \(\log\prod_s p(n_s)\to-1/(2q)\) in probability. The probabilities themselves are bounded by one, so their expectations converge to \(e^{-1/(2q)}\).
+\end{proof}
+
+Set \(X=D_k/p_k\) and \(\eta=\E(X-1-\log X)\), using natural logarithms. The log is integrable since even one fixed minor is a nonzero trigonometric polynomial, with integrable log modulus, and \(D_k\) dominates its squared modulus. Put \(\phi(X)=X-1-\log X\) for \(X>0\), with \(\phi(0)=+\infty\). For a pair with signed circular difference \(\Delta\in[-1/2,1/2)\) and \(x=K|\Delta|\le1/8\), the geometric-series formula and \(\sin w\ge w-w^3/6\) give
+\[
+ |G_{ij}|\ge1-(\pi x)^2/6,\qquad D_k\le1-|G_{ij}|^2\le(\pi x)^2/3 .
+\]
+The determinant estimate follows by starting Gram--Schmidt with this pair. Each remaining squared residual norm is at most one. At \(x=0\) the determinant vanishes. Both signs of \(\Delta\) give the same modulus.
+
+As a first consequence, take \(q=8\), \(8\mid K\), and \(k\ge4096\). On \(C_8\) there is a pair with \(x<1/8\), hence \(D_k<\pi^2/192<1/16\), \(X<1/8\), and \(\phi(X)>1\). Proposition~\ref{prop:cells} implies
+\[
+ \eta\ge\Prob(C_8)\ge1-e^{-63/1024}\ge63/1087>1/18.
+\]
+The six unbinned cutoffs in the next estimate give a stronger uniform result at the parameters of the exterior tower.
+
+\begin{corollary}\label{cor:jensen}
+For \(k\ge2^{512}\),
+\[
+ \eta\ge\frac{55}{216}-\frac{56\cdot23}{3k}>\frac14 .
+\]
+\end{corollary}
+\begin{proof}
+Set \(a_j=2^{-j}/8\), \(E_j=\{U\le a_j\}\) for \(0\le j\le5\). Since \(1-e^{-a}\ge a/(1+a)\ge8a/9\) for \(0<a\le1/8\), \eqref{eq:finite} gives \(\Prob(E_j)\ge8a_j/9-56/k\). This lower bound is positive even at the smallest cutoff \(1/256\) for the stated \(k\). On \(E_j\) the Gram estimate gives \(X\le 2\pi^2 a_j^2/3<4^{-j}/8\) because \(p_k>1/2\). Hence \(\phi(X)>1+4j/3\) there, using \(\log8>2\) and \(\log4>4/3\). The events are nested and \(\phi\ge0\), giving
+\[
+ \eta\ge \Prob(E_0)+\tfrac43\sum_{j=1}^5\Prob(E_j).
+\]
+Since \(\sum_{j=1}^5 a_j=31/256\), substitution gives the claimed bound.
+\end{proof}
+
+\section{Application to the binary exterior tower}
+The exterior tower and the submitted disproof of the unrestricted Dales--\.Zelazko conjecture are due to faddat, OpenAI Astra, Gemini 4 Neon and the Hydrogen collaborators~\cite{tower}. We apply the estimate to the Fourier windows of the affine tensor in~\cite{endpoint}. Start with \(E_0=\mathbb C^2\), \(q_0=2\), \(L_0=1\), and set
+\[
+ r_j=8m_j,\quad k_j=q_{j-1}^{4m_j},\quad L_j=r_jk_jL_{j-1},
+ \qquad E_j=\bigwedge^{k_j}\!(E_{j-1}^{\otimes r_j}).
+\]
+Then \(q_j=\dim E_j=\binom{k_j^2}{k_j}\). In this section \(k=k_1\), \(K=k^2=2^{r_1}\), and \(p_j^{\rm tw}=\prod_{h=0}^{k_j-1}(1-h/k_j^2)\). For \(v_n(t)=\bigotimes_{h=0}^{n-1}(e_0+e^{2\pi i2^h t}e_1)\), let \(F_n(t)=\|P_{H_n}v_n(t)\|_2\), where \(H_n\) is the stabilized length-\(n\) window space. It is the intersection over levels of the spans of prefix and suffix contractions of aligned tensor powers of blocks. Write \(I_j=\int\log\|P_{E_j}v_{L_j}(t)\|_2^2\,dt\).
+
+\begin{corollary}
+For the printed tower and Haar-almost every \(t\),
+\[
+ \limsup_{n\to\infty}\frac{\log F_n(t)}{n}<-\frac1{9L_1}.
+\]
+\end{corollary}
+\begin{proof}
+At the first stage, the binary Fourier packet indexes all \(K\) frequencies, once each. Antisymmetrization gives \(\|P_{E_1}v_{L_1}\|_2^2=K^kD_k/k!\), and \(q_1=K^k p_k/k!\). Therefore \(\eta=\log q_1-I_1\). For every \(j\), the Haar block inequality proved in~\cite[Section 3]{endpoint} bounds the almost-sure upper growth rate by \(I_j/(2L_j)\). This is the window estimate imported from the companion paper.
+
+For \(j\ge2\), Hadamard's inequality for the wedge of projected packets and invariance of Haar measure under doubling give \(I_j\le r_jk_jI_{j-1}-\log(k_j!)\). The factor \(1/k_j!\) comes from the squared norm of orthogonal antisymmetrization. Subtract the exact identity \(q_j k_j!=q_{j-1}^{r_j k_j}p_j^{\rm tw}\) in logarithmic form and iterate to obtain
+\[
+ \frac{I_j}{L_j}\le\frac{\log q_j}{L_j}-\frac{\eta}{L_1}
+       +\sum_{i=2}^{j}\frac{-\log p_i^{\rm tw}}{L_i}.
+\]
+The first term tends to zero because \(\binom{k_j^2}{k_j}\le(ek_j)^{k_j}\) gives
+\((\log q_j)/L_j\le(\log q_{j-1})/(2L_{j-1})+1/(r_jL_{j-1})\), with the last term tending to zero. By \(-\log(1-x)\le x/(1-x)\),
+\[
+ -\log p_i^{\rm tw}\le\frac{k_i(k_i-1)}{2(k_i^2-k_i+1)}<\tfrac12 .
+\]
+Since the lengths at least double, the entire sum multiplied by \(L_1\) is strictly below \(L_1/L_2\). The printed \(m_2\ge17\) gives \(L_2/L_1=r_2 q_1^{4m_2}\ge136 k^{68}\). Also \(m_1\ge128\) gives \(k\ge2^{512}\). By Corollary~\ref{cor:jensen} the deficit exceeds \(1/4\), and \(1/(136k^{68})<1/36=1/4-2/9\). Passing to the limit in the block inequality proves the assertion.
+\end{proof}
+The estimate concerns the Haar-typical exponent. The spectral radius involves the supremum over all phases, and its exact value remains open in the companion calculation~\cite{endpoint}.
+
+\section{Exact finite checks}
+The repository includes \texttt{tools/check\_affine\_collisions.py}, executable with Python's standard library. It compares direct interval counts with conditioning on leading digits. For \((k,q)=(2,2),(3,3),(4,2),(4,4)\), respectively, the probabilities of \(C_q\) are
+\[
+ 1/8,\quad 25/243,\quad 707/4096,\quad 719/8192.
+\]
+An integer Laurent-polynomial expansion and an independent finite-field quadrature with modular Gaussian elimination give the normalized Haar moments
+\[
+\begin{array}{c|cc}
+ k & \E D_k & \E D_k^2\\ \hline
+ 2 & 3/4 & 43/64\\
+ 3 & 56/81 & 106456/177147\\
+ 4 & 1365/2048 & 77144795/134217728 .
+\end{array}
+\]
+The finite calculations test the digit conditioning, normalization and second moments at these sizes. The convergence assertions follow from the proofs above.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{agg} R. Arratia, L. Goldstein and L. Gordon. Two moments suffice for Poisson approximations: the Chen--Stein method. \emph{Ann. Probab.} 17 (1989), 9--25. \href{https://dornsife.usc.edu/larry-goldstein/wp-content/uploads/sites/221/2023/06/AGG-1.pdf}{Article}.
+\bibitem{birthday} S. Holmes. \emph{Modelling mixtures: the Dirichlet distribution}, subsection on the birthday problem. Stanford Statistics 366 course notes. \href{https://web.stanford.edu/class/stats366/Mixt.html}{Notes}.
+\bibitem{closeness} M. Kirsebom, P. Kunde, T. Persson and M. Todd. Almost sure orbits closeness. \href{https://arxiv.org/abs/2510.13277}{arXiv:2510.13277} (2025).
+\bibitem{ryan} {\O}. Ryan and M. Debbah. Asymptotic behaviour of random Vandermonde matrices with entries on the unit circle. \href{https://arxiv.org/abs/0802.3570}{arXiv:0802.3570}.
+\bibitem{tucci} G. H. Tucci and P. A. Whiting. Asymptotic behavior of the maximum and minimum singular value of random Vandermonde matrices. \href{https://arxiv.org/abs/1202.3184}{arXiv:1202.3184}.
+\bibitem{tower} faddat, OpenAI Astra, Gemini 4 Neon and Hydrogen collaborators. Exterior-tower construction for the Dales--\.Zelazko conjecture. \href{https://github.com/lefttosolve2/open-math-agents/pull/227766}{Formal submission and manuscript}.
+\bibitem{endpoint} 0thernes research workspace. \emph{A strict lower bound for the affine tensor disk of the binary exterior tower}. Revised edition. \href{https://github.com/0thernes/dales-zelazko-exterior-tower/blob/b8b639f11733c69652b8f3dddfa9c1461bfdd1bb/papers/affine-endpoint/affine-endpoint.pdf}{Companion paper}.
+\end{thebibliography}
+\end{document}

@@ -22,6 +22,8 @@ The positive result extends on paper to every algebra with finite-dimensional se
 
 **An affine tensor has a disk slightly larger than the unit disk.** In the printed tower its radius satisfies $1<R<\exp(2^{-523})$. Every rational phase eventually gives zero, and almost every phase has exponential decay. Phases with a positive limiting growth rate have Haar measure zero, yet their Hausdorff dimension lies strictly between $1-2^{-521}$ and one. The exact dimension of the phases attaining the maximum rate $\log R$ remains open. [Affine endpoint paper](papers/affine-endpoint/affine-endpoint.pdf) · [Proof and hypotheses](research/affine-endpoint.md)
 
+**The first affine block has rare collapses.** All positive moments of the negative logarithm of its Gram determinant converge. Its inverse moments behave differently: for every fixed order between zero and one half, the limiting inverse moment is finite although the finite-block inverse moment is infinite for all sufficiently large blocks. The limiting Jensen deficit is between 0.77565368 and 0.77566073. [Proof and exact small-determinant tail](paper/affine-log-moments.pdf) · [Executable enclosure](tools/check_jensen_limit.py)
+
 The submitted counterexample also passed **nanoda**, a separately implemented Rust kernel. It checked all 54,927 declarations in the exported proof dependency closure. Replacing the final theorem’s proof with an invalid reference made the same checker reject it. [Independent replay and reproduction](audit/nanoda.md) · [Recorded verdicts](evidence/nanoda-replay.txt)
 
 ## Index
@@ -39,8 +41,11 @@ The submitted counterexample also passed **nanoda**, a separately implemented Ru
 | If a fixed list of matrix polynomials generates by products of one length at one matrix size, what follows at larger sizes? | [Dimension propagation for polynomial families](research/generic-wedge-generation.md#a-dimension-transfer-criterion-for-fixed-matrix-polynomials) · [Corollary 6.3](papers/lamplighter/lamplighter.pdf) |
 | Which positive classification and which radius inequalities did Lean verify? | [Definitions, source and replay](lean/README.md) |
 | How many consecutive bits look exactly fair in the unique measure of maximal entropy? | [Exact window laws and first correlation](research/local-marginals.md) |
+| What frequencies occur in the support shift? | [Complete measurable spectrum and recovery of the block phase from two signed letters](paper/spin-spectrum.pdf) · [Source](paper/spin-spectrum.tex) · [Exact finite checks](tools/check_spin_spectrum.py) |
+| What is the distribution of the first affine Gram determinant? | [Poisson law and moments](paper/affine-collisions.pdf) · [Proof and quantitative Haar decay estimate](research/affine-haar-deficit.md) · [Exact small cases](tools/check_affine_collisions.py) |
+| How small can the Gram determinant be, and does its mean logarithm converge? | [Logarithmic and inverse moments](paper/affine-log-moments.pdf) · [Proof and estimates](research/affine-log-moments.md) · [Certified limit constant](tools/check_jensen_limit.py) |
 | Which published files can I verify against their tagged Git objects? | [0.3.0 release verification](audit/release-0.3.0.md) · [0.2.0 release verification](audit/release-0.2.0.md) · [0.1.0 file-by-file index](audit/review-index.md) |
-| Which build and research standards were checked? | [Six reviews and offline inventory check](audit/campaign/README.md) · [90-item disposition](audit/standards.md) |
+| Which build and research standards were checked? | [File-by-file reviews and offline inventory check](audit/campaign/README.md) · [90-item disposition](audit/standards.md) |
 | What can I reuse? | [Licensing and attribution](NOTICE.md) |
 
 An optional native Moonlab state-vector check compared all 8,190 finite singlet coordinates through length 12 with the rational formula. Maximum absolute error was $4.45\times 10^{-16}$ after rounding upward. [Replay and native library identity](evidence/moonlab-singlet.txt) · [Source](tools/check_moonlab_singlet.py)
@@ -58,6 +63,10 @@ python -B tools/check_affine_gram.py
 python -B tools/check_affine_endpoint.py
 python -B tools/check_lamplighter.py
 python -B tools/check_marginals.py
+python -B tools/check_spin_spectrum.py
+python -B tools/check_affine_collisions.py
+python -B tools/check_jensen_limit.py
+python -B tools/check_campaign.py
 python -B tools/check_principal_ideals.py
 python -B tools/check_matrix_pencil.py
 python -B tools/check_second_stage.py
@@ -70,7 +79,7 @@ The Rust path also evaluates the 382-bit matrix witness by subset recurrence and
 
 The Rust path independently computes all 8,190 projector diagonals through degree 12 using bordered Gram determinants. Python obtains the same values by rational orthogonalization. The tensor test uses complex coordinates with exact Gaussian-integer arithmetic. The scripts exit on mismatches. The stronger infinite-dimensional statements are justified by the written proofs. [Exact output](evidence/finite-models.json)
 
-Build all four PDFs with Tectonic 0.17.0 and `make paper`. The Makefile provides the individual commands and sets the recorded source dates. Initial setup downloads the TeX resources. [Paper targets](Makefile)
+Build all seven PDFs with Tectonic 0.17.0 and `make paper`. The Makefile provides the individual commands and sets the recorded source dates. Initial setup downloads the TeX resources. [Paper targets](Makefile)
 
 The submitted disproof and the two balance lemmas use Lean 4.33.1. The principal classification, finite-phase estimate and final affine endpoint implication use Lean 4.35.0. [Submitted proof and object replay](audit/replay.md) · [Balance lemmas](research/generator-index.md#lean-scope) · [Classification and radius estimates](lean/README.md)
 

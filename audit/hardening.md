@@ -79,3 +79,15 @@ The exact finite controls check Parseval rank six and mean normalized Gram deter
 The nine-page revised edition adds the entropy and Hausdorff dimension arguments. Its PDF SHA-256 is `4c91bfed3940e2532a72f361291f82d7e8992bad55ca0aca9792460bd1dbd9f8`. Two builds using the recorded epoch produced identical bytes. All nine pages were rendered for inspection and yielded extractable text. The PDF contains 23 link annotations. The seven-page edition remains in the immutable v0.2.0 release. [Revised paper](../papers/affine-endpoint/affine-endpoint.pdf) · [Released edition](https://github.com/0thernes/dales-zelazko-exterior-tower/releases/download/v0.2.0/affine-endpoint.pdf)
 
 Separate mathematical reviews checked the entropy inequalities on clopen binary cylinders, the passage through ergodic decomposition, the correspondence at dyadic endpoints and the covering depth in the strict dimension bound. The result identifies at least one positive exponent with an exact level-set dimension. Its value and its relationship to the maximizing exponent remain undetermined. [Detailed argument](../research/affine-endpoint.md#7-entropy-and-the-dimension-of-positive-fourier-growth)
+
+## Spectral and determinant papers
+
+The Windows checkout based on commit 62ced38 reproduced the four pre-existing paper PDFs and built the three additional papers twice at epoch 1796716800 with Tectonic 0.17.0. The complete set comprises 53 pages, with extractable text and a nonempty raster on each page. The source and compiled PDF of each addition are in the same directory. The published v0.3.0 release describes an earlier revision.
+
+| Manuscript | Pages | PDF bytes | SHA-256 |
+|---|---:|---:|---|
+| [Measurable spectrum of the support shift](../paper/spin-spectrum.pdf) | 6 | 89,453 | 90efeffddde129da6cbfb40164904c14b4036f82498c126bd6fd810fa08ea31e |
+| [Affine collision law](../paper/affine-collisions.pdf) | 7 | 104,587 | bd66a9e5caf226b2c4c939e3d65e7688ea39ef993512ec7d373f894f4fafc16b |
+| [Logarithmic and inverse moments](../paper/affine-log-moments.pdf) | 6 | 99,073 | d20bf2b5d28ff14978f602341330db77f6b2837138471900338cdbd72b809604 |
+
+Python 3.12.10 ran 56 unit tests with one POSIX-only skip. The pinned Rust calculation agreed on 8,190 window coordinates. A nonlinear complex observable on 311,040 finite words verified all 47 signed lags, including a nonreal coefficient. Two exact methods gave the first-stage second determinant moment at wedge order four of 77144795/134217728. The Jensen checker summed 512 rational terms and enclosed the infinite remainder analytically. The convergence theorems and full measurable spectrum are paper proofs. The finite calculations, compiler receipts and article builds establish different claims. [Claim ledger](../CLAIMS.md) · [Whole-tree review](campaign/pass-0007-b8b639f.md)

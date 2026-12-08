@@ -69,6 +69,11 @@ jobs:
         run: python -B tools/check_lamplighter.py
       - name: Verify exact local marginals
         run: python -B tools/check_marginals.py
+      - name: Check spin correlations, block phases and affine packet collisions
+        run: |
+          python -B tools/check_spin_spectrum.py
+          python -B tools/check_affine_collisions.py
+          python -B tools/check_jensen_limit.py
       - name: Verify the signed matrix-pencil witness
         run: python -B tools/check_matrix_pencil.py
       - name: Verify the signed second-stage boundary and sharp index in the scaled model

@@ -1,0 +1,143 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[unicode,colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\TT}{\mathbb T}
+\hypersetup{pdftitle={The measurable spectrum of the binary exterior-tower support shift},pdfauthor={0thernes research workspace}}
+\title{The measurable spectrum of the binary\\exterior-tower support shift}
+\author{0thernes research workspace\\\small AI-assisted research manuscript}
+\date{December 8, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the entropy-maximizing measure of the binary exterior-tower support shift, we compute the full autocorrelation of the signed letter. Its spectral measure has a continuous density bounded away from zero. Every nonzero-lag correlation is nonpositive, and the sum of their absolute values is an explicit convergent product deficit. The two-letter observables at packet spacings detect eigenvalues of every block order. Consequently the same shift has the inverse limit of these cyclic rotations as a measurable factor. We prove that the odometer accounts for the entire measurable point spectrum. On its orthogonal complement the Koopman operator is a countably infinite sum of bilateral shifts. The calculations use the distinction between an ordered sample of packet labels and the unordered exterior basis label it determines.
+\end{abstract}
+\tableofcontents
+
+\section{The random word and its phase}
+The exterior tower is the construction of faddat, OpenAI Astra, Gemini 4 Neon and the Hydrogen collaborators~\cite{construction}. We study the binary words on which its exterior basis has a nonzero coordinate. The support-shift and finite-marginal results in~\cite{words,marginals} identify its unique invariant measure of maximal entropy $\mu$ as the weak limit of the processes $\nu_j$ described below. In particular $\mu$ is ergodic. We take that identification as input. All spectral statements concern this particular measure. General diffraction calculations for random substitutions appear in~\cite{diffraction}. Priority for the tower-specific formulas here is unestablished.
+
+At level zero the two words are the one-bit words and each is its own label. At stage $j$ set $r=r_j=8m_j$, $k=k_j=q_{j-1}^{4m_j}$, $K=q_{j-1}^r=k^2$, $B=B_j=rL_{j-1}$ and $L_j=kB$, with $L_0=1$ and $q_0=2$. A packet label is an ordered $r$-tuple of lower basis labels. An upper basis label is an unordered $k$-element subset of the $K$ packet labels, so $q_j=\binom{K}{k}$. To draw a uniform supported upper word, draw that set uniformly, order it uniformly, then generate a uniform lower word independently at every occurrence of each specified lower label. Disjoint exterior-basis supports of equal cardinality justify this sampling rule. The process $\nu_j$ uses independent uniform level-$j$ words and chooses the position of the origin uniformly modulo $L_j$. Write $S$ for the left shift and $s(x)=(-1)^{x_0}$ for its signed letter. Each coordinate of a uniform block has mean spin zero, by induction from the uniform marginal lower label.
+
+\section{An explicit spectral density}
+Use normalized Haar measure on $\TT=\{z:|z|=1\}$. Define $H_j(z)=k^{-2}|\sum_{a=0}^{k-1}z^{aB}|^2$ and $A_j=(K-k)/(K-1)=k/(k+1)$ for the printed parameters. Starting at $f_0=g_0=1$, form real Laurent polynomials
+\begin{align}
+ f_j&=f_{j-1}-g_{j-1}\frac{kH_j-1}{K-1},&
+ g_j&=A_j H_jg_{j-1}. \label{eq:rec}
+\end{align}
+\begin{theorem}\label{thm:density}
+The spectral measure of $s$ is $f(z)\,dz$, where $dz$ denotes Haar probability and $f=\lim_j f_j$ uniformly. Its minimum is
+\[
+ f(1)=\prod_{j\ge1}\frac{k_j}{k_j+1}>0.
+\]
+For $C(h)=\int s(x)s(S^h x)\,d\mu(x)$ one has $C(0)=1$, $C(h)\le0$ for every $h\ne0$, and $\sum_{h\ne0}|C(h)|=1-f(1)$. In particular, $\lim_{n\to\infty}n^{-1}\operatorname{Var}_\mu(\sum_{a=0}^{n-1}s\circ S^a)=f(1)$.
+\end{theorem}
+\begin{proof}
+For a uniform block define $Y_j(z)=\sum_{u=0}^{L_j-1}s_u z^u$ and $M_j(z)=\EE[Y_j(z)\mid\text{basis label}]$. We first verify $f_j=L_j^{-1}\EE|Y_j|^2$ and $g_j=L_j^{-1}\EE|M_j|^2$. For a single packet, independent uniform lower labels and conditionally independent realizations imply that its expected energy and conditional-mean energy are respectively $Bf_{j-1}$ and $Bg_{j-1}$, since cross terms have mean zero. For two distinct, uniformly sampled packet labels the expected product of the first packet's conditional mean with the conjugate of the second's is $-Bg_{j-1}/(K-1)$. Indeed the sum over all ordered pairs of labels is zero and its diagonal sum is $KBg_{j-1}$. Conditional independence of realizations gives the same cross moment for the actual packets. Summing over the $k$ diagonal and $k(k-1)$ off-diagonal positions with their phases gives the recursion for $f_j$.
+
+Given the unordered upper label, the expected block polynomial is $(\sum_a z^{aB})$ times the mean of the packet conditional means in the chosen set. The expected squared modulus of that sample mean, by the same pair identity, is $A_jBg_{j-1}/k$. This gives \eqref{eq:rec} for $g_j$. Averaging over the phase shows that the Laurent coefficient of $f_j$ at $h$ is the lag-$h$ correlation under $\nu_j$: within-block pairs contribute their joint moment and spins in distinct blocks have mean product zero. Each fixed coefficient therefore converges to $C(h)$.
+
+The coefficients of $g_{j-1}$ are nonnegative. Its degree is at most $L_{j-1}-1$, by the conditional block polynomial formula. The polynomial $kH_j-1$ has zero constant and nonnegative coefficients, with nonzero frequencies multiples of $B$. Since $B>L_{j-1}-1$, their product has zero constant. Consequently the corrections subtracted from $f_{j-1}$ have nonnegative coefficients off zero. Their total coefficient mass is $g_{j-1}(1)(1-A_j)$. It telescopes because $g_j(1)=A_jg_{j-1}(1)$. Hence the series converges absolutely in coefficient sum and uniformly as functions. The constant coefficient stays one, and $f$ is minimized at $z=1$ because each subtracted nonnegative-coefficient real polynomial is maximized there. The product is positive: $q_j=\binom{k_j^2}{k_j}\ge k_j^2$ and $k_{j+1}\ge q_j$, so $\sum_j1/k_j<\infty$. Uniqueness of Fourier coefficients of finite measures identifies the spectral measure. Finally, the normalized variance is $\sum_{|h|<n}(1-|h|/n)C(h)$, which converges to $f(1)$ by absolute summability.
+\end{proof}
+
+\section{Two spins detect the block phases}
+Fix a stage $j$. Write $v_0=1$ and $v_i=v_{i-1}A_i/k_i$. At every position of a level-$i$ word the conditional mean spin given its basis label has second moment $v_i$. Indeed it is the mean of $k_i$ sampled packet coordinate means of population mean zero and second moment $v_{i-1}$. The preceding finite-population calculation proves the assertion at every position.
+
+\begin{lemma}\label{lem:phase}
+There is an invariant lift of $\mu$ with a phase $p\in\mathbb Z/L_j\mathbb Z$ that increases by one under the shift. For $b_j(x)=s(x)s(S^{B_j}x)$, its conditional mean given $p$ equals $-v_{j-1}/(K-1)$ for $0\le p<L_j-B_j$ and zero for $L_j-B_j\le p<L_j$.
+\end{lemma}
+\begin{proof}
+First take the process $\nu_j$ with its designated phase. In the first range the two spins are at the same within-packet coordinate in distinct packets of one wedge. Two distinct population draws have product mean $-v_{j-1}/(K-1)$. In the second range the spins are in independent upper blocks, each with zero mean at its specified position.
+
+To pass this calculation to the limit, lift $\nu_m$ for $m\ge j$ by reducing its designated phase modulo $L_j$. For every fixed higher-stage phase, any two consecutive level-$i$ subblocks in a uniform level-$(i+1)$ process have the independent uniform word law, for $i\ge j$, including when they cross a packet or wedge boundary. Within one packet this follows from the product population. Across distinct packets of one wedge, the observed last and first lower label have different component indices because $r_{i+1}\ge2$. Conditioning two independent packet labels on equality gives those two components the same independent law as before conditioning, so conditioning on inequality also preserves it. Separate wedges are independent in $\nu_{i+1}$. Realizations in the observed lower blocks are independent given their labels. Thus the law of the window of length $B_j+1$ at each phase modulo $L_j$ agrees for $\nu_{i+1}$ and $\nu_i$: it meets at most two level-$i$ words, and averaging the higher phase gives the appropriate uniform lower phase. Weak compactness of the pair (sequence, phase) gives the claimed lift with marginal $\mu$ and the same conditional means. The finite phase transforms equivariantly by construction.
+\end{proof}
+\begin{theorem}\label{thm:factor}
+For every $j$, $b_j$ has a spectral atom at the primitive $L_j$-th root $\lambda_j=\exp(2\pi i/L_j)$ of mass at least
+\[
+ \left(\frac{v_{j-1}}{K-1}\,
+       \frac{\sin(\pi B_j/L_j)}{L_j\sin(\pi/L_j)}\right)^2.
+\]
+The shift with measure $\mu$ has the odometer $\varprojlim_j\mathbb Z/L_j\mathbb Z$ with addition by one and its Haar probability as a measurable factor.
+\end{theorem}
+\begin{proof}
+In the lift the unit vector $\exp(2\pi i p/L_j)$ is a $\lambda_j$ eigenfunction for $Uu=u\circ S$. By Lemma~\ref{lem:phase} its inner product with $b_j$ has the modulus displayed under the square. This follows by summing over the final $B_j$ consecutive phases, as the sum over the entire cycle vanishes. Orthogonal projection onto the eigenspace gives the lower bound for the atom. The lifted and original $b_j$ have identical spectral measures since all their time correlations agree. Hence a base eigenfunction exists for every $\lambda_j$.
+
+Ergodicity makes each such eigenspace one-dimensional and permits choosing its eigenfunction of modulus one. Normalize the first one so its $L_1$-th power equals one. Recursively multiply each subsequent eigenfunction by a unit scalar so its $(L_{j+1}/L_j)$-th power agrees with the previously chosen one: their ratio before this adjustment is invariant and hence constant. The normalized eigenfunctions now take values in the respective groups of roots of unity, satisfy the inverse-limit relations and rotate by $\lambda_j$ under $S$. Their joint distribution is Haar since each finite cyclic projection is uniform and those projections determine the measure. This gives the factor map almost everywhere.
+\end{proof}
+The signed letter has no spectral atom at any of these frequencies. The two-letter observable supplies an explicit witness there.
+
+\section{Excluding all further eigenvalues}
+\begin{theorem}\label{thm:all}
+The measurable eigenvalue group is exactly $\bigcup_j\{z:z^{L_j}=1\}$. The odometer of Theorem~\ref{thm:factor} generates the sigma-algebra spanned by all eigenfunctions (the Kronecker factor).
+\end{theorem}
+\begin{proof}
+Let $b$ be any complex function of $n$ consecutive letters, bounded by one. For $L_j\ge n$ define $P_j(p)$ to be its expectation on the substring at offset $p$ of a uniform level-$j$ word when the substring fits, and put $P_j(p)=0$ on the remaining $n-1$ phases. Its cyclic autocorrelation
+\[
+ Q_j(h)=L_j^{-1}\sum_{p=0}^{L_j-1}\overline{P_j(p)}P_j(p+h\bmod L_j)
+\]
+is periodic of period $L_j$. We claim that for every $h\ge L_j+n$,
+\[
+ \left|\int\overline b\, (b\circ S^h)\,d\mu-Q_j(h)\right|
+ \le\frac{2(n-1)}{L_j}+\frac{2}{K_{j+1}},
+ \qquad K_i=k_i^2. \tag{2}
+\]
+To see this, sample $\nu_m$ with $m\ge j$, fixing its phase modulo $L_m$. Every designated level-$i$ block within this sample has the uniform word law before conditioning on its label. This follows by descending from a uniform top block: a label at any designated lower slot is marginally uniform, and a realized word given its label is uniform on that support.
+
+Consider two distinct designated level-$j$ blocks. If they have different top blocks, they are independent. Otherwise let $i>j$ be the first level with a common block ancestor. The two selected descendants belong to different level-$(i-1)$ slots. If those slots lie in one packet, their labels are independent uniform components. If they lie in different packets, the pair of packet labels is uniform on ordered unequal pairs from $K_i$ possibilities. Its total variation distance from two independent packet labels is $1/K_i$, the collision probability under independence. Passing to the designated slot in each packet can only decrease this distance. The two slot realizations are independent conditionally on these slot labels, and their descendant words are obtained by independent sampling within those slots. This last operation is another probability kernel, so the joint word law at the two level-$j$ positions is within $1/K_i\le1/K_{j+1}$ of the independent uniform law. Monotonicity of $k_i$ was proved in Theorem~\ref{thm:density}.
+
+At the indicated lag, any two windows that fit in designated level-$j$ words must occupy different such words. On these phases the error in the product expectation is at most $2/K_{j+1}$ because the observable has modulus at most one. The fraction of phases where at least one window straddles the boundary is at most $2(n-1)/L_j$; there the product of the two profiles is zero and the actual expectation has modulus at most one. Average over phases and take $m\to\infty$ with fixed $h$ to obtain (2).
+
+If $|\lambda|=1$ and $\lambda^{L_j}\ne1$ for all $j$, the Ces\`aro mean of $\lambda^{-h}Q_j(h)$ is zero for every $j$, by summing a geometric progression on each residue class. For the actual correlation sequence the same weighted mean converges to the mass of the spectral measure of $b$ at $\lambda$, by dominated convergence applied to the integrals of the geometric means. Bound (2) controls its absolute value by a quantity tending to zero as $j\to\infty$. Bounded cylinder functions and their shifts span a dense subspace of $L^2(\mu)$, so the spectral projection at $\lambda$ vanishes identically. The reverse inclusion follows by taking powers of the eigenfunctions in Theorem~\ref{thm:factor}. Ergodicity makes their eigenspaces simple, so the factor generated there contains every eigenfunction.
+\end{proof}
+\section{The continuous part and its multiplicity}
+\begin{theorem}\label{thm:koopman}
+On the orthogonal complement of the odometer factor, the Koopman operator is unitarily equivalent to a countably infinite orthogonal sum of bilateral shifts on $\ell^2(\mathbb Z)$. In particular every continuous spectral measure is absolutely continuous with respect to Haar measure on the circle and its Fourier coefficients tend to zero.
+\end{theorem}
+\begin{proof}
+We first arrange that every block phase can be used in a single probability space. Let $\mathcal O=\varprojlim_i\mathbb Z/L_i\mathbb Z$. To sample a lift of $\nu_m$, draw $p\in\mathcal O$ with Haar law, then concatenate independent level-$m$ words at the lattice specified by $p\bmod L_m$. This joint measure on the binary full shift times $\mathcal O$ is invariant under $(x,p)\mapsto(Sx,p+1)$. Choose a weak subsequential limit. Its base marginal is $\mu$, and its phase marginal is Haar. The lift need not be ergodic in this argument.
+
+Take a cylinder function $b$ of $n$ letters, let $L_j\ge n$, and put $b_j^*(x,p)=b(x)$ when the window fits within the designated level-$j$ block, and zero otherwise. Its distance in $L^2$ from the lifted $b$ is at most $\|b\|_\infty\sqrt{(n-1)/L_j}$. Let $P_j(p)$ be the periodic profile used in (2). We claim that $b_j^*-P_j$ has an absolutely continuous spectral measure in the lift.
+
+In a uniform level-$j$ block write $c_u$ for the value of $b$ on the window at offset $u$ minus its mean at that offset, setting $c_u=0$ when the window would cross the boundary. Thus $\EE c_u=0$ at every offset. Define $Y=\sum_{u=0}^{L_j-1}c_uz^u$ and initialize the recursion \eqref{eq:rec} at level $j$ with
+\[
+ F_j(z)=L_j^{-1}\EE|Y|^2,\qquad
+ J_j(z)=L_j^{-1}\EE|\EE[Y\mid\text{level-$j$ label}]|^2 .
+\]
+Both are bounded continuous nonnegative trigonometric polynomials. For $i>j$, the marked block of level $i$ is precisely the concatenation of its marked lower blocks. Conditional realizations and ordered distinct packet labels have the same laws used in Theorem~\ref{thm:density}. The proof of \eqref{eq:rec} used only these facts and zero means at each offset. It therefore gives
+\[
+ F_i=F_{i-1}-J_{i-1}(k_iH_i-1)/(K_i-1),
+ \qquad J_i=A_iH_iJ_{i-1},\qquad K_i=k_i^2.
+\]
+At level $m$, phase averaging and independence of distinct top blocks identify $F_m$ as the spectral density of the centered marked observable in the lift of $\nu_m$. Since $0\le H_i\le1$,
+\[
+ \|F_i-F_{i-1}\|_\infty
+ \le \|J_j\|_\infty(1-A_i)\prod_{j<s<i}A_s .
+\]
+The right-hand series telescopes. Thus $F_m$ converges uniformly, and each Fourier coefficient of the limit equals the corresponding correlation in the limiting lift: the marked observable and its translates are continuous functions of finitely many letters and a finite phase coordinate. This proves the claim, also for complex $b$.
+
+Each $P_j$ has only finitely many atoms in its spectral measure. Thus every $b_j^*$ belongs to the closed orthogonal sum of the pure point and absolutely continuous subspaces in the common lift. Let $j\to\infty$. The lifted $b$ belongs to the same sum. Its correlations there equal its correlations in the base, so its spectral measure in the base has no singular continuous component. Bounded cylinders and their translates span a dense subspace of the base $L^2$. The singular continuous spectral subspace is therefore zero. The Riemann--Lebesgue lemma now gives the claimed decay for every continuous spectral measure.
+
+For multiplicity, the shift is invertible, ergodic and has strictly positive entropy by~\cite{words}. Its standard Borel probability is nonatomic: an ergodic system with an atom is a finite periodic cycle and has zero entropy. Choose $0<a<1/2$ so that the binary entropy of $(a,1-a)$ is strictly less than $h_\mu(S)$. Sinai's factor theorem gives the two-sided Bernoulli shift on this nontrivial binary base as a factor~\cite{sinai}. Let $\psi$ be a mean-zero unit vector on that binary probability space. Products of $\psi$ over finite subsets of $\mathbb Z$, including the empty product, form an orthonormal basis in the factor by independence and density of cylinder functions. The translation orbit of each nonempty finite subset gives a bilateral shift. There are countably infinitely many distinct such orbits, for example the two-point sets indexed by their gaps. Their factor pullbacks are reducing subspaces for the base Koopman operator. Hence its spectral multiplicity is at least countably infinite almost everywhere for Haar measure. The absolutely continuous subspace is separable, so its multiplicity is at most countable, and the spectral multiplicity theorem gives the asserted unitary equivalence. The pure point part has already been identified in Theorem~\ref{thm:all}.
+\end{proof}
+\begin{theorem}
+In the common stationary lift, the designated phase is a measurable function of the sequence almost surely. For every $j$, the spectral atom of $b_j$ in Theorem~\ref{thm:factor} has exactly the mass displayed there.
+\end{theorem}
+\begin{proof}
+Let $\mathcal D$ be the closed space of square-integrable functions of the lifted phase. The preceding cylinder approximation puts every lifted base cylinder in $\mathcal D\oplus\mathcal H_{\rm ac}$. Multiplication by a phase character preserves $\mathcal D$ and rotates scalar spectral measures, hence preserves $\mathcal H_{\rm ac}$. Products of base cylinders and phase characters span a dense subspace of the joint $L^2$, by uniform approximation of continuous functions on the compact product. Thus the whole joint space is $\mathcal D\oplus\mathcal H_{\rm ac}$. In particular, each phase root has just its one-dimensional eigenspace in $\mathcal D$. As the base supplies every one of these eigenvalues, pulling back its eigenfunction gives a scalar multiple of the corresponding phase character. These countably many characters determine the phase measurably. For $b_j$, its projection onto the $\lambda_j$ eigenspace is therefore its inner product with the single unit character times that character, giving equality in the atom estimate.
+
+More explicitly, the Ces\`aro averages of $\lambda_j^{-h}b_j(S^hx)$ recover this projection in $L^2$ by the mean ergodic theorem and almost everywhere by Birkhoff on the $L_j$ residue classes. Its coefficient is nonzero by Lemma~\ref{lem:phase}. Dividing by that coefficient recovers $\exp(2\pi i p_j/L_j)$ from the two signed letters sampled along the orbit. This recovers the designated phase for this joining.
+\end{proof}
+
+This classifies the unitary operator on $L^2(\mu)$. Whether the shift itself is measurably isomorphic to a product of its odometer and a Bernoulli shift is a separate question.
+
+\begin{thebibliography}{5}
+\bibitem{construction} faddat, OpenAI Astra, Gemini 4 Neon and Hydrogen collaborators. \emph{Dales--\.Zelazko conjecture: submitted exterior-tower construction}. \href{https://github.com/lefttosolve2/open-math-agents/pull/227766}{Formal submission and manuscript}.
+\bibitem{words} 0thernes research workspace. \emph{The language of nonzero products in the exterior tower}, Sections 2, 3 and 8. \href{https://github.com/0thernes/dales-zelazko-exterior-tower/blob/b8b639f11733c69652b8f3dddfa9c1461bfdd1bb/research/pdf-audit.md}{Companion proofs}.
+\bibitem{marginals} 0thernes research workspace. \emph{The first detectable correlation in the exterior-tower shift}. \href{https://github.com/0thernes/dales-zelazko-exterior-tower/blob/b8b639f11733c69652b8f3dddfa9c1461bfdd1bb/research/local-marginals.md}{Exact finite marginals}.
+\bibitem{diffraction} M. Baake, T. Spindeler and N. Strungaru. Diffraction of compatible random substitutions in one dimension. \emph{Indagationes Mathematicae} 29 (2018). \href{https://doi.org/10.1016/j.indag.2018.05.008}{doi:10.1016/j.indag.2018.05.008}.
+\bibitem{sinai} A. Quas and T. Soo. A monotone Sinai theorem. \emph{Annals of Probability} 44 (2016), 107--130. See the introduction for the classical Sinai factor theorem. \href{https://arxiv.org/abs/1311.6070}{arXiv:1311.6070}.
+\end{thebibliography}
+\end{document}
