@@ -20,15 +20,13 @@ jobs:
           build: "false"
           use-mathlib-cache: "false"
           use-github-cache: "false"
-      - name: Fetch the pinned imports and compile the three proof files
+      - name: Compile the three proof files and check five public contracts
         working-directory: lean
         shell: bash
         run: |
           mapfile -t imports < <(awk '/^import Mathlib\./ {print $2}' PhaseBound.lean FiniteDivision.lean AffineEndpoint.lean | sort -u)
           lake exe cache get "${imports[@]}"
-          lake env lean -DwarningAsError=true PhaseBound.lean
-          lake env lean -DwarningAsError=true FiniteDivision.lean
-          lake env lean -j1 -DwarningAsError=true AffineEndpoint.lean
+          lake env python ../tools/replay_companion_contracts.py
   verify:
     env:
       RUSTUP_TOOLCHAIN: "1.94.1"

@@ -16,9 +16,9 @@ Run these commands in this directory with Elan and Git available. Lake resolves 
 
 ```sh
 lake exe cache get
-lake env lean -DwarningAsError=true PhaseBound.lean
-lake env lean -DwarningAsError=true FiniteDivision.lean
-lake env lean -j1 -DwarningAsError=true AffineEndpoint.lean
+lake env python ../tools/replay_companion_contracts.py
 ```
+
+The [contract replay](../tools/replay_companion_contracts.py) checks the compiler commit and recompiles the three modules into a fresh temporary directory. The [literal contracts](CompanionContracts.lean) check both finite-phase bounds, the principal-radical classification, its dimension formula and the affine endpoint implication at their root-qualified public names. For each, Lean checks the stated type and the exact transitive axiom report. The contract also unfolds the phase polynomial to its binomial sum. This replay uses the dependency objects supplied by the Mathlib cache.
 
 The recorded local run used the Windows Lean 4.35.0 release and an existing Mathlib dependency cache at the pinned revision. It elaborated the proof file from source with warnings treated as errors. The package revision hashes matched the existing Mathlib project's lockfile. The Batteries checkout reported a file-type change to `docs/README.md`. The run reused dependency oleans and did not independently rebuild the Lean compiler or Mathlib. The replay instructions above provision a separate checkout. [Local compiler output, source digest and axiom audit](../evidence/phase-lean.txt)

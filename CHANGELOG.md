@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+The completed lamplighter tensor has a nilpotent image under every finite-dimensional unital complex algebra representation. The formal verification now checks the literal statements and axiom sets of five companion theorems. [Representation proof](research/lamplighter-representations.md) · [Formal contracts](lean/CompanionContracts.lean)
+
 Added command-line regression cases for the documented word examples and stricter checks for rational Fourier Gram expressions. The verification receipt records a fresh download and byte comparison of all six v0.2.0 assets. [Release receipt](audit/release-0.2.0.md)
 
 ## 0.2.0 — December 8, 2026
