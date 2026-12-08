@@ -5,6 +5,7 @@ import hashlib
 import json
 import shutil
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -88,4 +89,6 @@ def main():
 
 
 if __name__ == "__main__":
+    # Preserve the printed Lean theorem and its Unicode symbols in redirected logs.
+    sys.stdout.reconfigure(encoding="utf-8")
     main()

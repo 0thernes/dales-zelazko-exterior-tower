@@ -77,7 +77,11 @@ def haar_square(basis, frequencies):
     for row, norm in basis:
         cosines, sines = Counter(), Counter()
         for i, v in row.items():
-            (sines if i % 2 else cosines)[frequencies[i // 2]] += v
+            frequency = frequencies[i // 2]
+            if i % 2:
+                sines[abs(frequency)] += -v if frequency < 0 else v
+            else:
+                cosines[abs(frequency)] += v
         energy = 2 * cosines[0] ** 2 + sum(a * a for k, a in cosines.items() if k)
         energy += sum(a * a for k, a in sines.items() if k)
         total += F(energy, 2 * norm)
