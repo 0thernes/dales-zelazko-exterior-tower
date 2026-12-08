@@ -2,9 +2,7 @@
 
 ## Unreleased
 
-Proved the affine tensor disk has radius strictly larger than one and that Haar-typical Fourier phases decay. [Endpoint paper](papers/affine-endpoint/affine-endpoint.pdf)
-
-The project now preserves the preceding verification report if its replacement cannot be written. [Second indexed review](audit/campaign/pass-0002.md)
+Added command-line regression cases for the documented word examples and stricter checks for rational Fourier Gram expressions. The verification receipt records a fresh download and byte comparison of all six v0.2.0 assets. [Release receipt](audit/release-0.2.0.md)
 
 ## 0.2.0 — December 8, 2026
 
