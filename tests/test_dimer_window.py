@@ -11,8 +11,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "tools"))
-from dimer_window import diagonal_census
 from verify import orthogonalize
+
+from dimer_window import diagonal_census
 
 
 def contraction_census(permutation, signs, n):

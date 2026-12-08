@@ -5,6 +5,11 @@ import json
 from fractions import Fraction
 from math import comb
 
+if __package__:
+    from .decimal_output import computed_integer_output
+else:
+    from decimal_output import computed_integer_output
+
 
 def collision_bounds(k, order):
     """Enclose minus log of the probability of k distinct draws from k² labels."""
@@ -79,7 +84,8 @@ def main():
         result = certificate(args.multiplier, args.order, args.bits)
     except ValueError as error:
         parser.error(str(error))
-    print(json.dumps(result, indent=2))
+    with computed_integer_output(result["interval_numerators"]):
+        print(json.dumps(result, indent=2))
 
 
 if __name__ == "__main__":

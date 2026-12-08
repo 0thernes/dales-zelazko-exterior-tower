@@ -1,6 +1,7 @@
 """Exact checks for the collision certificate and the finite phase lemma."""
 
 import itertools
+import json
 import sys
 import unittest
 from fractions import Fraction as F
@@ -9,8 +10,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "tools"))
-from tower_radius import certificate, collision_bounds, dyadic_bounds, log_gap_bounds
 from verify import orthogonalize
+
+from tower_radius import certificate, collision_bounds, dyadic_bounds, log_gap_bounds
 
 
 def projector_diagonal(rows, ambient_size):
@@ -29,6 +31,11 @@ def tensor_row(factors, alphabet):
 
 
 class TowerChecks(unittest.TestCase):
+    def test_committed_certificate(self):
+        record = ROOT / "data" / "tower-radius-certificate.json"
+        saved = json.loads(record.read_text(encoding="utf-8"))
+        self.assertEqual(saved, certificate(128, 3, 64))
+
     def test_collision_series_against_direct_sums(self):
         for k in range(2, 31):
             xs = [F(i, k * k) for i in range(k)]

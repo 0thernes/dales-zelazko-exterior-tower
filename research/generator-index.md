@@ -13,6 +13,13 @@ These notes study the graded algebra constructed by faddat (Jacob Anthony Gadiki
 | G5 | The support shift has positive entropy, no periodic trajectory, and a unique invariant measure of maximal entropy. The Rényi entropy rates of its normalized word weights agree. Parameter choices give a Cantor family of mutually nonconjugate support shifts. | Check survival inside all later stages, the entropy deficit and the conditional phase law. The weighted-word statement also uses the phase upper bound. [Symbolic dynamics proof](pdf-audit.md) |
 | G6 | The positive finite-dimensionality theorem assumes a finite-dimensional semisimple quotient and scalar commutation modulo compact operators for a finite radical generating family. In the tower the left and right essential norms of the quadratic commutator are both $\sqrt2$. | Verify the essential division bound and the fixed-suffix witness for the tower. Every nonzero multiplier remains noncompact. [Calkin proofs](proof-route.md) |
 
+Two further deductions use product vectors and finite permutation matrices.
+
+| ID | Result and scope | Proof or falsification check |
+|---|---|---|
+| G7 | The maximal fully separable overlap with the stabilized fiber has exponential rate $\rho$. Its least logarithmic geometric entanglement per qubit tends to $-2\log_2\rho$. | Check the Gram determinant for exterior projection and the uniform bound on arbitrary unit product inputs. [Paper, Theorem 5](../papers/generator-changes/generator-changes.pdf) |
+| G8 | Over the nuclear, stably finite coefficient algebra $C^*(BS(1,2))$, a two-term tensor has disk spectrum of radius $1\le R<\sqrt2\,\rho$, although every finite-dimensional coefficient representation sends it to a nilpotent element. | Encode words by affine permutations, check the degree-recursion obstruction and the failure of equality in the first-stage determinant bound. [Matrix images](matrix-images.md) · [Sharp upper estimate, Corollary 6](../papers/generator-changes/generator-changes.pdf) · [Finite controls](../tests/test_matrix_images.py) |
+
 The numerical radius and short-period index also arose in parallel 0thernes investigations. Their agreement supports the derivations. It supplies no separate historical priority, independent human replication or additional solved-conjecture count. The determinant formula, boundedness classification, symbolic dynamics and Calkin statements above have paper proofs. No claim of publication priority or peer review has been established.
 
 ## Reproduction

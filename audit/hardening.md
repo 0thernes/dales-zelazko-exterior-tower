@@ -32,3 +32,22 @@ These records count actual reviews and reproducible test cases. The requested 3,
 ## Integration with concurrent research
 
 Commit 199259a added a second paper on generator substitutions along with exact word-index, dimer and radius-certificate tests. Its authorship and claim scope are recorded in the [generator and operator ledger](../research/generator-index.md). We retained that work on main, ran all ten additional tests, and independently rebuilt the second PDF from the public checkout using its own source-date epoch 1796716800. The SHA-256 matched the committed PDF, 3d06c3399ab8e89ba0807a32f04a2b7bd0ba21ae9777340fdb5124001ac7d126. The combined finite suites passed on all three hosted operating systems. [Integrated CI run](https://github.com/0thernes/dales-zelazko-exterior-tower/actions/runs/48172297615)
+### Product overlap and finite matrix images
+
+The seven-page generator paper extends the earlier revision with Theorem 5 and Corollary 6. The exact disk radius is characterized by finite-stage maxima. The proof gives a strict upper bound and leaves the equality $R=1$ undecided. We checked the nonorthogonal phase argument on arbitrary product vectors, the rank-one generator substitution, the determinant-one shear, the finite-matrix quantifiers and the complex bilinear pairing. See the [updated claim index](../research/generator-index.md).
+
+The current generator PDF reproduced byte for byte from two local checkouts with Tectonic 0.17.0 and source-date epoch 1796716800. Its SHA-256 is a382150fb1d31b223a8c6227b58e539e60cecd6c9df0ae8d121c796d78d5daba. Python 3.9 passed all 13 test methods. Ruff passed over src, tests and tools with Python 3.9 as target. The two scalar Lean lemmas also compiled with warnings treated as errors under Lean 4.33.1 and Mathlib 0df444a360eaa60ab8c11dca51a86af692955474.
+
+The following seven isolated mutations each caused the stated test to fail. Each mutation ran in a fresh temporary copy using Python's standard unittest discovery.
+
+| Mutation | Detecting test |
+|---|---|
+| Omit the greatest-common-divisor correction to the packet period | test_bounded_label_matcher |
+| Return the highest surviving power as the index | test_tower_indices |
+| Drop the upper Taylor remainder | test_collision_series_against_direct_sums |
+| Round the upper interval endpoint down | test_actual_parameter_enclosure |
+| Change the dimer denominator from $x+1$ to $x+2$ | test_direct_contractions |
+| Reverse the affine composition convention | test_affine_words_and_fixed_points |
+| Change the archived first multiplier from 128 to 129 | test_committed_certificate |
+
+A CLI boundary review subsequently found that Python 3.12's default 4,300-digit decimal conversion guard stopped two valid calculations during output. The arithmetic produced the required integers. Both calculators now size the temporary output limit from the computed result and restore the interpreter setting, including on an exception. The 15-test Python 3.12 suite passed, including the 15,000-bit radius certificate and the length-10,000 ternary dimer distribution. Python 3.9 passed 14 tests and skipped the restoration test on the installed version, which has no conversion guard.

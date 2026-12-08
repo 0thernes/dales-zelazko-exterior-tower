@@ -5,6 +5,11 @@ import json
 from collections import Counter
 from fractions import Fraction as F
 
+if __package__:
+    from .decimal_output import computed_integer_output
+else:
+    from decimal_output import computed_integer_output
+
 
 def diagonal_census(d, n):
     """Map each squared coordinate projection to its exact multiplicity."""
@@ -37,7 +42,10 @@ def main():
         counts = diagonal_census(args.alphabet, args.length)
     except ValueError as error:
         parser.error(str(error))
-    print(json.dumps({str(v): counts[v] for v in sorted(counts)}, indent=2))
+    integers = (integer for value, count in counts.items()
+                for integer in (value.numerator, value.denominator, count))
+    with computed_integer_output(integers):
+        print(json.dumps({str(v): counts[v] for v in sorted(counts)}, indent=2))
 
 
 if __name__ == "__main__":
