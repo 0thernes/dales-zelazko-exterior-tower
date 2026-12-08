@@ -39,7 +39,7 @@ The degree-eight figure was regenerated from three exact projections. Its PNG ha
 
 The source paper was rebuilt with embedded title metadata and active internal references. Every PDF page contains extractable text. Document links and the two mathematical bibliographies were checked against the source or publisher. The research and build checklists have 90 individually identified dispositions. [Checklists](standards.md)
 
-These records count actual reviews and reproducible test cases. The requested 3,000 comprehensive repository-wide review passes remain unperformed. External mathematical peer review and priority for the additional results remain open. The tools recommended in the input were evaluated against this workload. Rust provides a second exact implementation and Lean checks the proof terms. Random sampling and quantum execution would not discharge the universal proof obligations.
+The campaign recorded one indexed whole-tree review at b1a2ed2. At that checkpoint 2,999 comprehensive passes remained. The earlier rows count specific checks in their own units. External mathematical peer review and historical priority remain open. Rust provides a second exact implementation, Lean checks proof terms and Eshkol tests a finite Fourier inequality. [Campaign record](campaign/pass-0001.md)
 
 ## Integration with concurrent research
 
