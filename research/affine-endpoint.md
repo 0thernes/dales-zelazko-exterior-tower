@@ -15,6 +15,7 @@ This note concerns the two affine unitaries in $C^*(BS(1,2))$ paired with the su
 - [5. Scope and periodic controls](#5-scope-and-periodic-controls)
 - [6. A singular maximizing measure and a dimension bound](#6-a-singular-maximizing-measure-and-a-dimension-bound)
 - [7. Entropy and the dimension of positive Fourier growth](#7-entropy-and-the-dimension-of-positive-fourier-growth)
+  - [Maximum-phase dimension and a fourth-moment criterion](#maximum-phase-dimension-and-a-fourth-moment-criterion)
 - [Appendix A. Recovering the radius from the Fourier envelope](#appendix-a-recovering-the-radius-from-the-fourier-envelope)
 - [Appendix B. An alternative implication by entropy](#appendix-b-an-alternative-implication-by-entropy)
 - [Finite controls and Lean replay](#finite-controls-and-lean-replay)
@@ -224,6 +225,25 @@ $$
 In the terminal-zero convention $B_h$ is a union of half-open dyadic cells of depth $D_h=(bh+b-1)N$. Indeed the last sampled block starts after $(bh-1)N$ digits and uses $bN$ more. Its Haar probability is at most $bc^h$, so it uses at most $bc^h2^{D_h}$ cells. Outside $B_h$ one has $f_{bhN}<-\gamma bh/2$. If only finitely many $B_h$ contain a phase, writing $n=bhN+r$ with $0\le r<bN$ gives $f_n\le f_{bhN}+rC$ and hence $\limsup f_n/n\le-\gamma/(2N)$. Thus $U\subset\limsup_h B_h$. For $s>1+\log c/(bN\log 2)$ the cover costs at most $\sum_{h\ge h_0}bc^h2^{(1-s)D_h}$, a geometric tail tending to zero. This proves the strict upper bound. The lower bound follows from $E_\beta\subset G\subset U$, $\beta\le\alpha<2^{-523}$ and $\log 2>1/2$. It also gives $\beta\ge-\log c/(2bN)$ for every ergodic component attaining the entropy identity.
 
 **Scope of the exponent.** For a separate shift model choose $p=(3/4,1/4)$ and set $W_n^2(x)=\prod_{i=1}^n 2p_{x_i}$. Then $\int W_n^2\,dm=1$. For Bernoulli symbol frequencies $q$, its entropy plus twice its exponent is $\log 2-\sum_i q_i\log(q_i/p_i)$. The pressure is attained at $q=p$, where the exponent is strictly below the supremum attained on the all-zero sequence. This illustrates why the pressure identity alone cannot identify the exterior tower's $\beta$ with $\alpha$.
+
+### Maximum-phase dimension and a fourth-moment criterion
+
+Put $E_\alpha^+=\{t:\limsup_n f_n(t)/n=\alpha\}$, where $\alpha=\log R$. Let $h_*$ be the largest entropy of a doubling-invariant probability $\mu$ with $\lambda_\mu=\alpha$. Then
+\[
+ \dim_{\mathrm H}E_\alpha=\dim_{\mathrm H}E_\alpha^+
+ =h_*/\log2\le1-2\alpha/\log2.
+\]
+Feng and Huang's Theorem 1.1 gives the Bowen entropy of the maximal limiting level for asymptotically subadditive potentials; their framework permits nonnegative continuous functions before taking logarithms. The following dyadic argument gives the circle dimension and treats the limsup set as well. [Feng and Huang, Theorem 1.1 and Proposition A.5](https://doi.org/10.1007/s00220-010-1031-x)
+
+On the binary shift let $W_n(\epsilon)$ comprise the length-$n$ cylinders on which $\sup f_n\ge n(\alpha-\epsilon)$. Write $L=\lim_{\epsilon\downarrow0}\limsup_n n^{-1}\log |W_n(\epsilon)|$. The sets are nonempty since $\log M_n/n\ge\alpha$. Take a sequence $\epsilon_j\downarrow0$ and lengths $n_j\to\infty$ realizing this double limit. Give one maximizing witness in each selected cylinder equal mass, defining $\nu_j$, and take a weak limit $\mu$ along a subsequence of their orbit averages of length $n_j$. This limit is invariant. The entropy and truncated block inequalities of §7 apply since $H_{n_j}(\nu_j)=\log|W_{n_j}(\epsilon_j)|$ and $\int f_{n_j}\,d\nu_j\ge n_j(\alpha-\epsilon_j)$. For every fixed $k$, first passing to the subsequence limit and then decreasing $\log\max(F_k,e^{-A})$ to $f_k$ gives $H_k(\mu)/k\ge L$ and $\int f_k\,d\mu/k\ge\alpha$. Thus $h_\mu\ge L$ and $\lambda_\mu=\alpha$. Each $E_\alpha^+$ point is covered by the images of $W_n(\epsilon)$ infinitely often for every $\epsilon>0$. These dyadic intervals of length $2^{-n}$ give $\dim_{\mathrm H} E_\alpha^+\le L/\log 2$ by the geometric series test and then $\epsilon\downarrow0$.
+
+Conversely, the entropy and exponent functions on invariant symbolic measures are upper semicontinuous, being infima of continuous cylinder-entropy and truncated block-integral bounds, respectively. Thus entropy attains its maximum on the nonempty compact family $\lambda_\mu=\alpha$. By the affine decomposition of entropy and exponent in §7, almost every ergodic component of such an entropy maximizer has both exponent $\alpha$ and entropy $h_*$. Kingman gives full mass to $E_\alpha$ on each such component; the dyadic entropy dimension bound in §7 gives dimension at least $h_*/\log2$. Every dyadic phase is eventually annihilated, so neither binary coding of one has positive mass in these measures. Coding therefore preserves their entropy, and any maximizing circle measure lifts via terminal-zero expansions. This identifies the symbolic maximum with the stated circle maximum. The numerical value of $h_*$ remains undetermined.
+
+There is an exact fourth-moment test for equality in the displayed upper bound. Put $J_n=\int F_n^4\,dt$ and $Z_n(4)=\sum_{|w|=n}\sup_{[w]}F_n^4$. Applying the dyadic derivative estimate of §6 to $p_n\otimes p_n$, a vector polynomial of degree less than $2^{n+1}$ and norm $F_n^2$, gives
+\[
+ 2^nJ_n\le Z_n(4)\le(1+8\pi)2^nJ_n .
+\]
+The cylinder sums are submultiplicative by the concatenation bound. Their logarithmic rate equals $\max_\mu(h_\mu+4\lambda_\mu)$: the log-sum inequality gives one direction. For the other, give one maximizing witness per positive-weight cylinder mass proportional to its $\sup F_n^4$. Then $H_n(\nu_n)+4\int f_n\,d\nu_n=\log Z_n(4)$, and the same truncated block inequalities give an invariant measure attaining the rate. Consequently the limit $J=\lim_n J_n^{1/n}$ exists. Since $h_\mu+2\lambda_\mu\le\log2$ and $\lambda_\mu\le\alpha$, one has $J\le R^2$. Equality holds exactly when one measure attains both upper bounds, equivalently when $h_*=\log2-2\alpha$. Any ergodic component selected in §7 with exponent $\beta$ gives $J\ge e^{2\beta}>1$. Whether $J=R^2$ in this tower remains open. Equality would give **at least one** equilibrium component at exponent $\alpha$ for the pressure of $2f_n$.
 
 ## Appendix A. Recovering the radius from the Fourier envelope
 

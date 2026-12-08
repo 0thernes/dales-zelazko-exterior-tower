@@ -42,6 +42,7 @@ The submitted counterexample also passed **nanoda**, a separately implemented Ru
 | Which positive classification and which radius inequalities did Lean verify? | [Definitions, source and replay](lean/README.md) |
 | How many consecutive bits look exactly fair in the unique measure of maximal entropy? | [Exact window laws and first correlation](research/local-marginals.md) |
 | What frequencies occur in the support shift? | [Complete measurable spectrum and recovery of the block phase from two signed letters](paper/spin-spectrum.pdf) · [Source](paper/spin-spectrum.tex) · [Exact finite checks](tools/check_spin_spectrum.py) |
+| When does the dimension of the maximum-growth phases attain its upper bound? | [Entropy characterization and exact fourth-moment condition](research/affine-endpoint.md#maximum-phase-dimension-and-a-fourth-moment-criterion) |
 | What is the distribution of the first affine Gram determinant? | [Poisson law and moments](paper/affine-collisions.pdf) · [Proof and quantitative Haar decay estimate](research/affine-haar-deficit.md) · [Exact small cases](tools/check_affine_collisions.py) |
 | How small can the Gram determinant be, and does its mean logarithm converge? | [Logarithmic and inverse moments](paper/affine-log-moments.pdf) · [Proof and estimates](research/affine-log-moments.md) · [Certified limit constant](tools/check_jensen_limit.py) |
 | Which published files can I verify against their tagged Git objects? | [0.3.0 release verification](audit/release-0.3.0.md) · [0.2.0 release verification](audit/release-0.2.0.md) · [0.1.0 file-by-file index](audit/review-index.md) |
@@ -78,6 +79,8 @@ python tools/agent_context.py --check
 The Rust path also evaluates the 382-bit matrix witness by subset recurrence and checks the cutoff at all 192 offsets. [Rust source](tools/second_stage.rs)
 
 The Rust path independently computes all 8,190 projector diagonals through degree 12 using bordered Gram determinants. Python obtains the same values by rational orthogonalization. The tensor test uses complex coordinates with exact Gaussian-integer arithmetic. The scripts exit on mismatches. The stronger infinite-dimensional statements are justified by the written proofs. [Exact output](evidence/finite-models.json)
+
+The optional QGTL C-library check evaluates the Fubini–Study metric of a normalized Fourier packet. Across four packet sizes, three phases and two gauge choices its maximum relative error against the analytic curvature coefficient was $1.45\times10^{-15}$ or less. Run `python -B tools/check_packet_geometry.py PATH_TO_QGTL_SHARED_LIBRARY`. [Native replay and source identity](evidence/packet-geometry.txt)
 
 Build all seven PDFs with Tectonic 0.17.0 and `make paper`. The Makefile provides the individual commands and sets the recorded source dates. Initial setup downloads the TeX resources. [Paper targets](Makefile)
 

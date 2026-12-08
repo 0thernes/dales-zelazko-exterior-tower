@@ -1,0 +1,32 @@
+QGTL Fourier packet geometry replay
+Run 2026-12-08T23:54:53+00:00, Microsoft Windows 11 Pro Insider Preview, x64, OS build 29704, CPython 3.12.10.
+A second replay using CPython 3.9.13 returned the same displayed values.
+
+Run from the repository root
+  python -B tools/check_packet_geometry.py PATH_TO_QGTL_SHARED_LIBRARY
+
+The native kernel tested here was compiled from distributed/differential_geometry.c
+in quantum_geometric_tensor commit 770994aa8ddd858e6bb16eebb25250a7b9f67c96.
+Implementation: https://github.com/tsotchke/quantum_geometric_tensor/blob/770994aa8ddd858e6bb16eebb25250a7b9f67c96/src/quantum_geometric/distributed/differential_geometry.c#L2819
+Public C signature: https://github.com/tsotchke/quantum_geometric_tensor/blob/770994aa8ddd858e6bb16eebb25250a7b9f67c96/include/quantum_geometric/distributed/differential_geometry.h#L573
+
+For a=0,...,K-1, u_a(t)=exp(2*pi*i*a*t)/sqrt(K) and t is in turns.
+The tangent is du_a/dt=2*pi*i*a*u_a. The native scalar metric is its squared
+norm after projecting away u. Thus g_tt=(2*pi)^2 Var(a)=pi^2*(K^2-1)/3 for
+uniform a. The two gauges add either zero or 0.75*i*u to this tangent. Doubling
+the tangent multiplies its squared projected norm by four.
+
+For the normalized overlap of two packets at separation d,
+1-|G_ij|^2 = 4/K^2 sum_(r=1)^(K-1) (K-r) sin^2(pi*r*d).
+Using sum (K-r)*r^2=K^2*(K^2-1)/12, its coefficient of d^2 at zero is g_tt.
+The finite-separation column uses d=1/(1024*K). These are floating-point
+checks of a two-packet quantity at the four displayed dimensions.
+
+Program output
+Shared library qgtl-geometry.dll, SHA-256 30f524152f0be7d804c71263e87e3596ee418e0c6c4f75f69e2db5f0245c4dc3
+K=4: QGTL 49.3480220054468, analytic 49.3480220054468, overlap loss / d^2 49.3479658804815
+K=9: QGTL 263.189450695716, analytic 263.189450695716, overlap loss / d^2 263.189126513735
+K=16: QGTL 838.916374092594, analytic 838.916374092595, overlap loss / d^2 838.915327434657
+K=64: QGTL 13472.010007487, analytic 13472.010007487, overlap loss / d^2 13471.9931065181
+24 phase and gauge checks, maximum relative error 1.44329e-15
+Doubled-tangent control at K=64: metric ratio 4

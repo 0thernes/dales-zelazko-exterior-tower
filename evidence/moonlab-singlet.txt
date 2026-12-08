@@ -79,3 +79,10 @@ all 8190 coordinates and the original maximum error. Repeating the reflected
 column experiment with the revised checker raised a ValueError at qubit 0,
 which requires basis index 1. All numerical outputs above remain attributable
 to their respective runs.
+
+The December 8 Windows replay from the Z: research checkout used the existing
+MinGW build of libquantumsim.dll and supplied the directory containing the
+installed gcc.exe with --dll-dir. Its three runtime DLL hashes matched those
+listed above. The single-X controls passed and every rank and displayed error
+reproduced, including all 8,190 coordinates and the 4.4408920985006262e-16
+maximum. This was a replay of the existing native binary.
