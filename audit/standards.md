@@ -87,7 +87,7 @@ The last two changes were tested with `--rust`. The six selected faults assess t
 | A04 | Open pending concordance between every documented example, a documented rejection example and actual output. |
 | A05 | The README shows the degree-eight singlet window projections. The figure source documents the regeneration command and the PNG is 156,197 bytes. [Figure source](../tools/plot_singlet.py) |
 | A06 | `LICENSE` contains Apache 2.0. `NOTICE.md` specifies CC BY 4.0 for research prose, Apache 2.0 for original software and separate attribution for outside works. Both codes are in `CITATION.cff`. |
-| A07 | The changelog, release date and public v0.1.0 tag agree. The frozen changelog lacks the standard's Unreleased section. [Release index](review-index.md) |
+| A07 | The changelog, release date and public v0.1.0 tag agree. The frozen v0.1.0 changelog lacks the standard's Unreleased section. The current tree has one. [Release index](review-index.md) |
 | A08 | The v0.1.0 public tag, release title, archive prefix, changelog, CFF version and Lake manifest version agree. The historical tag points directly to the commit. The frozen tree has no root VERSION file or cross-file version test. [Release index](review-index.md) |
 | A09 | The public-clone rerun reproduced the Rust-backed finite report, including 8,190 projector comparisons. The separate analytical oracle agreed on all 8,190 coordinates and 12 maxima. [Clean restore](hardening.md) |
 | A10 | `main` was unprotected with zero required status checks. No repository rulesets were returned. The post-push run at `2dc628d` passed on all three hosts. [Hosted run](https://github.com/0thernes/dales-zelazko-exterior-tower/actions/runs/48171139796) |
@@ -143,7 +143,7 @@ The last two changes were tested with `--rust`. The six selected faults assess t
 | B10 | Open pending property coverage per module. Case counts belong to the individual property and its input domain. |
 | B11 | The rational orthogonalization and fraction-free determinant implementations agree exhaustively on all 8,190 specified window words. The audit uses exhaustive enumeration on this bounded domain. |
 | B12 | The Python orthogonal-projection computation and separate Rust Gram-minor oracle cross-check the window calculation. Separate algebraic proofs cover the outside-domain claims. |
-| B13 | Six targeted mutations were rejected as recorded above. A full program-generated mutation population has not been evaluated. |
+| B13 | The initial finite suite rejected six targeted mutations. The generator and matrix extension rejected seven additional isolated mutations. The hardening record specifies the changed expression and detecting test. [Mutation results](hardening.md) |
 | B14 | Both invariances under word reversal and global bit complementation passed for every window word in the finite census. |
 | B15 | Open for the application's file inputs under the build standard's fuzzing criterion. |
 | B16 | Safe Rust was run under checked arithmetic in debug and optimized builds on the full fixed domain. ASan and UBSan were not run. |
@@ -186,4 +186,4 @@ The last two changes were tested with `--rust`. The six selected faults assess t
 | Concern | A receipt can be taken as proving the working paper's entire prose or a global novelty claim. | Attach a scope and a source to each declaration, conditional proof, computation and priority statement. |
 | Issue | The initial context-generator import block triggered Ruff I001. | Corrected in the working tree and retested. |
 | Gap | This audit has no independent human review or reproduction of the new project. | Keep the local research draft's status explicit. |
-| Gap | Three cycles of 1,000 full-repository hardening reviews require evidence for 3,000 separate comprehensive passes. | This report counts the specific reviews and executions it describes. It assigns no full-review credit for rerunning a finite case, checking a hash or listing an item. |
+| Gap | Three cycles of 1,000 full-repository hardening reviews require evidence for 3,000 separate comprehensive passes. | [Campaign record](campaign/pass-0001.md) has one indexed whole-tree review. The remaining 2,999 reviews are outstanding at that checkpoint. Each numerical run or hash check is supporting evidence within a review. |

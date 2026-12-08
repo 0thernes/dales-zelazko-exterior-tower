@@ -7,7 +7,7 @@ import unittest
 
 class MatrixImages(unittest.TestCase):
     def test_truncated_word_shifts(self):
-        for depth in range(1, 7):
+        for depth in range(7):
             nodes = [w for n in range(depth + 1) for w in itertools.product((0, 1), repeat=n)]
             # Compose the two actual partial maps, including their truncated boundary.
             letters = [{w: (i,) + w for w in nodes if len(w) < depth} for i in (0, 1)]

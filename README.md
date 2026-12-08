@@ -33,7 +33,7 @@ The positive result extends on paper to every algebra with finite-dimensional se
 | Which positive classification and which radius inequalities did Lean verify? | [Definitions, source and replay](lean/README.md) |
 | How many consecutive bits look exactly fair in the unique measure of maximal entropy? | [Exact window laws and first correlation](research/local-marginals.md) |
 | Which published files can I verify against their tagged Git objects? | [File-by-file release index](audit/review-index.md) |
-| Which build and research standards were checked? | [90-item disposition](audit/standards.md) · [Finite evidence](evidence/finite-models.json) |
+| Which build and research standards were checked? | [Indexed campaign](audit/campaign/pass-0001.md) · [90-item disposition](audit/standards.md) · [Finite evidence](evidence/finite-models.json) |
 | What can I reuse? | [Licensing and attribution](NOTICE.md) |
 
 ## Reproduce
@@ -45,6 +45,7 @@ python tools/verify.py
 python tools/verify.py --rust
 python tools/singlet_check.py
 python tools/tensor_check.py
+python -B tools/check_affine_gram.py
 python -B tools/check_lamplighter.py
 python -B tools/check_marginals.py
 python -B tools/check_principal_ideals.py
@@ -55,7 +56,7 @@ python tools/agent_context.py --check
 
 The Rust path independently computes all 8,190 projector diagonals through degree 12 using bordered Gram determinants. Python obtains the same values by rational orthogonalization. The tensor test uses complex coordinates with exact Gaussian-integer arithmetic. The scripts exit on mismatches. The stronger infinite-dimensional statements are justified by the written proofs. [Exact output](evidence/finite-models.json)
 
-Use Tectonic 0.17.0 and run `make paper` from the root to build all three PDFs at their recorded source dates. The [Makefile](Makefile) also lists the individual commands. Initial setup downloads TeX resources. The submitted disproof targets Lean 4.33.1. The principal classification and finite-phase estimate target Lean 4.35.0. [Disproof and object replay](audit/replay.md) · [Classification and phase proofs](lean/README.md)
+Use Tectonic 0.17.0 and run `make paper` from the root to build all three PDFs at their recorded source dates. The [Makefile](Makefile) also lists the individual commands. Initial setup downloads TeX resources. The submitted disproof and the two balance lemmas target Lean 4.33.1. [Balance-lemma replay](research/generator-index.md#lean-scope) The principal classification and finite-phase estimate target Lean 4.35.0. [Disproof and object replay](audit/replay.md) · [Classification and phase proofs](lean/README.md)
 
 ## An exact finite example
 
