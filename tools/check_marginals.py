@@ -76,6 +76,10 @@ def phased_histogram(words, width, n):
 
 
 def check_first_level(packet_width, wedge_order):
+    if packet_width < 1 or not 2 <= wedge_order <= 1 << packet_width:
+        raise ValueError("require a positive packet width and 2 <= wedge order <= alphabet size")
+    alphabet = 1 << packet_width
+    covariance_magnitude = Fraction(wedge_order - 1, wedge_order * (alphabet - 1))
     basis, width = exterior_level([{0: 1}, {1: 1}], 1, packet_width, wedge_order)
     words = support(basis)
     for n in range(1, packet_width + 2):
@@ -85,7 +89,7 @@ def check_first_level(packet_width, wedge_order):
             if n == packet_width + 1:
                 same = (word >> packet_width) == (word & 1)
                 sign_product = 1 if same else -1
-                expected *= 1 - Fraction(sign_product, wedge_order * (wedge_order + 1))
+                expected *= 1 - sign_product * covariance_magnitude
             if probability != expected:
                 raise AssertionError((packet_width, n, word, probability, expected))
     print(f"B={packet_width}, k={wedge_order}: exact first deviation in degree {packet_width + 1}")
@@ -95,6 +99,7 @@ def check_first_level(packet_width, wedge_order):
 def main():
     basis, width = check_first_level(2, 2)
     check_first_level(4, 4)
+    check_first_level(2, 3)
     upper_basis, upper_width = exterior_level(basis, width, 2, 2)
     lower_words = support(basis)
     upper_words = support(upper_basis)

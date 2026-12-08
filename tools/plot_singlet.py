@@ -5,12 +5,14 @@ The rational calculations use only the standard library and local verifiers.
 """
 
 from fractions import Fraction
+from io import BytesIO
 from pathlib import Path
 
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from generated_output import write_generated_bytes
 from matplotlib.colors import BoundaryNorm, ListedColormap
 from matplotlib.patches import Patch
 from singlet_check import projection
@@ -95,7 +97,10 @@ def main():
     fig.text(0.5, 0.035,
              "Finite binary model with pair state (01 − 10)/√2.  The two alternating words attain 25/144 in the full span.",
              ha="center", fontsize=9)
-    fig.savefig(OUTPUT, dpi=220, facecolor="white", metadata={"Title": "Singlet window projections in degree eight"})
+    with BytesIO() as image:
+        fig.savefig(image, format="png", dpi=220, facecolor="white",
+                    metadata={"Title": "Singlet window projections in degree eight"})
+        write_generated_bytes(OUTPUT, image.getvalue())
     plt.close(fig)
     print(f"Wrote {OUTPUT} from three exact Gram calculations.")
 

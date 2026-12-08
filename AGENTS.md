@@ -8,6 +8,8 @@ The referee report in `audit/` follows the supplied manuscript by page. The proo
 
 Run the finite verifier from the project root with `python tools/verify.py`. Verify the generated agent context with `python tools/agent_context.py --check`. After editing this file or the supplied build standard, regenerate it with `python tools/agent_context.py`.
 
+On the owner's Windows host, keep the checkout, generated papers, build scratch and temporary project files under `Z:\[Vibe Coded (AI)]\CODEX`. The seven supplied inputs are in the sibling `Dales-Zelazko-Inputs` folder.
+
 ## Evidence and maintenance
 
 Record the distinction between published theorem, paper proof, independently checked finite calculation, and open conjecture for each claim. Quote the smallest piece of an outside source needed for a finding. A failed proof step warrants a correction to that step. The full conjecture requires its own proof. Report an outside-person replication only when another person has actually completed it.

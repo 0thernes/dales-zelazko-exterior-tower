@@ -13,7 +13,7 @@
 
 ## Source identity and credit
 
-The two canonical folders on the SSD are `I:\White Papers` and `I:\All GH Repos\Repo Checklist`. The four named standards on that drive have byte-identical SHA-256 values to the copies supplied from Downloads. The two conversation notes were read as methodological suggestions. In particular, a counterexample must meet every hypothesis, and provenance should distinguish the original authors' work from work performed here.
+The earlier provenance comparison examined `I:\White Papers` and `I:\All GH Repos\Repo Checklist`. The four named standards on that drive matched the copies supplied from Downloads. The current research checkout, papers and seven verified inputs are under the owner's Z: workspace. The input directory is the checkout's sibling `Dales-Zelazko-Inputs`. The two conversation notes were read as methodological suggestions. In particular, a counterexample must meet every hypothesis, and provenance should distinguish the original authors' work from work performed here.
 
 | Source | SHA-256 of supplied bytes |
 |---|---|
@@ -186,4 +186,4 @@ The last two changes were tested with `--rust`. The six selected faults assess t
 | Concern | A receipt can be taken as proving the working paper's entire prose or a global novelty claim. | Attach a scope and a source to each declaration, conditional proof, computation and priority statement. |
 | Issue | The initial context-generator import block triggered Ruff I001. | Corrected in the working tree and retested. |
 | Gap | This audit has no independent human review or reproduction of the new project. | Keep the local research draft's status explicit. |
-| Gap | Three cycles of 1,000 full-repository hardening reviews require evidence for 3,000 separate comprehensive passes. | The [first](campaign/pass-0001.md) and [second](campaign/pass-0002.md) reviews cover 70 frozen paths. The [third](campaign/pass-0003-3e13632.md) covers 91. The [fourth](campaign/pass-0004-e305c1e.md) covers all 100 files of the affine endpoint revision. The [fifth](campaign/pass-0005-f770065.md) covers 113 files. The [sixth](campaign/pass-0006-a127e9d.md) covers all 133 release paths and leaves 2,994. Test cases and asset comparisons contribute evidence within each review. |
+| Gap | Three cycles of 1,000 full-repository hardening reviews require evidence for 3,000 separate comprehensive passes. | The [first](campaign/pass-0001.md) and [second](campaign/pass-0002.md) reviews cover 70 frozen paths. The [third](campaign/pass-0003-3e13632.md) covers 91. The [fourth](campaign/pass-0004-e305c1e.md) covers all 100 files of the affine endpoint revision. The [fifth](campaign/pass-0005-f770065.md) covers 113 files. The [sixth](campaign/pass-0006-a127e9d.md) covers all 133 release paths. The [seventh](campaign/pass-0007-b8b639f.md) covers 117 paths at a separately frozen commit and leaves 2,993 passes. Test cases and asset comparisons contribute evidence within each review. |

@@ -1,12 +1,14 @@
 """Plot the exact early-degree tree resolvent formula in logarithmic coordinates."""
 
 import math
+from io import BytesIO
 from pathlib import Path
 
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from generated_output import write_generated_bytes
 
 OUTPUT = Path(__file__).resolve().parents[1] / "paper" / "tree-resolvent.png"
 
@@ -46,7 +48,9 @@ def main():
     axis.grid(axis="y", alpha=.22)
     axis.spines[["top", "right"]].set_visible(False)
     axis.legend(loc="upper left", frameon=False)
-    fig.savefig(OUTPUT, dpi=170, facecolor="white")
+    with BytesIO() as image:
+        fig.savefig(image, format="png", dpi=170, facecolor="white")
+        write_generated_bytes(OUTPUT, image.getvalue())
     plt.close(fig)
     print(f"Depth 1024, radius 2: log10 resolvent norm = {endpoint:.12f}")
 
