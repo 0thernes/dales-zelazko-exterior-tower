@@ -24,7 +24,6 @@ jobs:
         working-directory: lean
         shell: bash
         run: |
-          lake update
           mapfile -t imports < <(awk '/^import Mathlib\./ {print $2}' PhaseBound.lean FiniteDivision.lean | sort -u)
           lake exe cache get "${imports[@]}"
           lake env lean -DwarningAsError=true PhaseBound.lean

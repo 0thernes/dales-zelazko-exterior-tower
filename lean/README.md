@@ -9,7 +9,6 @@ The theorem `ExteriorTower.finite_phase_bound` in [PhaseBound.lean](PhaseBound.l
 Run these commands in this directory with Elan and Git available. Lake resolves the commit pinned in [lakefile.toml](lakefile.toml). The Mathlib cache command supplies the prerequisite compiled libraries.
 
 ```sh
-lake update
 lake exe cache get
 lake env lean -DwarningAsError=true PhaseBound.lean
 lake env lean -DwarningAsError=true FiniteDivision.lean
