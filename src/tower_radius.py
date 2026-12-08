@@ -1,9 +1,13 @@
 """Certify the Hilbert word-radius excess of the exterior tower using rational bounds."""
 
 import argparse
-import json
 from fractions import Fraction
 from math import comb
+
+if __package__:
+    from .exact_json import format_record
+else:
+    from exact_json import format_record
 
 
 def collision_bounds(k, order):
@@ -52,6 +56,8 @@ def dyadic_bounds(lower, upper, bits):
 
 
 def certificate(multiplier, order, bits):
+    if bits < 0:
+        raise ValueError("precision must be nonnegative")
     k, length, lower, upper = log_gap_bounds(multiplier, order)
     # This residual stays near 2/3 even when the radius increment is far below
     # floating-point resolution. Store it outwards rounded on a stated grid.
@@ -79,7 +85,7 @@ def main():
         result = certificate(args.multiplier, args.order, args.bits)
     except ValueError as error:
         parser.error(str(error))
-    print(json.dumps(result, indent=2))
+    print(format_record(result))
 
 
 if __name__ == "__main__":

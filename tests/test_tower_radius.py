@@ -1,16 +1,20 @@
 """Exact checks for the collision certificate and the finite phase lemma."""
 
 import itertools
+import json
+import subprocess
 import sys
 import unittest
+from decimal import Decimal
 from fractions import Fraction as F
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "tools"))
-from tower_radius import certificate, collision_bounds, dyadic_bounds, log_gap_bounds
 from verify import orthogonalize
+
+from tower_radius import certificate, collision_bounds, dyadic_bounds, log_gap_bounds
 
 
 def projector_diagonal(rows, ambient_size):
@@ -29,6 +33,23 @@ def tensor_row(factors, alphabet):
 
 
 class TowerChecks(unittest.TestCase):
+    def test_published_certificate_matches_cli(self):
+        artifact = ROOT / "data" / "tower-radius-certificate.json"
+        result = subprocess.run(
+            [sys.executable, "-B", str(ROOT / "src" / "tower_radius.py")],
+            cwd=ROOT.parent, capture_output=True, text=True, check=True,
+        )
+        self.assertEqual(result.stdout, artifact.read_text(encoding="utf-8"))
+
+    def test_high_precision_cli_emits_exact_json_integers(self):
+        bits = 14300
+        result = subprocess.run(
+            [sys.executable, "-B", str(ROOT / "src" / "tower_radius.py"), "--bits", str(bits)],
+            cwd=ROOT.parent, capture_output=True, text=True, check=True,
+        )
+        decoded = json.loads(result.stdout, parse_int=lambda text: int(Decimal(text)))
+        self.assertEqual(decoded, certificate(128, 3, bits))
+
     def test_collision_series_against_direct_sums(self):
         for k in range(2, 31):
             xs = [F(i, k * k) for i in range(k)]

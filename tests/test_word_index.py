@@ -1,8 +1,12 @@
 """Check periodic support by explicit packet-label matching at every alignment."""
 
 import itertools
+import json
+import os
+import subprocess
 import sys
 import unittest
+from decimal import Decimal
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -49,6 +53,18 @@ def has_window(word, d, width, order):
 
 
 class WordIndexChecks(unittest.TestCase):
+    def test_large_index_cli_keeps_input_limit_and_exact_result(self):
+        # The multiplier fits within the configured input conversion bound;
+        # the computed index requires more decimal digits.
+        arg = "9" * 640
+        result = subprocess.run(
+            [sys.executable, "-B", str(ROOT / "src" / "word_index.py"), "0", "--multiplier", arg],
+            env={**os.environ, "PYTHONINTMAXSTRDIGITS": "640"},
+            cwd=ROOT.parent, capture_output=True, text=True, check=True,
+        )
+        decoded = json.loads(result.stdout, parse_int=lambda text: int(Decimal(text)))
+        self.assertEqual(decoded["nilpotence_index"], 32 * int(Decimal(arg)) - 1)
+
     def test_bounded_label_matcher(self):
         for d, width, order in [(2, 1, 2), (2, 2, 3), (2, 3, 4), (2, 4, 5),
                                 (3, 2, 3), (3, 3, 4)]:

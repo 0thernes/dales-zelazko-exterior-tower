@@ -75,7 +75,7 @@ def orthogonalize(rows):
     """Exact orthogonal basis, retaining sparse integer representatives."""
     basis = []
     for row in rows:
-        row = dict(row)
+        row = {index: value for index, value in dict(row).items() if value}
         for b, norm2 in basis:
             coeff = sum(row.get(i, 0) * v for i, v in b.items())
             if coeff:

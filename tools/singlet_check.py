@@ -2,6 +2,7 @@
 
 import json
 from fractions import Fraction
+from operator import index
 from pathlib import Path
 
 from verify import window_cycle
@@ -10,6 +11,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def projection(length, word):
+    length = index(length)
+    word = index(word)
+    if length < 1 or word < 0 or word.bit_length() > length:
+        raise ValueError("Expected a positive length and a binary word fitting that length.")
     if length <= 2:
         return Fraction(1)
     bits = format(word, f"0{length}b")
@@ -37,6 +42,9 @@ def projection(length, word):
 
 
 def maximum(length):
+    length = index(length)
+    if length < 1:
+        raise ValueError("Expected a positive length.")
     k = length // 2
     if length % 2:
         return Fraction(2, 2**k + 1)

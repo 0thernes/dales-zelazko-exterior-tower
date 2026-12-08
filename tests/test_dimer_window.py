@@ -1,18 +1,22 @@
 """Recover finite window spaces directly by contraction of signed block powers."""
 
 import itertools
+import json
 import math
+import subprocess
 import sys
 import unittest
 from collections import Counter
+from decimal import Decimal
 from fractions import Fraction as F
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "tools"))
-from dimer_window import diagonal_census
 from verify import orthogonalize
+
+from dimer_window import diagonal_census
 
 
 def contraction_census(permutation, signs, n):
@@ -40,6 +44,23 @@ def contraction_census(permutation, signs, n):
 
 
 class DimerChecks(unittest.TestCase):
+    def test_census_requires_discrete_dimensions(self):
+        for d, n in [(2.5, 1), (2, 1.5)]:
+            with self.subTest(d=d, n=n), self.assertRaises(TypeError):
+                diagonal_census(d, n)
+
+    def test_large_census_cli_preserves_rationals_and_counts(self):
+        result = subprocess.run(
+            [sys.executable, "-B", str(ROOT / "src" / "dimer_window.py"), "--length", "15000"],
+            cwd=ROOT.parent, capture_output=True, text=True, check=True,
+        )
+        counts = json.loads(result.stdout, parse_int=lambda text: int(Decimal(text)))
+        exact = {}
+        for label, count in counts.items():
+            numerator, _, denominator = label.partition("/")
+            exact[F(int(Decimal(numerator)), int(Decimal(denominator or "1")))] = count
+        self.assertEqual(exact, diagonal_census(2, 15000))
+
     def test_direct_contractions(self):
         for d, limit in [(2, 12), (3, 8), (4, 6), (5, 5)]:
             for permutation in [list(range(d)), list(range(1, d)) + [0]]:

@@ -1,13 +1,20 @@
 """Exact projector-diagonal census of all windows of a uniform two-site block."""
 
 import argparse
-import json
 from collections import Counter
+from decimal import Decimal
 from fractions import Fraction as F
+from operator import index
+
+if __package__:
+    from .exact_json import format_record
+else:
+    from exact_json import format_record
 
 
 def diagonal_census(d, n):
     """Map each squared coordinate projection to its exact multiplicity."""
+    d, n = index(d), index(n)
     if d < 2 or n < 1:
         raise ValueError("the alphabet must have at least two letters and length must be positive")
     if n <= 2:
@@ -37,7 +44,15 @@ def main():
         counts = diagonal_census(args.alphabet, args.length)
     except ValueError as error:
         parser.error(str(error))
-    print(json.dumps({str(v): counts[v] for v in sorted(counts)}, indent=2))
+    # Decimal(int) gives the full decimal expansion of our computed integers,
+    # including when Python's configurable int-to-string limit is in effect.
+    entries = {}
+    for value, count in sorted(counts.items()):
+        label = str(Decimal(value.numerator))
+        if value.denominator != 1:
+            label += "/" + str(Decimal(value.denominator))
+        entries[label] = count
+    print(format_record(entries))
 
 
 if __name__ == "__main__":

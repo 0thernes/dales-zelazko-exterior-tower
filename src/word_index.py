@@ -1,8 +1,12 @@
 """Exact nilpotence index of a short-period binary word in the exterior tower."""
 
 import argparse
-import json
 from math import gcd
+
+if __package__:
+    from .exact_json import format_record
+else:
+    from exact_json import format_record
 
 
 def primitive_period(word):
@@ -46,7 +50,7 @@ def main():
         result = word_index(args.word, args.multiplier)
     except ValueError as error:
         parser.error(str(error))
-    print(json.dumps(result, indent=2))
+    print(format_record(result))
 
 
 if __name__ == "__main__":
