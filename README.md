@@ -56,7 +56,7 @@ The submitted counterexample also passed **nanoda**, a separately implemented Ru
 | When does the dimension of the maximum-growth phases attain its upper bound? | [Entropy characterization and exact fourth-moment condition](research/affine-endpoint.md#maximum-phase-dimension-and-a-fourth-moment-criterion) |
 | What is the distribution of the first affine Gram determinant? | [Poisson law and moments](paper/affine-collisions.pdf) · [Proof and quantitative Haar decay estimate](research/affine-haar-deficit.md) · [Exact small cases](tools/check_affine_collisions.py) |
 | How small can the Gram determinant be, and does its mean logarithm converge? | [Logarithmic and inverse moments](paper/affine-log-moments.pdf) · [Proof and estimates](research/affine-log-moments.md) · [Certified limit constant](tools/check_jensen_limit.py) |
-| Which published files can I verify against their tagged Git objects? | [0.3.0 release verification](audit/release-0.3.0.md) · [0.2.0 release verification](audit/release-0.2.0.md) · [0.1.0 file-by-file index](audit/review-index.md) |
+| Which published files can I verify against their tagged Git objects? | [0.4.0 release verification](audit/release-0.4.0.md) · [0.3.0 release verification](audit/release-0.3.0.md) · [0.2.0 release verification](audit/release-0.2.0.md) · [0.1.0 file-by-file index](audit/review-index.md) |
 | Which build and research standards were checked? | [File-by-file reviews and offline inventory check](audit/campaign/README.md) · [90-item disposition](audit/standards.md) |
 | What can I reuse? | [Licensing and attribution](NOTICE.md) |
 
@@ -82,6 +82,10 @@ python -B tools/check_affine_collisions.py
 python -B tools/check_jensen_limit.py
 python -B tools/check_poisson_tail.py
 python -B tools/check_campaign.py
+python -B tools/check_quiver_growth.py
+python -B tools/check_quiver_realization.py
+python -B tools/check_quiver_identities.py
+python -B tools/check_local_grading.py
 python -B tools/check_principal_ideals.py
 python -B tools/check_matrix_pencil.py
 python -B tools/check_second_stage.py
@@ -96,7 +100,7 @@ The Rust path independently computes all 8,190 projector diagonals through degre
 
 The optional QGTL C-library check evaluates the Fubini–Study metric of a normalized Fourier packet. Across four packet sizes, three phases and two gauge choices its maximum relative error against the analytic curvature coefficient was $1.45\times10^{-15}$ or less. Run `python -B tools/check_packet_geometry.py PATH_TO_QGTL_SHARED_LIBRARY`. [Native replay and source identity](evidence/packet-geometry.txt)
 
-Build all eleven PDFs with Tectonic 0.17.0 and `make paper`. The Makefile provides the individual commands and sets the recorded source dates. Initial setup downloads the TeX resources. [Paper targets](Makefile)
+Build all eleven PDFs with Tectonic 0.17.0 and `make paper`. The Makefile provides the individual commands and sets the recorded source dates. Initial setup downloads the TeX resources. [Paper targets](Makefile) The [v0.4.0 release](audit/release-0.4.0.md) contains ten PDFs from its tagged revision.
 
 The submitted disproof and the two balance lemmas use Lean 4.33.1. The principal classification, finite-phase estimate and final affine endpoint implication use Lean 4.35.0. [Submitted proof and object replay](audit/replay.md) · [Balance lemmas](research/generator-index.md#lean-scope) · [Classification and radius estimates](lean/README.md)
 
