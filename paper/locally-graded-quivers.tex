@@ -1,0 +1,273 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[unicode,colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\hypersetup{pdftitle={Local A-gradings of finite quiver path algebras},pdfauthor={0thernes research workspace}}
+\title{Local A-gradings of finite quiver path algebras}
+\author{0thernes research workspace\\\small AI-assisted research manuscript}
+\date{December 8, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Cerulli Irelli, De Loera Ch\'avez and Pascucci ask which quiver path
+algebras are locally A-graded. For a finite quiver, some integer grading
+has this property exactly when no directed walk meets two distinct simple
+directed cycles. We give positive integral arrow weights realizing such a
+grading. For the ordinary path-length grading, the answer is the class
+studied by Huang and Zhan in which distinct walks with the same endpoints
+have different lengths. The degree-zero algebra forces this criterion
+even when the homogeneous basis and its matrix indices may be chosen
+arbitrarily. A finite reachability test provides a pair of conflicting
+walks whenever the ordinary grading fails.
+\end{abstract}
+
+\section{Which grading is prescribed?}
+Let $Q$ have finite vertex and arrow sets, with $v=|Q_0|\ge1$, and let
+$F$ be any field. The ordinary path algebra $A=FQ$ has as a basis all
+finite directed walks, including one trivial path $e_x$ at each vertex $x$.
+Products are concatenations in traversal order when endpoints match,
+and zero otherwise. In particular $1=\sum_x e_x$. We distinguish parallel
+arrows. A simple directed cycle has positive length and has distinct
+vertices up to its final return. Cycles are taken up to cyclic rotation.
+
+In the definition of a locally A-graded algebra of size $n\ge1$
+\cite[Def.~5.1]{CDP}, one fixes an integer grading $A=\bigoplus_d A^d$
+and decomposes each $A^d=\bigoplus_{i,j=1}^n A_{ij}^d$ into spaces of
+dimension at most one. There must be a basis element $b_{ij}^d$ in every
+nonzero slot. For two such elements the product is zero when the inner
+indices differ. When the inner indices agree, it equals the basis
+element in the output slot, of degree the sum of the input degrees, if
+that slot exists, and is zero otherwise. This normalization fixes the
+nonzero structure constants.
+
+Open Question~5.9 in \cite{CDP} asks which quivers have this property.
+Their Non-example~5.4 compares paths of equal ordinary length. We
+therefore treat both a prescribed length grading and existence of a
+grading on the underlying algebra. Section~3 of \cite{CDP} specifies both
+finite vertex and finite arrow sets. The zero algebra of the empty
+quiver also satisfies the definition vacuously if admitted.
+
+\section{Existence of an integer grading}
+\begin{theorem}\label{existence}
+The following conditions are equivalent.
+\begin{enumerate}
+\item $FQ$ admits a locally A-graded structure of some finite size.
+\item The number $P(m)$ of basis paths of ordinary length at most $m$ is
+      $O(m+1)$.
+\item No directed walk meets vertices of two distinct simple directed cycles.
+\end{enumerate}
+When these conditions hold, positive integer weights on the arrows give
+such a grading of size $v$, with the ordinary path basis as its
+matrix-like basis.
+\end{theorem}
+
+\begin{proof}
+For (1) to imply (2), each $A^d$ has dimension at most $n^2$. The finitely
+many vertices and arrows have homogeneous components supported in an
+interval $[-C,C]$ for some integer $C\ge1$. A nontrivial path of length at
+most $m$ is the product of at most $m$ arrows. Together with the trivial
+paths, these lie in degrees between $-C(m+1)$ and $C(m+1)$. Their linear
+independence gives $P(m)\le n^2(2C(m+1)+1)$. This argument allows
+inhomogeneous arrows, inhomogeneous vertices and negative degrees.
+
+The equivalence between (2) and (3) is the linear-growth case of
+Ufnarovskij's graph growth theorem \cite[\S5.6, Thm.~1]{Ufn}. For the
+direction (2) implies (3) one can see the obstruction directly. If two
+cycles share a vertex, base them there. Binary strings of $k$ cycle
+choices give $2^k$ distinct walks of length at most $k$ times the longer
+cycle length. Successive returns to the base vertex recover the string.
+If a walk meets two disjoint cycles, take a shortest directed bridge from
+the first cycle to the second in the order in which they are met. Its
+interior meets neither cycle. With the cycles based at its two ends, the
+walks $c_1^a\,p\,c_2^b$ for $0\le a,b\le k$ are distinct, since the
+bridge leaves the first cycle and enters the second. Their lengths are
+at most $k(|c_1|+|c_2|)+|p|$.
+
+We prove (3) implies (1) constructively. Each strongly connected
+component containing an arrow internally is a single directed cycle.
+Indeed, every internal
+arrow in a strongly connected component lies on a simple cycle, by
+taking a shortest return path. Two distinct cycles within one component
+would be joined by a walk. The other components are single vertices
+without internal arrows. Contracting the components gives a directed
+acyclic graph. Number the arrows between different components from $0$
+to $t-1$. Give arrow $j$ weight $2^j$ and give every internal arrow
+weight $M=2^t$. Put the trivial paths in degree zero and grade other
+paths by the sum of their weights.
+
+Fix two endpoints and the weighted degree $d$ of a path. The path
+cannot return to a component after leaving it. Hence it uses each
+inter-component arrow at most once. The residue $d\bmod M$, taken from
+$0$ to $M-1$, recovers their set by binary expansion. Their order is
+forced by any topological ordering of the components, since their tails
+lie in strictly increasing components. With the endpoints, this list
+fixes all the visited components and their entry and exit vertices.
+At most one component visited is cyclic. The quotient
+$\lfloor d/M\rfloor$ counts its internal steps, each forced by the
+current vertex. If no cyclic component is visited this quotient is zero.
+Thus the endpoints and $d$ determine the path. The argument includes
+$t=0$, when $M=1$, and paths of length zero.
+
+Use the two endpoints as the matrix indices. Each resulting degree slot
+contains at most one path. Composable basis paths concatenate to that
+unique basis path in the output slot, and noncomposable paths multiply
+to zero. This verifies the full multiplication rule.
+\end{proof}
+
+\begin{corollary}\label{rank}
+Fix $r\ge1$. In the definition of a locally A-graded algebra replace
+the degree group $\mathbb Z$ by $\mathbb Z^r$, retaining finite size and
+the same multiplication rule. Such a grading on $FQ$ exists exactly
+when $P(m)=O((m+1)^r)$.
+\end{corollary}
+\begin{proof}
+In a grading of size $n$, homogeneous components of all vertices and
+arrows have degrees in a common box $[-C,C]^r$. As in
+Theorem~\ref{existence}, this bounds $P(m)$ by
+$n^2(2C(m+1)+1)^r$. Conversely, the graph growth theorem
+\cite[\S5.6, Thm.~1]{Ufn} gives two consequences of the polynomial
+bound. The cyclic components are simple cycles, and any walk visits at
+most $r$ such components. Give a cyclic component $D$ the level
+$\ell(D)$ equal to the maximum number of cyclic components on a route
+in the component graph ending at $D$, including $D$. These levels
+belong to $\{1,\ldots,r\}$ and strictly increase along every route
+through successive cyclic components.
+
+Write $u_1,\ldots,u_r$ for the standard coordinate vectors. With $M$
+and the arrow numbering of Theorem~\ref{existence}, assign
+$2^j u_1$ to inter-component arrow $j$ and
+$M u_{\ell(D)}$ to each internal arrow of $D$. The residue modulo $M$
+of the first degree coordinate recovers the set of inter-component
+arrows. Their order and the endpoints determine the component route.
+Subtract their combined weight and divide by $M$. The coordinate at
+level $\ell(D)$ gives precisely the number of internal steps in a
+visited cyclic component $D$, since its level occurs only once along
+the route. These counts reconstruct the walk. Thus the endpoint slots
+and the path basis give a grading of size $v$.
+\end{proof}
+
+\begin{corollary}
+If the cumulative path count has exact growth order $d$, meaning $P(m)=\Theta((m+1)^d)$, the least number of commuting variables in a polynomial ring over $F$ admitting a faithful finite matrix representation of $FQ$ is $d$.
+\end{corollary}
+\begin{proof}
+For $d\ge1$ use the nonnegative vector weights just constructed. Send a path $p:s\to t$ to $X^{\deg p}E_{st}$ in $M_v(F[X_1,\ldots,X_d])$. Multiplication agrees with concatenation, and for each pair of endpoints the monomials are distinct, giving injectivity. If $d=0$, the path algebra is finite dimensional and its faithful left regular representation is defined over $F$. Conversely, in $k$-by-$k$ matrices over a polynomial ring on $r$ variables, the images of finitely many vertex and arrow generators have bounded total degree. Matrices representing paths of length at most $m$ therefore span a space of dimension $O((m+1)^r)$, since $k$ is fixed. Injectivity implies $d\le r$.
+\end{proof}
+
+For these path algebras the coefficient ring has the same growth as the represented algebra. Lorenz asks the corresponding question for general affine representable algebras at the end of \S4 of \emph{A note on affine representable algebras} (\href{https://arxiv.org/abs/2104.14488}{arXiv:2104.14488}).
+
+\section{The ordinary path-length grading}
+\begin{theorem}\label{ordinary}
+For $A^d$ spanned by all paths of length $d$, $FQ$ is locally A-graded
+if and only if every ordered pair of vertices admits at most one walk
+of each given length. The matrix-like basis in this assertion may be
+chosen freely.
+\end{theorem}
+
+\begin{proof}
+The condition suffices by using endpoint slots and the path basis.
+For necessity, take any local grading of the prescribed graded algebra.
+Here $A^0=\bigoplus_x F e_x$ is a product of fields. Every off-diagonal
+degree-zero basis element would square to zero by the matrix-like rule,
+which is impossible in $A^0$. Each occupied diagonal degree-zero slot
+therefore has a nonzero idempotent $p_i=b_{ii}^0$, since the product rule
+gives $p_i^2=p_i$. These idempotents are orthogonal and form a basis of
+$A^0$. There are $v$ of them. In $F^v$ each idempotent is the indicator
+of a subset of the $v$ coordinates. Their nonempty, pairwise disjoint
+supports must consequently all be singletons. Thus the $p_i$ are
+precisely the vertex idempotents and their sum is $1$.
+
+If a basis vector occupies $A_{ij}^d$, multiplication on each side by
+$1=\sum_k p_k$ shows that both $i$ and $j$ have occupied degree-zero
+diagonal slots. Multiplication by any other $p_k$ on the corresponding
+side gives zero. The vector therefore lies in $p_iA^dp_j$, and
+multiplying the entire homogeneous basis by $p_i$ and $p_j$ gives
+$p_i A^d p_j=A_{ij}^d$. This space has dimension at most one. For the
+actual vertex idempotents its dimension counts exactly the length-$d$
+walks with the corresponding endpoints.
+\end{proof}
+
+The graph class in Theorem~\ref{ordinary} was studied by Huang and
+Zhan \cite{HZ}. In matrix terms, the adjacency matrix must have entries
+in $\{0,1\}$ and have infinite stable index in the terminology of Chen,
+Huang and Yan \cite{CHY}. Matrix powers here are computed over the
+integers, including when $F$ has positive characteristic.
+
+\begin{corollary}\label{skeleton}
+An equivalent finite structural test for the ordinary grading is the
+following. First require condition~(3) of Theorem~\ref{existence}.
+For each pair of endpoints consider all paths $r$ between them that
+repeat no vertex, including trivial paths. With each such path associate
+\[
+ L(r)=
+ \begin{cases}
+ \{|r|\}, & r\text{ meets no cyclic component},\\
+ |r|+p\mathbb Z_{\ge0}, & r\text{ meets a cyclic component of length }p.
+ \end{cases}
+\]
+The remaining requirement is that these sets be pairwise disjoint
+for each pair of endpoints.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{existence} makes condition~(3) necessary. Under that
+condition, any walk traverses at most one cyclic component. Its internal
+steps in that component form a single consecutive block. Replacing the
+block by the unique segment of length less than $p$ with the same entry
+and exit produces a path $r$ with no repeated vertex. The resulting
+path can pass through a cyclic vertex with zero internal steps. This
+includes a trivial path at such a vertex. Conversely, for each such $r$
+and each length in $L(r)$ there is exactly one walk reducing to $r$,
+as each added lap consists of $p$ forced internal steps. Now apply
+Theorem~\ref{ordinary}. For two progressions with respective initial
+terms $b,b'$ and positive periods $p,p'$, intersection is equivalent to
+$\gcd(p,p')\mid b-b'$, since any integer solution may be shifted by
+positive multiples of the common period. For a singleton and a
+progression one additionally checks the lower endpoint.
+\end{proof}
+
+\begin{corollary}
+Failure in Theorem~\ref{ordinary} admits a pair of conflicting walks
+of common length at most $2v^2-1$.
+\end{corollary}
+\begin{proof}
+Use the states $(x,y,h)\in Q_0^2\times\{0,1\}$ and initialize all states
+$(s,s,0)$. For each pair of arrows $a:x\to x'$, $b:y\to y'$ include a
+transition to $(x',y',h\lor[a\ne b])$. By induction a reachable state
+records two walks from the same start and of the same length. The flag
+records whether their arrow sequences differ. Thus a state $(z,z,1)$
+is reachable exactly when the criterion fails. A shortest witnessing
+state path has no repetition and uses at most $2v^2-1$ transitions.
+Recording predecessor arrows in a breadth-first search recovers the
+two walks. The bound is a direct termination guarantee. Sharp extremal
+stable-index bounds for $0$--$1$ matrices appear in \cite{CHY}.
+\end{proof}
+
+For example, the diamond $s\to a\to t$, $s\to b\to t$ has two
+length-two walks from $s$ to $t$. It fails Theorem~\ref{ordinary} under
+every allowed choice of homogeneous basis. It has no cycle, so
+Theorem~\ref{existence} applies. Assigning weight two to $s\to b$ and
+weight one to each other arrow separates these two walks. A loop at
+each end of a directed edge gives the other obstruction: winding
+independently around its two cycles prevents every integer grading
+from satisfying the local condition.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{CDP} G. Cerulli Irelli, J. De Loera Ch\'avez and E. Pascucci,
+Quivers with polynomial identities, \emph{Ann. Represent. Theory}
+\textbf{3} (2026), 165--177.
+\href{https://doi.org/10.5802/art.38}{doi:10.5802/art.38}.
+\bibitem{Ufn} V. A. Ufnarovskij, Combinatorial and asymptotic methods
+in algebra, in \emph{Algebra VI}, Encyclopaedia of Mathematical
+Sciences \textbf{57}, Springer, 1995, 1--196.
+\href{https://www.math.rwth-aachen.de/~Viktor.Levandovskyy/filez/UfnAlgebra6.pdf#page=49}{Section 5.6}.
+\bibitem{HZ} Z. Huang and X. Zhan, Extremal digraphs whose walks with
+the same initial and terminal vertices have distinct lengths,
+\emph{Discrete Math.} \textbf{312} (2012), 2203--2213.
+\href{https://doi.org/10.1016/j.disc.2012.04.008}{doi:10.1016/j.disc.2012.04.008}.
+\bibitem{CHY} Z. Chen, Z. Huang and J. Yan, The stable index of $0$--$1$
+matrices, \emph{Linear Algebra Appl.} \textbf{600} (2020), 148--160.
+\href{https://doi.org/10.1016/j.laa.2020.04.016}{doi:10.1016/j.laa.2020.04.016}.
+\end{thebibliography}
+\end{document}

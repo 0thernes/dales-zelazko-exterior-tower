@@ -70,10 +70,9 @@ def read_index(directory):
 def file_rows(report, revision):
     lines = list(visible_lines(report))
     intro = next((line for line in lines if line.strip() and not line.startswith("#")), "")
-    tree_link = re.search(re.escape(REPO_URL) + r"/tree/([0-9a-f]{40})/?\)", intro)
-    code_pin = re.search(r"(?:Revision reviewed:|baseline is commit) `([0-9a-f]{40})`", intro)
-    pin = tree_link or code_pin
-    if not pin or pin[1] != revision:
+    tree_pins = re.findall(re.escape(REPO_URL) + r"/tree/([0-9a-f]{40})/?\)", intro)
+    code_pins = re.findall(r"(?:Revision reviewed:|baseline is commit) `([0-9a-f]{40})`", intro)
+    if set(tree_pins + code_pins) != {revision}:
         raise ValueError(f"{report.name}: declared revision must be {revision}")
 
     table_header = None

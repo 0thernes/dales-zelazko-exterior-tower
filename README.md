@@ -30,6 +30,12 @@ The positive result extends on paper to every algebra with finite-dimensional se
 
 The submitted counterexample also passed **nanoda**, a separately implemented Rust kernel. It checked all 54,927 declarations in the exported proof dependency closure. Replacing the final theorem’s proof with an invalid reference made the same checker reject it. [Independent replay and reproduction](audit/nanoda.md) · [Recorded verdicts](evidence/nanoda-replay.txt)
 
+**Which radical quivers force finite dimension?** For a fixed finite-dimensional semisimple quotient, every algebra with the prescribed quiver and finitely generated maximal left ideals is finite dimensional exactly when no two simple directed cycles share a vertex. The converse constructs the prescribed arrow multiplicities from the submitted local counterexample. [Classification and proof](paper/quiver-dichotomy.pdf) · [Finite algebra controls](tools/check_quiver_realization.py)
+
+**A directed ray answers an open question about path algebras.** The ray's Leavitt path algebra has Gelfand–Kirillov dimension zero, while its ordinary path algebra contains upper triangular matrices of every size and satisfies no polynomial identity. Over characteristic zero the companion paper also determines the minimum identity degree for every ordinary path algebra that has one. [Proof and attribution](paper/infinite-quiver-identities.pdf) · [Published Question 6.9](https://arxiv.org/html/2508.00662v3#S6)
+
+**Which path algebras admit a local A-grading?** For finite quivers the freedom to weight arrows gives an exact linear-growth criterion. With ordinary path length fixed, two routes of the same length between the same endpoints are an obstruction even if the homogeneous basis can change. [Question 5.9 and both proofs](paper/locally-graded-quivers.pdf) · [Return a colliding pair of walks](tools/check_local_grading.py) · [Verification of all three manuscripts](audit/quiver-verification.md)
+
 ## Index
 
 | Question | Where to look |
@@ -90,7 +96,7 @@ The Rust path independently computes all 8,190 projector diagonals through degre
 
 The optional QGTL C-library check evaluates the Fubini–Study metric of a normalized Fourier packet. Across four packet sizes, three phases and two gauge choices its maximum relative error against the analytic curvature coefficient was $1.45\times10^{-15}$ or less. Run `python -B tools/check_packet_geometry.py PATH_TO_QGTL_SHARED_LIBRARY`. [Native replay and source identity](evidence/packet-geometry.txt)
 
-Build all eight PDFs with Tectonic 0.17.0 and `make paper`. The Makefile provides the individual commands and sets the recorded source dates. Initial setup downloads the TeX resources. [Paper targets](Makefile)
+Build all eleven PDFs with Tectonic 0.17.0 and `make paper`. The Makefile provides the individual commands and sets the recorded source dates. Initial setup downloads the TeX resources. [Paper targets](Makefile)
 
 The submitted disproof and the two balance lemmas use Lean 4.33.1. The principal classification, finite-phase estimate and final affine endpoint implication use Lean 4.35.0. [Submitted proof and object replay](audit/replay.md) · [Balance lemmas](research/generator-index.md#lean-scope) · [Classification and radius estimates](lean/README.md)
 

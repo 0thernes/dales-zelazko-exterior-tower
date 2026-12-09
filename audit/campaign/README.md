@@ -1,6 +1,6 @@
 # Whole-tree review index
 
-Eight reviews have file-by-file records. Reviews 0001 and 0002 examined the same commit with different questions. Reviews 0003 and 0005–0008 each have multipart inventories. Review 0007 ran concurrently with other work against a separately frozen commit. The requested three cycles of 1,000 reviews leave 2,992 reviews outstanding at this checkpoint.
+Nine reviews have file-by-file records. Reviews 0001–0002 and reviews 0008–0009 examined shared revisions in separate reviews. Reviews 0003 and 0005–0009 have multipart inventories. There are 2,991 whole-tree reviews outstanding in the requested three cycles of 1,000.
 
 | Review | Reviewed commit | Tracked files | Reports | Principal findings |
 |---|---|---:|---|---|
@@ -12,6 +12,7 @@ Eight reviews have file-by-file records. Reviews 0001 and 0002 examined the same
 | 0006 | `a127e9dcb33da2061b8ca82fa8d07d52430a2c8c` | 133 | [Overview](pass-0006-a127e9d.md) · [Mathematics](0006-mathematics.md) · [Software](0006-software.md) · [Records](0006-records.md) | Detected a reflection-blind native check and incomplete campaign rows. Challenged dimension transfer and matrix cutoff coordinates against the released sources. |
 | 0007 | `b8b639f11733c69652b8f3dddfa9c1461bfdd1bb` | 117 | [Overview](pass-0007-b8b639f.md) · [Mathematics](0007-mathematics.md) · [Software](0007-software.md) | Corrected an off-square probability formula, protected both figure outputs against interrupted writes, and located stale paper and storage references. |
 | 0008 | `4d0588fefe3c45892a2bf93f752475b23e31bcf4` | 155 | [Overview](pass-0008-4d0588f.md) · [Mathematics](0008-mathematics.md) · [Software](0008-software.md) | Corrected the complex spectral density, negative rounding, certificate acceptance and Windows command status. Rebuilt seven PDFs and checked the archived releases. |
+| 0009 | `4d0588fefe3c45892a2bf93f752475b23e31bcf4` | 155 | [Overview](pass-0009-4d0588f.md) · [Mathematics](0009-mathematics.md) · [Software](0009-software.md) · [Records](0009-records.md) | Found acceptance of contradictory audit revision declarations, checked the original exports and independent collision multiplicities, and independently reproduced the signed-rounding error. |
 
 ## Check the inventories offline
 

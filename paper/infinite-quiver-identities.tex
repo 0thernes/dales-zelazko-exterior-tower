@@ -1,0 +1,186 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[unicode,colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\UT}{\mathrm{UT}}
+\newcommand{\GK}{\operatorname{GKdim}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\hypersetup{pdftitle={Polynomial identities of infinite quivers and the number of vertices on a walk},pdfauthor={0thernes research workspace}}
+\title{Polynomial identities of infinite quivers and the number of vertices on a walk}
+\author{0thernes research workspace\\\small AI-assisted research manuscript}
+\date{December 8, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Over a field of characteristic zero, an ordinary path algebra satisfies a
+polynomial identity precisely when each vertex lies on at most one simple
+oriented cycle and there is a finite bound on the number of distinct vertices
+in a finite directed walk. If the largest such number is $N$, then $2N$ is the
+least total degree of an identity. The upper bound follows by restricting each
+output coefficient to a finite subquiver and applying the finite-quiver theorem
+of Cerulli Irelli, De Loera Ch\'avez and Pascucci. For their Open Question~6.9,
+the directed ray already gives a negative answer by combining their Lemma~6.7
+with a theorem of Bell, Lenagan and Rangaswamy. We also give a connected
+example with Leavitt path algebra of Gelfand--Kirillov dimension one.
+\end{abstract}
+
+\section{The bound on directed walks}
+Let $F$ be a field of characteristic zero and $Q$ a quiver with at least one
+vertex. Its vertex and arrow sets may be infinite, and parallel arrows are
+allowed. In the ordinary path algebra $FQ$, elements are finite linear
+combinations of finite directed walks, including trivial paths $e_v$.
+We multiply paths in traversal order. Mismatched endpoints give zero.
+A simple oriented cycle has positive length and visits each vertex once
+before returning to its start. We count cycles up to cyclic rotation,
+distinguishing parallel arrows. For a walk $w$, write $V(w)$ for its set of
+vertices and put
+\[
+  N(Q)=\sup\bigl\{|V(w)|: w\text{ is a finite directed walk in }Q\bigr\}.
+\]
+Repeated laps of a single cycle leave this count unchanged. For $d\ge1$ the standard polynomial is
+\[
+s_d=\sum_{\sigma\in S_d}\sgn(\sigma)x_{\sigma(1)}\cdots x_{\sigma(d)}.
+\]
+A polynomial identity is a nonzero noncommutative polynomial that vanishes
+at every evaluation. We use polynomials with zero constant term, which also
+apply to algebras without a global unit.
+
+\begin{theorem}\label{main}
+$FQ$ has a polynomial identity if and only if no two distinct simple oriented
+cycles have a common vertex and $N(Q)$ is finite. Under these conditions
+$s_{2N(Q)}$ is an identity, and every polynomial identity has total degree at
+least $2N(Q)$.
+\end{theorem}
+
+Cerulli Irelli, De Loera Ch\'avez and Pascucci proved the cycle criterion for
+finite quivers and showed that $s_{2n}$ vanishes when such a quiver has $n$
+vertices~\cite[Theorem 6.2 and its proof]{quivers}. Berele and coauthors
+identify the entire ideal of identities with that of an incidence algebra for
+finite PI quivers~\cite[Corollary 2]{incidence}. Theorem~\ref{main} uses the
+first result for each individual output path. A finite set of inputs can
+involve more than $N(Q)$ vertices even when each resulting path visits at
+most $N(Q)$.
+
+\section{Proof}
+\begin{lemma}\label{stair}
+If some walk visits at least $n$ distinct vertices, $FQ$ contains a copy of
+the algebra $\UT_n(F)$ of upper triangular $n$-by-$n$ matrices. This algebra
+has no nonzero polynomial identity of total degree less than $2n$.
+\end{lemma}
+\begin{proof}
+Mark the first appearances of the first $n$ distinct vertices in the walk.
+Send the matrix unit $E_{ij}$, for $i\le j$, to the subwalk between marks
+$i$ and $j$, using the vertex itself when $i=j$. These paths multiply like
+matrix units. Different ordered pairs have different pairs of endpoints,
+so their images are linearly independent.
+
+For $1\le d<2n$, take the first $d$ entries of the list
+\[
+ E_{11},\ E_{12},\ E_{22},\ E_{23},\ \ldots,\ E_{n-1,n},\ E_{nn}.
+\]
+Their displayed product is nonzero. It is the only nonzero product among
+all permutations. Each off-diagonal unit moves one place to the right,
+and the diagonal unit at each visited index must be used while at that index.
+In a nonzero multilinear polynomial involving each of $d$ variables exactly
+once per monomial, choose a monomial with nonzero coefficient and assign the
+units in its order. This isolates that monomial. A nonzero identity of total
+degree $d$ in characteristic zero would yield one of this multilinear type
+of degree at most $d$: scaling variables isolates a nonzero multihomogeneous
+component, and completely polarizing that component gives an identity which
+recovers a nonzero factorial multiple of it on the diagonal.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Unbounded $N(Q)$ excludes every candidate degree by Lemma~\ref{stair}.
+If two distinct simple cycles meet, start them at a common vertex $v$. Each
+returns to $v$ for the first time at its end. Every concatenation can
+therefore be parsed uniquely at its successive visits to $v$, and the two
+cycles generate a free associative algebra on two letters $a,b$ inside the
+corner at $v$. This algebra has no identity: substituting $a^j b$ for the
+$j$th variable sends different words to different words.
+
+Conversely suppose the cycle condition holds and $N=N(Q)<\infty$. Given an
+evaluation of $s_{2N}$, consider the coefficient of any basis path $w$.
+Form the subquiver $H$ with just the vertices and arrows visited by $w$.
+Deleting all paths that use any vertex or arrow outside $H$ defines an
+algebra homomorphism $FQ\to FH$. In fact a concatenation lies entirely
+in $H$ precisely when each of its factors does, provided they are composable.
+The projection preserves the coefficient of $w$. The quiver $H$ has
+$h=|V(w)|\le N$ vertices and retains the cycle condition, so $FH$
+satisfies $s_{2h}$ by the finite theorem. Grouping the terms in $s_{k+1}$
+by their first variable shows that every algebra satisfying $s_k$ also
+satisfies $s_{k+1}$. Hence the coefficient vanishes. This works for
+every $w$, so $s_{2N}$ is an identity of $FQ$. The finite supremum $N$ is
+attained. Lemma~\ref{stair} proves minimality and in particular exhibits a
+nonzero evaluation of $s_{2N-1}$.
+\end{proof}
+
+\section{The Leavitt path algebra question}
+Open Question~6.9 of~\cite{quivers} asks whether the infinite quivers $Q$
+whose Leavitt path algebra $L_F(Q)$ has finite Gelfand--Kirillov dimension
+have a PI ordinary path algebra $FQ$. For a general algebra the GK dimension
+is the supremum over its finitely generated subalgebras~\cite[\S5 of the
+preprint]{rangaswamy}. The published question has a direct negative answer
+from earlier results.
+
+\begin{corollary}\label{ray}
+There are connected infinite quivers with no ordinary path algebra identity
+whose Leavitt path algebra has GK dimension zero. There are also such quivers
+with Leavitt path algebra of GK dimension one.
+\end{corollary}
+\begin{proof}
+Take the directed ray $1\to2\to3\to\cdots$. Lemma~6.7 of~\cite{quivers}
+already proves that its ordinary path algebra has no PI. It is acyclic, so
+Theorem~4.4 of Bell, Lenagan and Rangaswamy~\cite{bell} gives
+$\GK L_F(Q)=0$. These two published results settle the question as stated.
+
+One can also identify this Leavitt path algebra explicitly. Write
+$a_i:i\to i+1$ for its arrows. The vertices, arrows and formal reverse
+arrows act as $E_{ii},E_{i,i+1},E_{i+1,i}$ in the algebra of matrices
+with finitely many nonzero entries. This respects the defining
+relations $a_i^*a_i=e_{i+1}$ and $a_i a_i^*=e_i$ as well as the vertex
+relations. For the unique directed paths $p_{ik}:i\to k$, the inverse sends
+$E_{ij}$ to $p_{ik}p_{jk}^*$ for any $k\ge\max(i,j)$. Increasing $k$
+preserves this product by the second relation. Choosing a common $k$
+verifies matrix-unit multiplication, and the two maps are inverse on
+generators. Every finite set is contained in a finite matrix block.
+
+For dimension one, take vertices $0,1,2,\ldots$, arrows $i\to i-1$ for
+$i\ge1$, and one loop at $0$. Walks from $i$ to $0$ give unbounded $N(Q)$.
+The unique cycle has no exit. Theorems~4.4 and~4.5 of~\cite{bell} then give
+$\GK L_F(Q)=1$. Connectedness refers to the underlying undirected graph
+in both examples.
+\end{proof}
+
+The distinction between paths and vertices matters even for acyclic
+quivers. Infinitely many parallel arrows from $u$ to $v$ give $N(Q)=2$
+and least identity degree four. The directed ray has just one outgoing
+arrow at every vertex and admits no common identity. The ray calculation
+uses published results throughout. The priority of the uniform characterization
+in Theorem~\ref{main} has not been established.
+
+\begin{thebibliography}{9}
+\bibitem{quivers}
+G.~Cerulli Irelli, J.~De Loera Ch\'avez and E.~Pascucci,
+\emph{Quivers with Polynomial Identities},
+Ann.\ Repr.\ Theory \textbf{3} (2026), 165--177.
+\href{https://doi.org/10.5802/art.38}{doi:10.5802/art.38}.
+\bibitem{incidence}
+A.~Berele, G.~Cerulli Irelli, J.~De Loera Ch\'avez and E.~Pascucci,
+\emph{Polynomial identities for quivers via incidence algebras},
+Bull.\ Lond.\ Math.\ Soc.\ \textbf{58} (2026), e70369.
+\href{https://doi.org/10.1112/blms.70369}{doi:10.1112/blms.70369}.
+\bibitem{bell}
+J.~P.~Bell, T.~H.~Lenagan and K.~M.~Rangaswamy,
+\emph{Leavitt path algebras satisfying a polynomial identity},
+J.\ Algebra Appl.\ \textbf{15} (2016), 1650084.
+\href{https://arxiv.org/pdf/1408.3808}{arXiv:1408.3808}.
+\bibitem{rangaswamy}
+K.~M.~Rangaswamy, \emph{Leavitt path algebras with finitely presented
+irreducible representations}, J.\ Algebra \textbf{447} (2016), 624--648.
+\href{https://arxiv.org/pdf/1501.01781}{arXiv:1501.01781}.
+\end{thebibliography}
+\end{document}

@@ -4,9 +4,15 @@
 
 Proved the affirmative Dales–Żelazko implication for polynomial-identity Banach algebras and constructed finite-degree free polynomial evaluations on the exterior tower. Extended the principal classification to quotients recognized through right approximate identities or C*-algebra structure. [PI paper](paper/pi-maximal-ideals.pdf) · [Quotient criterion](paper/tower.pdf)
 
+## 0.4.0 — December 9, 2026 (UTC)
+
+Added a classification of radical quivers that force finite dimension and a sharp identity-degree theorem for ordinary path algebras. The directed ray answers Question 6.9. A separate paper answers Question 5.9 for both grading conventions. [Local gradings](paper/locally-graded-quivers.pdf). [Banach algebra paper](paper/quiver-dichotomy.pdf) · [Path algebra paper](paper/infinite-quiver-identities.pdf)
+
 Proved the Bernoulli decomposition over the recovered odometer and classified the measured support shifts within the tower family. Corrected the spectral-density orientation for complex marks. Evaluated the fixed-dimension small-determinant prefactor as a closed product and derived its large-dimension equivalent. Identified a positive exponential-jump component of the limiting determinant law and obtained its full tail equivalent. [Product theorem](paper/spin-spectrum.pdf) · [Collision coefficient](paper/affine-log-moments.pdf)
 
 Computed the complete measurable spectrum of the support shift. The signed letter has a continuous density, and two-letter averages recover the periodic phases. On the affine Fourier orbit the first-stage Gram determinant has a Poisson product limit. All positive logarithmic moments converge, although the finite and limiting thresholds for inverse moments differ. [Spin-spectrum paper](paper/spin-spectrum.pdf) · [Collision law](paper/affine-collisions.pdf) · [Logarithmic moments](paper/affine-log-moments.pdf)
+
+Two independent reviews examined the 155-file tree. The campaign reader now checks every revision declaration in its introduction. [Ninth indexed review](audit/campaign/pass-0009-4d0588f.md)
 
 ## 0.3.0 — December 8, 2026
 

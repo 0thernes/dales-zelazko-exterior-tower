@@ -87,6 +87,14 @@ jobs:
         run: python -B tools/check_second_stage.py
       - name: Verify the five-dimensional stage-two witness
         run: python -B tools/check_five_dimensional.py
+      - name: Verify finite quiver growth
+        run: python -B tools/check_quiver_growth.py
+      - name: Verify radical quiver realizations
+        run: python -B tools/check_quiver_realization.py
+      - name: Evaluate path polynomial identities
+        run: python -B tools/check_quiver_identities.py
+      - name: Test grading weights and recover equal-length walk witnesses
+        run: python -B tools/check_local_grading.py
       - name: Enumerate principal maximal ideals in finite models
         run: python -B tools/check_principal_ideals.py
       - name: Verify the complex tensor coefficients
