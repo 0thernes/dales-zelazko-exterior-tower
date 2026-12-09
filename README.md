@@ -94,6 +94,16 @@ python -B -m unittest discover -s tests -v
 python tools/agent_context.py --check
 ```
 
+On the Windows research host, the working copy is on Z:. Before running the commands above in a new PowerShell session, set the process temp directory on the same volume. This also places temporary compiler outputs and test fixtures on Z:.
+
+```powershell
+$researchTemp = Join-Path (Get-Location).ProviderPath '.build-temp'
+[System.IO.Directory]::CreateDirectory($researchTemp) | Out-Null
+$env:TEMP = $researchTemp
+$env:TMP = $researchTemp
+$env:TMPDIR = $researchTemp
+```
+
 The Rust path also evaluates the 382-bit matrix witness by subset recurrence and checks the cutoff at all 192 offsets. [Rust source](tools/second_stage.rs)
 
 The Rust path independently computes all 8,190 projector diagonals through degree 12 using bordered Gram determinants. Python obtains the same values by rational orthogonalization. The tensor test uses complex coordinates with exact Gaussian-integer arithmetic. The scripts exit on mismatches. The stronger infinite-dimensional statements are justified by the written proofs. [Exact output](evidence/finite-models.json)
@@ -125,6 +135,12 @@ python src/word_index.py 02 --multiplier 128
 ~~~
 
 To sample the same window at three successive stages of the scaled binary tower, run `python -B tools/check_block_repair.py --window 48 --seed 17`. The three bit strings show which bits each repair changed. Omit the seed for a fresh draw. The default command exhaustively checks the two finite word distributions against signed exterior expansions.
+
+To evaluate a polynomial of your own, save the following as `polynomial.json` and run `python -B examples/evaluate_polynomial.py polynomial.json`. It represents the commutator $XY-YX$. The checker returns raw degree 2 and squared unweighted norm 2. For more variables or larger degrees it represents the required exterior basis vectors by their packet indices. Rational complex coefficients, repeated words and the empty word are supported. [Exact evaluator](examples/evaluate_polynomial.py)
+
+```json
+[{"word":["X","Y"],"real":1},{"word":["Y","X"],"real":-1}]
+```
 
 ## An exact finite example
 

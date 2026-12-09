@@ -1,6 +1,6 @@
 # Whole-tree review index
 
-Nine reviews have file-by-file records. Reviews 0001–0002 and reviews 0008–0009 examined shared revisions in separate reviews. Reviews 0003 and 0005–0009 have multipart inventories. There are 2,991 whole-tree reviews outstanding in the requested three cycles of 1,000.
+Eleven reviews have file-by-file records. Reviews 0001–0002 and reviews 0008–0009 examined shared revisions in separate reviews. Reviews 0003 and 0005–0011 have multipart inventories. There are 2,989 whole-tree reviews outstanding in the requested three cycles of 1,000.
 
 | Review | Reviewed commit | Tracked files | Reports | Principal findings |
 |---|---|---:|---|---|
@@ -13,6 +13,8 @@ Nine reviews have file-by-file records. Reviews 0001–0002 and reviews 0008–0
 | 0007 | `b8b639f11733c69652b8f3dddfa9c1461bfdd1bb` | 117 | [Overview](pass-0007-b8b639f.md) · [Mathematics](0007-mathematics.md) · [Software](0007-software.md) | Corrected an off-square probability formula, protected both figure outputs against interrupted writes, and located stale paper and storage references. |
 | 0008 | `4d0588fefe3c45892a2bf93f752475b23e31bcf4` | 155 | [Overview](pass-0008-4d0588f.md) · [Mathematics](0008-mathematics.md) · [Software](0008-software.md) | Corrected the complex spectral density, negative rounding, certificate acceptance and Windows command status. Rebuilt seven PDFs and checked the archived releases. |
 | 0009 | `4d0588fefe3c45892a2bf93f752475b23e31bcf4` | 155 | [Overview](pass-0009-4d0588f.md) · [Mathematics](0009-mathematics.md) · [Software](0009-software.md) · [Records](0009-records.md) | Found acceptance of contradictory audit revision declarations, checked the original exports and independent collision multiplicities, and independently reproduced the signed-rounding error. |
+| 0010 | `c67d11b32bf306c3fcdfc4057eef5f49bebdcae5` | 177 | [Overview](pass-0010-c67d11b.md) · [Mathematics](0010-mathematics.md) · [Software](0010-software.md) · [Records](0010-records.md) | Fixed exact large path-count output, iterator path loss and invalid model and sampler inputs. Rebuilt ten papers, checked strict division and matrix embeddings, and reconciled historical proof and release bytes. |
+| 0011 | `3fd4434541d4ff0f866f4bace0d5bd2d34a616f3` | 183 | [Overview](pass-0011-3fd4434.md) · [Mathematics](0011-mathematics.md) · [Software](0011-software.md) | Restored a missing hypothesis to the PI abstract, checked the eleven-paper merge and the seven Lean contract hashes, and reproduced incorrect graph witness acceptance and integer-output failures. |
 
 ## Check the inventories offline
 

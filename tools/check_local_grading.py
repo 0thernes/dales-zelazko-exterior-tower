@@ -8,10 +8,17 @@ lengths to have the same degree, so those must also be compared.
 
 import argparse
 import json
+import sys
 from collections import Counter, deque
 from itertools import product
+from pathlib import Path
 
-from check_quiver_growth import components, graph_certificate, validate
+if __package__:
+    from .check_quiver_growth import components, graph_certificate, validate
+else:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from check_quiver_growth import components, graph_certificate, validate
+from src.exact_json import format_record
 
 
 def outgoing(matrix):
@@ -72,6 +79,10 @@ def separating_weights(matrix, edges):
 
 
 def check_weights(edges, weights, depth):
+    if weights.keys() != {a for row in edges for a in row} or any(
+        type(value) is not int or value <= 0 for value in weights.values()
+    ):
+        raise ArithmeticError("expected one positive integer weight for every arrow")
     count = 0
     for start in range(len(edges)):
         frontier = [(start, 0)]
@@ -140,7 +151,11 @@ def main():
     parser.add_argument("--matrix", help="square JSON adjacency matrix of arrow multiplicities")
     args = parser.parse_args()
     if args.matrix is not None:
-        print(json.dumps(check(json.loads(args.matrix)), indent=2))
+        try:
+            report = check(json.loads(args.matrix))
+        except ValueError as exc:
+            parser.error(str(exc))
+        print(format_record(report))
         return
     delayed = [[0, 1, 0, 0, 0], [1, 0, 1, 0, 0], [0, 0, 0, 1, 0],
                [0, 0, 0, 0, 1], [0, 0, 1, 0, 0]]

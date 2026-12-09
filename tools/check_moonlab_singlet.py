@@ -6,7 +6,10 @@ import os
 from contextlib import ExitStack
 from pathlib import Path
 
-from singlet_check import projection
+if __package__:
+    from .singlet_check import projection
+else:
+    from singlet_check import projection
 
 
 class StateHead(ctypes.Structure):

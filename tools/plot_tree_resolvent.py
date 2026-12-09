@@ -8,7 +8,11 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from generated_output import write_generated_bytes
+
+if __package__:
+    from .generated_output import write_generated_bytes
+else:
+    from generated_output import write_generated_bytes
 
 OUTPUT = Path(__file__).resolve().parents[1] / "paper" / "tree-resolvent.png"
 

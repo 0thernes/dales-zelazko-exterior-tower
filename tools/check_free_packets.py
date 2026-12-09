@@ -15,7 +15,10 @@ the homogeneous Hilbert norm squared for orthonormal substitutions.
 
 from itertools import combinations, product
 
-from check_marginals import exterior_level, tensor_coordinates
+if __package__:
+    from .check_marginals import exterior_level, tensor_coordinates
+else:
+    from check_marginals import exterior_level, tensor_coordinates
 
 
 def wedge(left, right, width):

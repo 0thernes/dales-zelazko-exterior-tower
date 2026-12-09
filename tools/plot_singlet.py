@@ -12,11 +12,17 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from generated_output import write_generated_bytes
 from matplotlib.colors import BoundaryNorm, ListedColormap
 from matplotlib.patches import Patch
-from singlet_check import projection
-from verify import orthogonalize, window_rows
+
+if __package__:
+    from .generated_output import write_generated_bytes
+    from .singlet_check import projection
+    from .verify import orthogonalize, window_rows
+else:
+    from generated_output import write_generated_bytes
+    from singlet_check import projection
+    from verify import orthogonalize, window_rows
 
 OUTPUT = Path(__file__).resolve().parents[1] / "paper" / "singlet-projections.png"
 LENGTH = 8

@@ -1,23 +1,33 @@
-"""Encode the flat records emitted by the exact-arithmetic command-line tools."""
+"""Encode computed integer and rational quantities without relaxing input limits."""
 
 import json
 from decimal import Decimal
 
 
-def format_record(record):
-    """Render string keys, text, integers and integer lists as indented JSON.
+def format_rational(value):
+    """Render a rational as exact decimal integers separated by a fraction bar."""
+    numerator = str(Decimal(value.numerator))
+    if value.denominator == 1:
+        return numerator
+    return numerator + "/" + str(Decimal(value.denominator))
 
-    Decimal(int) expands computed integers exactly even beyond Python's
-    configurable int-to-string limit. Input parsing keeps its normal limits.
-    """
-    fields = []
-    for key, value in record.items():
-        if isinstance(value, int) and not isinstance(value, bool):
-            encoded = str(Decimal(value))
-        elif isinstance(value, list) and value:
-            items = ",\n    ".join(str(Decimal(n)) for n in value)
-            encoded = "[\n    " + items + "\n  ]"
-        else:
-            encoded = json.dumps(value)
-        fields.append(f"  {json.dumps(key)}: {encoded}")
-    return "{\n" + ",\n".join(fields) + "\n}"
+
+def format_record(value, indent=0):
+    """Render nested, string-keyed JSON records with exact integer number tokens."""
+    if isinstance(value, int) and not isinstance(value, bool):
+        return str(Decimal(value))
+    next_indent = indent + 2
+    if isinstance(value, dict):
+        opening, closing = "{", "}"
+        items = [json.dumps(key) + ": " + format_record(item, next_indent)
+                 for key, item in value.items()]
+    elif isinstance(value, (tuple, list)):
+        opening, closing = "[", "]"
+        items = [format_record(item, next_indent) for item in value]
+    else:
+        return json.dumps(value)
+    if not items:
+        return opening + closing
+    separator = ",\n" + " " * next_indent
+    return (opening + "\n" + " " * next_indent + separator.join(items)
+            + "\n" + " " * indent + closing)

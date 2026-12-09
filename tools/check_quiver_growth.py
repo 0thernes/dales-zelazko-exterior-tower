@@ -2,10 +2,16 @@
 
 import argparse
 import json
+import sys
 from collections import Counter, deque
 from fractions import Fraction
 from functools import lru_cache
 from itertools import product
+from pathlib import Path
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from src.exact_json import format_rational, format_record
 
 
 def validate(matrix):
@@ -193,17 +199,19 @@ def check(matrix):
     cert = graph_certificate(matrix)
     if "free_loops" in cert:
         a, b = cert["free_loops"]
-        if not inside or len(a) != len(b) or a[0][0] != b[0][0] or a[0] == b[0]:
+        if not inside or not a or len(a) != len(b) or a[0][0] != b[0][0] or a[0] == b[0]:
             raise AssertionError((matrix, cert, q))
         for loop in (a, b):
             for edge, nxt in zip(loop, loop[1:] + loop[:1]):
                 u, v, j = edge
-                if not (0 <= j < matrix[u][v]) or v != nxt[0]:
+                if (any(type(i) is not int for i in edge) or not 0 <= u < len(matrix)
+                        or not 0 <= v < len(matrix)
+                        or not 0 <= j < matrix[u][v] or v != nxt[0]):
                     raise AssertionError(("invalid loop", edge, nxt))
     elif inside or at_one != cert["max_cycles_on_path"]:
         raise AssertionError((matrix, cert, q))
-    return {"certificate": cert, "numerator_ascending": list(map(str, p)),
-            "denominator_ascending": list(map(str, q)), "poles_in_open_unit_interval": inside,
+    return {"certificate": cert, "numerator_ascending": list(map(format_rational, p)),
+            "denominator_ascending": list(map(format_rational, q)), "poles_in_open_unit_interval": inside,
             "pole_order_at_one": at_one, "path_counts": counts}
 
 
@@ -272,4 +280,4 @@ if __name__ == "__main__":
             result = check(json.loads(args.matrix))
         except ValueError as exc:
             parser.error(str(exc))
-        print(json.dumps(result, indent=2))
+        print(format_record(result))

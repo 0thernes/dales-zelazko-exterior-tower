@@ -5,7 +5,10 @@ from fractions import Fraction
 from operator import index
 from pathlib import Path
 
-from verify import window_cycle
+if __package__:
+    from .verify import window_cycle
+else:
+    from verify import window_cycle
 
 ROOT = Path(__file__).resolve().parents[1]
 

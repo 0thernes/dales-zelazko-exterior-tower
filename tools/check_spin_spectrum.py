@@ -2,7 +2,10 @@
 
 from fractions import Fraction as F
 
-from check_marginals import exterior_level, support
+if __package__:
+    from .check_marginals import exterior_level, support
+else:
+    from check_marginals import exterior_level, support
 
 try:
     popcount = int.bit_count

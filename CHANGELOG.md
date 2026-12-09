@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+Added an evaluator for rational complex polynomials, corrected the PI abstract, and recorded the eleventh whole-tree review. Graph certificates now reject negative vertex indices and invalid positive-weight witnesses. The graph CLI writes large computed integer counts exactly. [Evaluator](examples/evaluate_polynomial.py) · [Review](audit/campaign/pass-0011-3fd4434.md)
+
 Proved the affirmative Dales–Żelazko implication for polynomial-identity Banach algebras and constructed finite-degree free polynomial evaluations on the exterior tower. Extended the principal classification to quotients recognized through right approximate identities or C*-algebra structure. [PI paper](paper/pi-maximal-ideals.pdf) · [Quotient criterion](paper/tower.pdf)
 
 ## 0.4.0 — December 9, 2026 (UTC)
