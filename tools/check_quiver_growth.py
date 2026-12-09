@@ -2,10 +2,17 @@
 
 import argparse
 import json
+import sys
 from collections import Counter, deque
 from fractions import Fraction
 from functools import lru_cache
 from itertools import product
+from pathlib import Path
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from src.exact_json import format_record, integer_text
 
 
 def validate(matrix):
@@ -185,6 +192,13 @@ def poles(denominator):
     return order, interior
 
 
+def coefficient_text(value):
+    numerator = integer_text(value.numerator)
+    if value.denominator == 1:
+        return numerator
+    return numerator + "/" + integer_text(value.denominator)
+
+
 def check(matrix):
     matrix = validate(matrix)
     counts = path_counts(matrix, 2 * len(matrix) + 3)
@@ -202,8 +216,8 @@ def check(matrix):
                     raise AssertionError(("invalid loop", edge, nxt))
     elif inside or at_one != cert["max_cycles_on_path"]:
         raise AssertionError((matrix, cert, q))
-    return {"certificate": cert, "numerator_ascending": list(map(str, p)),
-            "denominator_ascending": list(map(str, q)), "poles_in_open_unit_interval": inside,
+    return {"certificate": cert, "numerator_ascending": list(map(coefficient_text, p)),
+            "denominator_ascending": list(map(coefficient_text, q)), "poles_in_open_unit_interval": inside,
             "pole_order_at_one": at_one, "path_counts": counts}
 
 
@@ -272,4 +286,4 @@ if __name__ == "__main__":
             result = check(json.loads(args.matrix))
         except ValueError as exc:
             parser.error(str(exc))
-        print(json.dumps(result, indent=2))
+        print(format_record(result))

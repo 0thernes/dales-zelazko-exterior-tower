@@ -38,5 +38,7 @@ The helper compiled PhaseBound, FiniteDivision, AffineEndpoint, and WedgePlateau
 fresh temporary directory before checking CompanionContracts.lean with warnings fatal.
 Replay script SHA-256: 2c7247a5bc09732c364037a46f2c8994b4373631699b71d5c374373f131f199a
 Literal contracts SHA-256: ec74e2fd27f0a248f73a298c7cfede0570efca7ba51da407906da57d5781f15d
+The value above describes the CRLF working copy used in the historical replay.
+The same six-contract source with Git LF bytes at v0.4.0 has SHA-256 a1700c052d5f88ec4f3fcca84f8748c37fa309c197a2d306deb037ea2d011a69.
 Final stdout: Six public theorem types and their exact axiom reports passed.
 Exit code: 0

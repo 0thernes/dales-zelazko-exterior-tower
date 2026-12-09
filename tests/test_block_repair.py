@@ -20,9 +20,13 @@ class BlockRepair(unittest.TestCase):
         self.assertEqual(sum(a != b for a, b in zip(proposed, repaired)), 3)
 
     def test_boundaries(self):
-        for proposed, alphabet in [((), 1), ((0, 1), 1), ((-1,), 2), ((2,), 2)]:
+        for proposed, alphabet in [((), 1), ((0, 1), 1), ((-1,), 2), ((2,), 2),
+                                   ((0.5, 0.5), 3), ((False,), 2), ((0,), 2.5)]:
             with self.subTest(proposed=proposed, alphabet=alphabet), self.assertRaises(ValueError):
                 repair_labels(proposed, alphabet, self.fail)
+        for rank in (-1, 2, 0.5, False):
+            with self.subTest(rank=rank), self.assertRaises(ValueError):
+                repair_labels((0, 0), 3, lambda size, rank=rank: rank)
         self.assertEqual(repair_labels((2, 1, 0), 3, self.fail), (2, 1, 0))
         with self.assertRaises(ValueError):
             sample_tower_window(0, random.Random(0))

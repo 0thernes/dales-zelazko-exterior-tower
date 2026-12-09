@@ -1,23 +1,33 @@
-"""Encode the flat records emitted by the exact-arithmetic command-line tools."""
+"""Encode computed integers in JSON without changing the input digit limit."""
 
 import json
 from decimal import Decimal
 
 
-def format_record(record):
-    """Render string keys, text, integers and integer lists as indented JSON.
+def integer_text(value):
+    """Decimal construction from a Python integer is exact at every precision."""
+    return str(Decimal(value))
 
-    Decimal(int) expands computed integers exactly even beyond Python's
-    configurable int-to-string limit. Input parsing keeps its normal limits.
-    """
-    fields = []
-    for key, value in record.items():
-        if isinstance(value, int) and not isinstance(value, bool):
-            encoded = str(Decimal(value))
-        elif isinstance(value, list) and value:
-            items = ",\n    ".join(str(Decimal(n)) for n in value)
-            encoded = "[\n    " + items + "\n  ]"
-        else:
-            encoded = json.dumps(value)
-        fields.append(f"  {json.dumps(key)}: {encoded}")
-    return "{\n" + ",\n".join(fields) + "\n}"
+
+def _encode(value, depth):
+    if isinstance(value, int) and not isinstance(value, bool):
+        return integer_text(value)
+    if isinstance(value, dict):
+        opening, closing = "{", "}"
+        entries = (json.dumps(key) + ": " + _encode(item, depth + 1)
+                   for key, item in value.items())
+    elif isinstance(value, (tuple, list)):
+        opening, closing = "[", "]"
+        entries = (_encode(item, depth + 1) for item in value)
+    else:
+        return json.dumps(value)
+    if not value:
+        return opening + closing
+    padding = "  " * depth
+    separator = "\n" + padding + "  "
+    return opening + separator + ("," + separator).join(entries) + "\n" + padding + closing
+
+
+def format_record(record):
+    """Return indented JSON for a record with string keys and exact integer values."""
+    return _encode(record, 0)
