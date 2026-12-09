@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := verify
-.PHONY: verify lint paper tower-paper generator-paper lamplighter-paper affine-paper spin-paper collisions-paper log-moments-paper
+.PHONY: verify lint paper tower-paper generator-paper lamplighter-paper affine-paper spin-paper collisions-paper log-moments-paper quiver-papers
 
 lint:
 	ruff check --target-version py39 src tests tools examples
@@ -19,13 +19,17 @@ verify:
 	python -B tools/check_affine_collisions.py
 	python -B tools/check_jensen_limit.py
 	python -B tools/check_poisson_tail.py
+	python -B tools/check_quiver_growth.py
+	python -B tools/check_quiver_realization.py
+	python -B tools/check_quiver_identities.py
+	python -B tools/check_local_grading.py
 	python -B tools/check_principal_ideals.py
 	python -B tools/check_matrix_pencil.py
 	python -B tools/check_second_stage.py
 	python -B tools/check_five_dimensional.py
 	python -B examples/word_powers.py
 
-paper: tower-paper generator-paper lamplighter-paper affine-paper spin-paper collisions-paper log-moments-paper
+paper: tower-paper generator-paper lamplighter-paper affine-paper spin-paper collisions-paper log-moments-paper quiver-papers
 
 tower-paper: export SOURCE_DATE_EPOCH = 1796688000
 tower-paper:
@@ -54,3 +58,9 @@ collisions-paper:
 log-moments-paper: export SOURCE_DATE_EPOCH = 1796716800
 log-moments-paper:
 	tectonic -X compile paper/affine-log-moments.tex
+
+quiver-papers: export SOURCE_DATE_EPOCH = 1796716800
+quiver-papers:
+	tectonic -X compile paper/quiver-dichotomy.tex
+	tectonic -X compile paper/infinite-quiver-identities.tex
+	tectonic -X compile paper/locally-graded-quivers.tex

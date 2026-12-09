@@ -75,6 +75,22 @@ class CampaignInventory(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "declared revision"):
             campaign.validate(self.root)
 
+    def test_conflicting_revision_declarations(self):
+        original = self.part.read_text(encoding="utf-8")
+        code = f"Revision reviewed: `{REV}`"
+        tree = f"[Tree]({campaign.REPO_URL}/tree/{REV}/)"
+        for first, second in ((code, tree), (tree, code), (tree, tree), (code, code)):
+            with self.subTest(first=first, second=second):
+                self.part.write_text(original, encoding="utf-8")
+                self.change(self.part, code, first + ". " + second.replace(REV, OTHER))
+                with self.assertRaisesRegex(ValueError, "declared revision"):
+                    campaign.validate(self.root)
+
+    def test_agreeing_revision_declarations(self):
+        code = f"Revision reviewed: `{REV}`"
+        self.change(self.part, code, f"{code}. [Tree]({campaign.REPO_URL}/tree/{REV})")
+        self.assertEqual(len(campaign.validate(self.root)), 1)
+
     def test_omitted_split_report(self):
         self.change(self.index, f" · [Math]({self.part.name})", "")
         with self.assertRaisesRegex(ValueError, "list each published review report"):

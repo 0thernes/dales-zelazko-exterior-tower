@@ -16,11 +16,27 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "tools"))
 
 from check_affine_endpoint import haar_square
+from check_jensen_limit import decimal_endpoint
 
 import decimal_output
 
 
 class AuditRegressions(unittest.TestCase):
+    def test_signed_rational_outward_rounding(self):
+        for q in range(1, 13):
+            for p in range(-25, 26):
+                value = Fraction(p, q)
+                for places in (0, 1, 2):
+                    lower = Fraction(decimal_endpoint(value, places, upward=False))
+                    upper = Fraction(decimal_endpoint(value, places, upward=True))
+                    self.assertLessEqual(lower, value)
+                    self.assertLessEqual(value, upper)
+                    self.assertLessEqual(upper - lower, Fraction(1, 10**places))
+        self.assertEqual(decimal_endpoint(Fraction(-1, 3), 2, upward=False), "-0.34")
+        self.assertEqual(decimal_endpoint(Fraction(-1, 3), 2, upward=True), "-0.33")
+        with self.assertRaises(ValueError):
+            decimal_endpoint(Fraction(1, 2), -1, upward=False)
+
     def test_haar_square_combines_signed_frequencies_before_squaring(self):
         frequencies = [3, -3, 0]
         # The Fourier inputs have interleaved real (cosine) and imaginary (sine) parts.

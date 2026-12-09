@@ -28,6 +28,12 @@ The positive result extends on paper to every algebra with finite-dimensional se
 
 The submitted counterexample also passed **nanoda**, a separately implemented Rust kernel. It checked all 54,927 declarations in the exported proof dependency closure. Replacing the final theorem’s proof with an invalid reference made the same checker reject it. [Independent replay and reproduction](audit/nanoda.md) · [Recorded verdicts](evidence/nanoda-replay.txt)
 
+**Which radical quivers force finite dimension?** For a fixed finite-dimensional semisimple quotient, every algebra with the prescribed quiver and finitely generated maximal left ideals is finite dimensional exactly when no two simple directed cycles share a vertex. The converse constructs the prescribed arrow multiplicities from the submitted local counterexample. [Classification and proof](paper/quiver-dichotomy.pdf) · [Finite algebra controls](tools/check_quiver_realization.py)
+
+**A directed ray answers an open question about path algebras.** The ray's Leavitt path algebra has Gelfand–Kirillov dimension zero, while its ordinary path algebra contains upper triangular matrices of every size and satisfies no polynomial identity. Over characteristic zero the companion paper also determines the minimum identity degree for every ordinary path algebra that has one. [Proof and attribution](paper/infinite-quiver-identities.pdf) · [Published Question 6.9](https://arxiv.org/html/2508.00662v3#S6)
+
+**Which path algebras admit a local A-grading?** For finite quivers the freedom to weight arrows gives an exact linear-growth criterion. With ordinary path length fixed, two routes of the same length between the same endpoints are an obstruction even if the homogeneous basis can change. [Question 5.9 and both proofs](paper/locally-graded-quivers.pdf) · [Return a colliding pair of walks](tools/check_local_grading.py) · [Verification of all three manuscripts](audit/quiver-verification.md)
+
 ## Index
 
 | Question | Where to look |

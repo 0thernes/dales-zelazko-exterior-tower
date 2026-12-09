@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 message: "Cite this research note for the analysis of the exterior tower. Cite the original submission separately for the Dales–Żelazko counterexample."
-title: "The joint spectral radius of an exterior tower"
+title: "Dales–Żelazko and the exterior tower"
 authors:
   - name: "0thernes"
-version: "0.3.0"
-date-released: "2026-12-08"
+version: "0.4.0"
+date-released: "2026-12-09"
 repository-code: "https://github.com/0thernes/dales-zelazko-exterior-tower"
 type: software
 license:
