@@ -1,0 +1,44 @@
+Just-infinite quotient selection and integrated companion Lean replay
+
+Scope: ExteriorTower.exists_maximal_infinite_codim selects an ideal maximal among
+the two-sided ideals of infinite algebraic codimension containing a given ideal.
+It assumes that every two-sided ideal of finite codimension is finitely generated
+as a left ideal. The closure argument and the PI and Banach-algebra theorems are
+proved or cited in the paper.
+
+Native Windows x64, Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Lean compiler Git commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc
+Mathlib Git commit 56a005855ea17e0b0958f73ec801ae140b0a1679
+Python 3.12.10
+Started UTC 2026-12-09T00:24:27+00:00
+Finished UTC 2026-12-09T00:26:03+00:00
+
+Working directory: the repository root on Z:.
+Command: python -B tools/replay_companion_contracts.py
+Dependency objects came from the pinned Mathlib checkout and its Lake packages.
+LEAN_PATH supplied each package build/lib/lean directory. TEMP, TMP and TMPDIR
+pointed to a fresh Z: directory throughout the run. The runner prepended its own
+fresh output directory to LEAN_PATH and compiled the five source modules with
+-j1 -DwarningAsError=true before elaborating the separate literal contracts.
+
+SHA-256 of compiler inputs and runner, unchanged over the replay
+  072787d75e436a7a815ff3688451961d77a2fa04d446882ca8c264d6d03b1477  lean/PhaseBound.lean
+  f685dc9e663068f0266c641480fa6b79fc239939685634844561c6e6d529dcf6  lean/FiniteDivision.lean
+  e3d893d83824bffe0dbd0283dda9f62906b671739cb75d1c520f697a568e91a7  lean/AffineEndpoint.lean
+  02d0789bcb6942f07739c742a761c4e0c4c8aa87807e73c3f7a02c1d056852b7  lean/WedgePlateau.lean
+  35114ee5d3c78faed6cd1f3ef8d8f99ba30db8554af3a0111d0f5868e56170e9  lean/JustInfinite.lean
+  491354e949d5168542f60b54a47b90a3517c6b731362a01674d6dc3b912ddd28  lean/CompanionContracts.lean
+  d2625d714a9a0d4f86689969dcb78c6f74f4132951a4da1bf0a3ace4a7b035d2  tools/replay_companion_contracts.py
+
+Each literal type checked, and each #guard_msgs axiom report matched exactly
+  [propext, Classical.choice, Quot.sound]
+  ExteriorTower.finite_phase_bound
+  ExteriorTower.finite_phase_polynomial_bound
+  ExteriorTower.principal_radical_iff_truncated_polynomial
+  ExteriorTower.finrank_eq_truncation_exponent
+  ExteriorTower.Affine.endpoint_from_root_limit
+  ExteriorTower.exists_stable_normalizedSpan
+  ExteriorTower.exists_maximal_infinite_codim
+
+Final stdout: Seven public theorem types and their exact axiom reports passed.
+Exit code: 0

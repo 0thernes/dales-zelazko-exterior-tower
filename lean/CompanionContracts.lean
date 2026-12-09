@@ -2,8 +2,9 @@ import PhaseBound
 import FiniteDivision
 import AffineEndpoint
 import WedgePlateau
+import JustInfinite
 
-/-! Literal public types and transitive axiom contracts for six companion results.
+/-! Literal public types and transitive axiom contracts for seven companion results.
 Run on freshly compiled source modules with tools/replay_companion_contracts.py. -/
 
 open Filter Polynomial
@@ -78,3 +79,14 @@ example : ∀ {K : Type u} {A : Type v} [Field K] [Ring A] [Algebra K A]
 /-- info: 'ExteriorTower.exists_stable_normalizedSpan' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms ExteriorTower.exists_stable_normalizedSpan
+
+example : ∀ {k : Type u} {R : Type v} [Field k] [Ring R] [Algebra k R],
+    (∀ I : Ideal R, I.IsTwoSided → Module.Finite k (R ⧸ I.restrictScalars k) → I.FG) →
+    ∀ I : Ideal R, I.IsTwoSided → ¬ Module.Finite k (R ⧸ I.restrictScalars k) →
+    ∃ Q : Ideal R, I ≤ Q ∧ Q.IsTwoSided ∧ ¬ Module.Finite k (R ⧸ Q.restrictScalars k) ∧
+      ∀ J : Ideal R, Q < J → J.IsTwoSided → Module.Finite k (R ⧸ J.restrictScalars k) :=
+  @_root_.ExteriorTower.exists_maximal_infinite_codim
+
+/-- info: 'ExteriorTower.exists_maximal_infinite_codim' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms _root_.ExteriorTower.exists_maximal_infinite_codim

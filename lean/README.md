@@ -14,6 +14,10 @@ The affine endpoint file proves a conditional implication used in the affine end
 
 The normalized-span proof treats a subspace $V$ of a nontrivial finite-dimensional algebra and an invertible $x\in V$. It shows that $V^n x^{-n}$ becomes constant from some $n<\dim A$ onward. It proves a step in Theorem 6.2. The identification of that stationary subspace with the full generic division algebra, specialization and the tower's sharp index have written proofs. [Lean source](WedgePlateau.lean) · [Compiler receipt](../evidence/wedge-plateau-lean.txt) · [Application](../research/generic-wedge-generation.md)
 
+## The reduction to a just-infinite quotient
+
+For a possibly noncommutative algebra over a field, the new formal result extends any two-sided ideal of infinite algebraic codimension to one maximal with that property, assuming all finite-codimension two-sided ideals are finitely generated as left ideals. The Lean proof verifies that the supremum of a chain of candidates remains two-sided and uses compactness of finitely generated submodules to establish its infinite codimension. Closedness, the Banach quotient argument and the PI structure theorems are proved or cited in the paper. [Lean source](JustInfinite.lean) · [PI paper](../paper/pi-maximal-ideals.pdf)
+
 Run these commands in this directory with Elan and Git available. Lake resolves the commit pinned in [lakefile.toml](lakefile.toml). The Mathlib cache command supplies the prerequisite compiled libraries.
 
 ```sh
@@ -21,6 +25,6 @@ lake exe cache get
 lake env python ../tools/replay_companion_contracts.py
 ```
 
-The [contract replay](../tools/replay_companion_contracts.py) checks the compiler commit and recompiles the four modules into a fresh temporary directory. The [literal contracts](CompanionContracts.lean) check both finite-phase bounds, the principal-radical classification, its dimension formula, the affine endpoint implication and stabilization of the normalized exact-length spans at their root-qualified public names. For each, Lean checks the stated type and the exact transitive axiom report. The contract also unfolds the phase polynomial to its binomial sum. This replay uses the dependency objects supplied by the Mathlib cache.
+The [contract replay](../tools/replay_companion_contracts.py) checks the compiler commit and recompiles the five modules into a fresh temporary directory. The [literal contracts](CompanionContracts.lean) check both finite-phase bounds, the principal-radical classification, its dimension formula, the affine endpoint implication, stabilization of the normalized exact-length spans, and the maximal infinite-codimension ideal theorem at their root-qualified public names. For each, Lean checks the stated type and the exact transitive axiom report. The contract also unfolds the phase polynomial to its binomial sum. This replay uses the dependency objects supplied by the Mathlib cache.
 
 The recorded local run used the Windows Lean 4.35.0 release and an existing Mathlib dependency cache at the pinned revision. It elaborated the proof file from source with warnings treated as errors. The package revision hashes matched the existing Mathlib project's lockfile. The Batteries checkout reported a file-type change to `docs/README.md`. The run reused dependency oleans and did not independently rebuild the Lean compiler or Mathlib. The replay instructions above provision a separate checkout. [Local compiler output, source digest and axiom audit](../evidence/phase-lean.txt)

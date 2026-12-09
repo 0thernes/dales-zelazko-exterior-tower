@@ -1,6 +1,6 @@
 name = "ExteriorTowerPhase"
 version = "0.3.0"
-defaultTargets = ["PhaseBound", "FiniteDivision", "AffineEndpoint", "WedgePlateau"]
+defaultTargets = ["PhaseBound", "FiniteDivision", "AffineEndpoint", "WedgePlateau", "JustInfinite"]
 
 [[require]]
 name = "mathlib"
@@ -18,3 +18,6 @@ name = "AffineEndpoint"
 
 [[lean_lib]]
 name = "WedgePlateau"
+
+[[lean_lib]]
+name = "JustInfinite"

@@ -29,11 +29,11 @@ jobs:
           build: "false"
           use-mathlib-cache: "false"
           use-github-cache: "false"
-      - name: Compile the four proof files and check six public contracts
+      - name: Compile the five proof files and check seven public contracts
         working-directory: lean
         shell: bash
         run: |
-          mapfile -t imports < <(awk '/^import Mathlib\./ {print $2}' PhaseBound.lean FiniteDivision.lean AffineEndpoint.lean WedgePlateau.lean | sort -u)
+          mapfile -t imports < <(awk '/^import Mathlib\./ {print $2}' PhaseBound.lean FiniteDivision.lean AffineEndpoint.lean WedgePlateau.lean JustInfinite.lean | sort -u)
           lake exe cache get "${imports[@]}"
           lake env python ../tools/replay_companion_contracts.py
   verify:
@@ -71,6 +71,8 @@ jobs:
         run: python -B tools/check_marginals.py
       - name: Check spin correlations and block phases
         run: python -B tools/check_spin_spectrum.py
+      - name: Check free polynomial evaluations on the signed packet tensors
+        run: python -B tools/check_free_packets.py
       - name: Verify minimum-edit packet coupling and exact exterior word laws
         run: python -B tools/check_block_repair.py
       - name: Check affine collisions and Gram determinant moments

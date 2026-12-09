@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := verify
-.PHONY: verify lint paper tower-paper generator-paper lamplighter-paper affine-paper spin-paper collisions-paper log-moments-paper
+.PHONY: verify lint paper tower-paper generator-paper lamplighter-paper affine-paper spin-paper collisions-paper log-moments-paper pi-paper
 
 lint:
 	ruff check --target-version py39 src tests tools examples
@@ -16,6 +16,7 @@ verify:
 	python -B tools/check_marginals.py
 	python -B tools/check_spin_spectrum.py
 	python -B tools/check_block_repair.py
+	python -B tools/check_free_packets.py
 	python -B tools/check_affine_collisions.py
 	python -B tools/check_jensen_limit.py
 	python -B tools/check_poisson_tail.py
@@ -25,7 +26,7 @@ verify:
 	python -B tools/check_five_dimensional.py
 	python -B examples/word_powers.py
 
-paper: tower-paper generator-paper lamplighter-paper affine-paper spin-paper collisions-paper log-moments-paper
+paper: tower-paper generator-paper lamplighter-paper affine-paper spin-paper collisions-paper log-moments-paper pi-paper
 
 tower-paper: export SOURCE_DATE_EPOCH = 1796688000
 tower-paper:
@@ -54,3 +55,7 @@ collisions-paper:
 log-moments-paper: export SOURCE_DATE_EPOCH = 1796716800
 log-moments-paper:
 	tectonic -X compile paper/affine-log-moments.tex
+
+pi-paper: export SOURCE_DATE_EPOCH = 1796716800
+pi-paper:
+	tectonic -X compile paper/pi-maximal-ideals.tex

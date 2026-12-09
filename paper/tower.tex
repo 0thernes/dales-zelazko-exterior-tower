@@ -444,6 +444,70 @@ also gives principality of every left ideal from the maximal ones
 development verifies both directions and the equality of $m_1$ with
 the complex dimension. The matrix-block theorem above has a paper proof.
 
+\subsection{Recognizing finite-dimensional quotients from their maximal ideals}
+\begin{lemma}\label{rightapprox}
+Let $B$ be a unital Banach algebra and let $L=\sum_{i=1}^d Bx_i$ be
+a closed, algebraically finitely generated left ideal. Then $L$ has a
+right approximate identity if and only if $L=Bp$ for some idempotent
+$p\in L$. For $L=Bx$ the condition is equivalent to
+$x\in\overline{xBx}$.
+\end{lemma}
+\begin{proof}
+A right approximate identity is a net $(e_\alpha)$ in $L$ for which
+$m e_\alpha\to m$ in norm for every $m\in L$. The open mapping theorem
+applied to $(b_i)\mapsto\sum_i b_i x_i$ gives $C>0$ such that each
+$m\in L$ admits coefficients with $\sum_i\|b_i\|\le C\|m\|$.
+Choose $e\in L$ with $C\max_i\|x_i-x_i e\|<1$. On $L$, right
+multiplication $R_e$ then satisfies $\|I-R_e\|<1$ and is invertible.
+Set $p=R_e^{-1}(e)$. For $m\in L$, the element $mp$ belongs to $L$ and
+$(mp)e=me$. Injectivity gives $mp=m$. Taking $m=p$ shows $p^2=p$,
+and $L=Bp$. Conversely, $p$ is a right identity on $Bp$.
+In the principal case, the approximation of $x$ amounts to choosing
+$e=bx$ with $xbx$ arbitrarily close to $x$. The same estimate then
+gives $p$. This argument requires no bound on the net.
+\end{proof}
+
+\begin{corollary}\label{quotientcriterion}
+Let $A$ be a nonzero unital complex Banach algebra and write
+$B=A/\operatorname{rad} A$. Suppose that each maximal left ideal of
+$B$ has a right approximate identity. If every maximal left ideal of
+$A$ is algebraically finitely generated, then $B$ is finite dimensional.
+If every maximal left ideal of $A$ is algebraically principal, then
+$A$ is a finite product of matrix algebras over rings $\C[t]/(t^m)$ as in
+Theorem~\ref{semilocal}. Both conclusions also hold when $B$ is
+isomorphic as a complex algebra to a $C^*$-algebra.
+\end{corollary}
+\begin{proof}
+For the quotient map $q:A\to B$ and a maximal left ideal $L$ of $B$,
+$q^{-1}(L)$ is maximal. The images of its generators generate $L$.
+A maximal proper left ideal is closed, since a dense left ideal meets
+the open set of units. Lemma~\ref{rightapprox} thus makes every $L$ a
+direct summand of the left regular $B$-module. Indeed, for $L=Bp$ the
+complement is $B(1-p)$.
+
+We recall the socle argument in the remark after
+\cite[Corollary 2.3]{bk}, with left and right exchanged. If the sum of
+the minimal left ideals were proper, it would lie in a maximal left
+ideal. A complementary summand to that maximal ideal is simple and
+would belong to the same sum, a contradiction. The socle therefore
+contains $1$ and $B$ is a finite sum of minimal left ideals.
+Wedderburn--Artin expresses $B$ as a finite product of full matrix
+algebras over division rings. Each division ring is a corner $pBp$,
+closed as the range of $b\mapsto pbp$, so Gelfand--Mazur identifies
+it with $\C$. This gives the first conclusion, and
+Theorem~\ref{semilocal} gives the second.
+
+For the $C^*$ case apply Blecher--Kania \cite[Corollary 2.3]{bk}
+to the image of $B$ under the isomorphism. The involution exchanges
+left and right maximal ideals and preserves finite generation with
+the side reversed. The finite-dimensionality implication for a
+$C^*$-algebra itself was already stated by Dales and \.Zelazko
+\cite[p.~177]{dz}. Here it is applied to the radical quotient.
+\end{proof}
+The submitted algebra $A_g$ realizes the first conclusion with
+$B=\C$ and infinite-dimensional $A_g$. Its radical requires two
+left generators.
+
 \section{Verification and attribution}
 The exterior tower, harmonic weight and original disproof are due to
 faddat and collaborators \cite{sub}. This note gives a norm calculation
@@ -474,6 +538,10 @@ checks separately from the mathematical and numerical arguments.
 Generators of maximal left ideals in Banach algebras.
 \emph{Studia Math.} 212 (2012), 173--193.
 \href{https://doi.org/10.4064/sm212-2-5}{doi:10.4064/sm212-2-5}.
+\bibitem{bk} D.\ P.\ Blecher and T.\ Kania.
+Finite generation in $C^*$-algebras and Hilbert $C^*$-modules.
+\emph{Studia Math.} 224 (2014), 143--151.
+\href{https://doi.org/10.4064/sm224-2-3}{doi:10.4064/sm224-2-3}.
 \bibitem{sub} faddat, OpenAI Astra, Gemini 4 Neon and Hydrogen
 collaborators. \emph{A Counterexample to the Dales--Żelazko Conjecture}.
 Supplied manuscript, 8 December 2026.

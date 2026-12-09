@@ -1,0 +1,136 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Maximal left ideals in Banach algebras satisfying a polynomial identity},pdfauthor={0thernes research workspace},pdfsubject={Polynomial identities, algebraic generation and just-infinite Banach quotients}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Jac}{\operatorname{Jac}}
+\title{Maximal left ideals in Banach algebras satisfying a polynomial identity}
+\author{0thernes research workspace\\\small AI-assisted working paper}
+\date{December 8, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A complex unital Banach algebra satisfying a polynomial identity is finite-dimensional if each maximal left ideal is algebraically finitely generated. The reduction produces, from any infinite-dimensional algebra with the generation hypothesis, a Banach quotient in which every nonzero two-sided ideal is closed and has finite codimension. This quotient is prime and its center consists of scalars. We deduce the polynomial-identity case in two ways, using central localization and a one-sided Noetherian criterion. For algebras whose simple modules have uniformly bounded finite dimension, the semisimple quotient is finite-dimensional. With principal maximal left ideals one obtains the finite-dimensional classification. Applied to the submitted exterior tower, the reduction gives a prime local quotient detected by finite-dimensional quotients of increasing radical nilpotence index. We also construct a nonzero evaluation of each nonzero free polynomial directly on the original tower and compute its norm. A bounded-length word connector proves that the original completed tower is prime.
+\end{abstract}
+\tableofcontents
+
+\section{The finite-dimensionality theorem}
+All algebras are associative complex unital Banach algebras unless the underlying ring is specified. A left ideal is algebraically finitely generated if it equals $\sum_{i=1}^m A x_i$. A polynomial identity (PI) is a nonzero element of the free associative polynomial algebra over $\C$ that vanishes under every substitution. Dimensions and codimensions are over $\C$.
+
+\begin{theorem}\label{th:pi}
+If $A$ satisfies a polynomial identity and each maximal left ideal of $A$ is algebraically finitely generated, then $\dim A<\infty$.
+\end{theorem}
+
+The commutative case follows from Ferreira--Tomassini and from Dales--\.Zelazko \cite[Theorem 3.1]{dz}. The exterior-tower construction \cite{tower} supplies an infinite-dimensional algebra with a two-generated unique maximal left ideal. The hypothesis in Theorem~\ref{th:pi} concerns identities of the whole algebra, in arbitrarily many specified noncommuting variables. No presentation of the algebra by a finite list of generators is required.
+
+\section{Reduction to a just-infinite quotient}
+Two results used below are Dales--\.Zelazko \cite[Lemma 2.9]{dz} and Sinclair--Tullo \cite{st}, as stated in \cite[Theorem 1.3]{dz}. First, if a two-sided ideal has finite codimension and each maximal left ideal containing it is finitely generated on the left, then the ideal itself is finitely generated on the left. This assertion is algebraic. Second, whenever the closure of a left ideal of a Banach algebra is algebraically finitely generated on the left, the original left ideal is closed.
+
+For the latter implication, write $\overline I=\sum A a_i$. The open mapping theorem for $A^m\to\overline I$ permits simultaneous approximations $b_i\in I$ such that $a_i-b_i=\sum_j u_{ij}a_j$ with the matrix $(u_{ij})$ of row-sum norm less than one. Inverting $1-(u_{ij})$ expresses each $a_i$ in $I$. This step applies to a dense ideal even when its algebraic codimension is finite.
+
+\begin{lemma}\label{lem:ji}
+Suppose $A$ is infinite-dimensional and all its maximal left ideals are algebraically finitely generated. There exists a closed two-sided ideal $Q$ such that $R=A/Q$ is infinite-dimensional and every nonzero two-sided ideal of $R$ is closed, has finite codimension and is finitely generated as a left ideal. Moreover $R$ is prime and $Z(R)=\C1$.
+\end{lemma}
+\begin{proof}
+Order the two-sided ideals of infinite algebraic codimension by inclusion. Zero belongs to this set. If the union of a nonempty chain had finite codimension, the finite-codimension result would give it finitely many left generators. All those generators would lie in one member, so the union would equal that member. This contradiction supplies the upper bound needed for Zorn's lemma. Choose a maximal $Q$ in this order. If its closure strictly contained $Q$, the closure would have finite codimension, thus would be finitely generated on the left. The closure result would give $\overline Q=Q$. Hence the quotient $R$ is a Banach algebra.
+
+The preimage of a nonzero two-sided ideal $I$ of $R$ strictly contains $Q$, so has finite codimension and finite left generators. Their images generate $I$. Its closure is again nonzero and has these same two properties, implying that $I$ is closed. Maximal left ideals of $R$ also inherit finite generation by taking preimages and projecting generators.
+
+To prove primeness, suppose $I,J$ are nonzero two-sided ideals with $IJ=0$. A finite left generating set of $J$ exhibits $J$ as a quotient of $(R/I)^m$ for some finite $m$. This makes $J$ finite-dimensional, whereas finite codimension in the infinite-dimensional $R$ makes $J$ infinite-dimensional.
+
+For $z\in Z(R)$ consider the bounded left multiplication operator $L_z$ on $R$. If $z$ were nonscalar then $z-\lambda1$ would be a nonzero central element for every $\lambda\in\C$. In a prime ring such an element is regular: if $(z-\lambda1)b=0$, centrality makes the product of the ideals generated by $z-\lambda1$ and by $b$ zero. Thus $L_z-\lambda$ is injective, with range the nonzero closed two-sided ideal $(z-\lambda1)R$. By the bounded inverse theorem on its range it is bounded below. This fails at a boundary point $\lambda$ of the nonempty compact spectrum of $L_z$. Indeed approach $\lambda$ by resolvent points $\lambda_n$. The resolvent norms there are at least $1/\operatorname{dist}(\lambda_n,\sigma(L_z))$ by the Neumann series, so there are unit vectors $v_n$ with $(L_z-\lambda_n)v_n\to0$. Then $(L_z-\lambda)v_n\to0$ as well. This proves $Z(R)=\C1$.
+\end{proof}
+
+The condition on all two-sided ideals in this quotient is the algebraic meaning of \emph{just infinite}. Primeness of just-infinite algebras was established by Farina and Pendergrass \cite{fp}. Bell, Farina and Pendergrass-Rice identify the center of nonsimple non-PI just-infinite algebras over an algebraically closed field \cite[Proposition 2.3]{bfp}. The Banach-space argument above gives the scalar-center conclusion before deciding whether a polynomial identity exists.
+
+\section{Polynomial identities and the center}
+\begin{proof}[First proof of Theorem~\ref{th:pi}]
+Assume $A$ infinite-dimensional and take $R$ from Lemma~\ref{lem:ji}. Every substitution in $R$ lifts to one in $A$, so $R$ has the same specified identity. The central-localization form of Posner's theorem says that for a prime PI algebra $R$ with center $Z$, localization at the nonzero elements of $Z$ gives a finite-dimensional central simple algebra over $\operatorname{Frac}(Z)$ \cite{posner,bresar}. Here $Z=\C1$ already is a field. The localization is $R$ itself and is finite-dimensional over $\C$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof by left ideals]
+Keep the just-infinite Banach quotient $R$. Every prime two-sided ideal is finitely generated as a left ideal: zero has an empty generating set, and Lemma~\ref{lem:ji} handles all nonzero ideals. The Michler--Small criterion for PI rings, stated for right ideals in \cite[Theorem 8.6]{reyes}, implies that $R$ is left Noetherian by passing to the opposite ring. Two-sided prime ideals survive passage to the opposite ring, and left generators become right generators.
+
+Equivalently, one may use the criterion in its fully bounded form stated immediately before that theorem. Each prime factor of a complex PI algebra has finite-dimensional simple central localization by Posner's theorem. An essential left ideal in such a factor localizes to an essential left ideal of the simple Artinian localization, hence to the whole localization. Indeed a nonzero left ideal there contains a nonzero element of the original ring after clearing a central denominator, and its intersection with an essential left ideal remains nonzero. Clearing denominators in a representation of $1$ now puts a nonzero central element in the essential ideal. This verifies full left boundedness directly for polynomial identities with complex coefficients. The criterion again yields left Noetherianity. Thus all closed left ideals of $R$ are algebraically finitely generated. The Sinclair--Tullo finite-dimensionality theorem \cite{st} contradicts $\dim R=\infty$.
+\end{proof}
+
+\begin{corollary}\label{cor:unconditional}
+Every algebraically just-infinite unital complex Banach algebra fails every nonzero polynomial identity, even without a generation hypothesis on its maximal left ideals.
+\end{corollary}
+\begin{proof}
+By the PI just-infinite structure theorem of Farina and Pendergrass \cite{fp}, also recorded in \cite[Sections 2 and 5]{bfp}, a PI just-infinite algebra is module-finite over its center $Z$, and $Z$ itself is just infinite. For any nonzero ideal $I$ of $Z$ choose $0\ne z\in I$. Since $zZ$ is cofinite, a finite set lifting a vector-space basis of $I/zZ$, together with $z$, generates $I$. Thus the closed commutative Banach algebra $Z$ is Noetherian, and Sinclair--Tullo \cite{st} gives $\dim Z<\infty$. Module finiteness forces the whole algebra to be finite-dimensional, contrary to the definition. This also gives Theorem~\ref{th:pi} directly from the existence of the quotient in Lemma~\ref{lem:ji}.
+\end{proof}
+
+\begin{corollary}
+Every infinite-dimensional complex unital PI Banach algebra has a maximal left ideal of finite algebraic codimension which is not algebraically finitely generated.
+\end{corollary}
+\begin{proof}
+The Zorn and closedness steps use only that every finite-codimension two-sided ideal is finitely generated on the left. Under that weaker assumption an infinite-dimensional algebra would still have an algebraically just-infinite Banach quotient. By Corollary~\ref{cor:unconditional} this is impossible for a PI algebra. Thus some finite-codimension two-sided ideal lacks finite left generators. Dales--\.Zelazko's Lemma 2.9 gives a maximal left ideal containing it with the same failure of finite generation. Its codimension is bounded by that of the two-sided ideal.
+\end{proof}
+
+
+\section{Semisimple quotients and local algebras}
+\begin{corollary}\label{cor:semi}
+Let $A$ have algebraically finitely generated maximal left ideals. If $A/\Jac(A)$ is PI, then $A/\Jac(A)$ is finite-dimensional. This holds in particular if every simple left $A$-module has dimension at most a fixed finite $d$. If, in addition, every maximal left ideal is principal, then the nonzero algebras in this class are exactly the finite products of $M_{n_i}(\C[t]/(t^{s_i}))$ for positive integers $n_i,s_i$.
+\end{corollary}
+\begin{proof}
+The Jacobson radical is closed, and finite generation passes to the quotient as in Lemma~\ref{lem:ji}. Apply Theorem~\ref{th:pi} there. Under the dimension bound, the family of actions on simple modules has joint kernel $\Jac(A)$. The alternating standard polynomial of degree $2d$ vanishes on $M_d(\C)$ by the Amitsur--Levitzki theorem \cite{al}, and on every smaller matrix algebra by a corner embedding. It therefore vanishes on the semisimple quotient. For principal maximal left ideals, the resulting finite-dimensional quotient is precisely the additional hypothesis in the companion finite-quotient classification \cite[Section 7]{comp}. Conversely, these finite products have principal maximal left ideals by that classification, and their simple modules have bounded dimension.
+\end{proof}
+
+The tower algebra $A_g$ in the submitted construction is infinite-dimensional with $A_g/J=\C$ and $J=\Jac(A_g)$ its two-generated unique maximal left ideal \cite{tower}. Consequently finite generation alone permits an infinite-dimensional algebra even when the residue is scalar. Theorem~\ref{th:pi} shows that $A_g$ satisfies no nonzero polynomial identity.
+
+\begin{corollary}\label{cor:local}
+There exists a closed two-sided quotient $R$ of $A_g$ which is infinite-dimensional, prime, local, non-PI and just infinite, with $Z(R)=\C1$. Its radical $D$ requires exactly two left generators. The powers $D^n$ are closed finite-codimension ideals and $D^{n+1}\subsetneq D^n$ for $n\ge1$, with $\bigcap_{n\ge1}D^n=0$. The finite-dimensional quotients $R/D^n$ separate the points of $R$ and have radical nilpotence index exactly $n$.
+\end{corollary}
+\begin{proof}
+Choose $Q$ by Lemma~\ref{lem:ji} applied to $A_g$. Since $Q$ is proper it lies in the unique maximal left ideal $J$. In $R=A_g/Q$ the image $D=J/Q$ lies in the radical and the residue is $\C$, so $D=\Jac(R)$ is the unique maximal left ideal. The two generators descend, and Theorem~\ref{th:pi} precludes an identity on $R$. For clarity, if $D=Rx$, the continuous surjection $\C\oplus R\to R$ given by $(a,b)\mapsto a1+bx$ admits decompositions with $\|b\|\le C\|a1+bx\|$ for one fixed $C>0$. Iteration gives, modulo $\operatorname{span}(1,x,\ldots,x^{n-1})$, a remainder $b_n x^n$ of norm at most $C^n\|x^n\|$ times the norm of the input. Some $n$ makes this factor less than one since $x\in\Jac(R)$ is quasinilpotent. A quotient map onto a nonzero normed quotient has norm one, so this finite span must be $R$, contradicting infinite dimension.
+
+The ideal $D$ is nonzero and $R$ is prime, hence each algebraic power $D^n$ is nonzero. Lemma~\ref{lem:ji} makes it closed, cofinite and finitely generated as a left module. Nakayama's lemma prohibits $D D^n=D^n$. If their intersection were nonzero, it would be cofinite, and the strict descending chain would descend infinitely in a finite-dimensional quotient. Thus the quotient maps jointly separate points. The radical of $R/D^n$ equals $D/D^n$ because it is nilpotent with scalar residue. Its nilpotence index is $n$, with index one for the zero radical when $n=1$. In fact every nonzero proper two-sided ideal $I$ contains a power of $D$: the image of $D$ in the finite-dimensional algebra $R/I$ lies in its nilpotent radical.
+\end{proof}
+
+The construction of $Q$ is existential. It specifies neither a unique quotient nor the dimensions of its successive homogeneous layers. Every nonzero free polynomial nevertheless has a nonzero evaluation in some $R/D^n$: first choose a nonzero value in $R$ and then use separation. All simple representations of $R$ have dimension one. The separating quotient algebras retain their nilpotent radicals.
+
+\section{Free evaluations on finite word lengths}\label{sec:packets}
+The submitted tower admits a constructive test of every proposed identity. We use the Hilbert coordinate norm of the submitted construction. Write $E_j\subset(\mathbb C^2)^{\otimes L_j}$ for the stage space, with $q_j$ orthonormal basis vectors, and $r_{j+1}$ for the next packet length in units of stage-$j$ words. Thus $F_{j+1}=E_j^{\otimes r_{j+1}}$ and $E_{j+1}$ is an exterior power of $F_{j+1}$. Both $q_j$ and $r_{j+1}$ tend to infinity for the submitted parameters. Write $H_n$ for the intersection over all stages of the window spaces of length $n$ obtained by contraction of prefix and suffix factors. The Hilbert quotient norm of a raw tensor is its projection norm onto $H_n$. The weight on this degree is $e^{g(n)}$, with $g(0)=0$.
+
+Choose distinct orthonormal basis vectors $u_1,\ldots,u_m$ of $E_j$, and let $b_i$ be their homogeneous images in the tower. For a scalar noncommutative polynomial $P=\sum_w a_w X_w$ of degree $d\le r_{j+1}$ (like words combined), we have
+\[
+ \|P(b_1,\ldots,b_m)\|
+   =\sum_{n=0}^d e^{g(nL_j)}
+       \Big(\sum_{|w|=n}|a_w|^2\Big)^{1/2}.
+\]
+To see this, fix $1\le n\le r_{j+1}$. Complete any length-$n$ tensor of stage basis vectors to an entire packet with arbitrary basis vectors in the remaining slots. Complete this chosen packet to a wedge of distinct packet basis vectors. Contract against the other packets in a prescribed order and against the padded suffix of the chosen packet. The surviving tensor is a nonzero multiple of the original length-$n$ tensor. The same contraction also isolates any stage basis vector as a prefix slice of a higher wedge. Iterating from higher stages places this window in every later window space. Earlier stages contain it inside aligned tensor powers. Thus $E_j^{\otimes n}\subset H_{nL_j}$. At fixed $n$ the distinct evaluated monomials are orthonormal before projection and projection fixes them. Different $n$ belong to different homogeneous degrees, where the algebra norm sums their weighted norms. This proves the formula, including the scalar term.
+
+For any nonzero $P$ on any finite alphabet, choose $j$ with $q_j\ge m$ and $r_{j+1}\ge d$. The displayed value is positive. Each test input is an explicit finite linear combination of the tower's original binary words. The choice of inputs may depend on the number of variables and on the tested degree. The finite checker implements the signed packet contractions in scaled exterior spaces. \href{https://github.com/0thernes/dales-zelazko-exterior-tower/blob/main/tools/check_free_packets.py}{Executable finite controls}.
+
+\begin{theorem}\label{th:prime-original}
+The original completed tower $A_g$ is prime, and its center is $\mathbb C1$. For nonzero $a,b\in A_g$ there is a binary word $w$ with $a[w]b\ne0$. If the lowest nonzero degrees are $h,\ell>0$, any $j$ with $L_j\ge\max(h,\ell)$ and $r_{j+1}\ge4$ permits $|w|\le2L_j-2$.
+\end{theorem}
+\begin{proof}
+Represent the lowest components by their projections $a_h\in H_h$, $b_\ell\in H_\ell$. If either is scalar, take the empty connector. Otherwise $a_h$ has a nonzero pairing with a window of an aligned tensor power of $E_j$, because $H_h$ is contained in the span of such windows. Expand that power into simple block tensors and the boundary functionals into raw coordinate functionals, choosing a term with nonzero pairing. A window of length $h\le L_j$ meets at most two blocks. Removing all exterior whole blocks leaves a tensor $U\in E_j^{\otimes e}$, $1\le e\le2$, and binary words $p_a,s_a$ of length at most $L_j-1$ such that $\langle p_a\otimes a_h\otimes s_a,U\rangle\ne0$. Here a raw word denotes its coordinate vector. Choose $V,p_b,s_b$ for $b_\ell$ at the same stage.
+
+By the packet inclusion just proved, $U\otimes V$ survives in the full window space of the concatenated length, since it uses at most four blocks. Its pairing with $p_a\otimes a_h\otimes s_a\otimes p_b\otimes b_\ell\otimes s_b$ is the product of two nonzero pairings. The homogeneous kernel is a two-sided ideal. Removing the exterior words therefore leaves $a_h[s_a p_b]b_\ell\ne0$. In the completed product the indicated value is its unique lowest-degree term. This proves the assertion and therefore primeness. To require a positive-length connector, insert an extra $E_j$ vector and one of its nonzero raw coordinates between $U$ and $V$, using a stage with $r_{j+1}\ge5$. In particular the nonunital augmentation ideal is also prime.
+
+If $z$ is central, comparison of homogeneous degrees in its commutators with the two coordinate generators shows that every component of $z$ commutes with both generators. Polynomials in them are dense, so each component is central. The positive-degree polynomial core is nil by the finite polynomial-core result \href{https://github.com/0thernes/dales-zelazko-exterior-tower/blob/5bacd513c6edf0e89a41b4d2bedec221199c5021/research/positive.md}{in the companion proofs, Section 3}. Each positive-degree component belongs to that core. A nonzero central element of a prime algebra is regular, so all these nilpotent central components are zero.
+\end{proof}
+
+\section*{Attribution and verification}
+The PI and ideal-theoretic ingredients are published theorems cited above. The contribution here is their combination with the closed just-infinite quotient reduction and its application to the submitted tower. Lean verifies the algebraic maximal-ideal selection in Lemma~\ref{lem:ji} under the stated finite-generation premise. The remaining arguments are written proofs. Publication priority for the combination remains undetermined.
+
+\begin{thebibliography}{10}
+\bibitem{dz} H.~G.~Dales and W.~\.Zelazko. Generators of maximal left ideals in Banach algebras. \emph{Studia Math.} 212 (2012), 173--193. \href{https://doi.org/10.4064/sm212-2-5}{Publisher}. \href{https://arxiv.org/abs/1209.3530}{Author version}.
+\bibitem{st} A.~M.~Sinclair and A.~W.~Tullo. Noetherian Banach algebras are finite dimensional. \emph{Math. Ann.} 211 (1974), 151--153. \href{https://doi.org/10.1007/BF01344169}{Publisher}.
+\bibitem{reyes} M.~L.~Reyes. Noncommutative generalizations of theorems of Cohen and Kaplansky. \emph{Algebr. Represent. Theory}, Theorem 8.6 and the discussion preceding it. \href{https://doi.org/10.1007/s10468-011-9273-7}{Publisher}.
+\bibitem{posner} E.~C.~Posner. Prime rings satisfying a polynomial identity. \emph{Proc. Amer. Math. Soc.} 11 (1960), 180--183. \href{https://doi.org/10.1090/S0002-9939-1960-0111765-5}{Publisher}.
+\bibitem{bresar} M.~Bre\v{s}ar. A unified approach to the structure theory of PI-rings and GPI-rings. \emph{Serdica Math. J.} 38 (2012), 199--210, Theorem 5.1. \href{https://www.math.bas.bg/serdica/2012/2012-199-210.pdf}{Full text}.
+\bibitem{al} S.~A.~Amitsur and J.~Levitzki. Minimal identities for algebras. \emph{Proc. Amer. Math. Soc.} 1 (1950), 449--463. \href{https://doi.org/10.1090/S0002-9939-1950-0036751-9}{Publisher}.
+\bibitem{fp} J.~Farina and C.~Pendergrass. A few properties of just infinite algebras. \emph{Comm. Algebra} (2007). \href{https://doi.org/10.1080/00927870601169374}{Publisher}.
+\bibitem{bfp} J.~Bell, J.~Farina and C.~Pendergrass-Rice. Stably just infinite rings. \href{https://arxiv.org/abs/math/0703774}{Author version}.
+\bibitem{tower} faddat, OpenAI Astra, Gemini 4 Neon and Hydrogen collaborators. \emph{A Counterexample to the Dales--\.Zelazko Conjecture}. Supplied manuscript, December 8, 2026. \href{https://github.com/lefttosolve2/open-math-agents/pull/227766}{Formal submission}.
+\bibitem{comp} 0thernes research workspace. Companion paper on the exterior tower and finite generation, Section 7. \href{https://github.com/0thernes/dales-zelazko-exterior-tower/blob/4d0588fefe3c45892a2bf93f752475b23e31bcf4/paper/tower.pdf}{Frozen paper with the finite-quotient classification}.
+\end{thebibliography}
+\end{document}
