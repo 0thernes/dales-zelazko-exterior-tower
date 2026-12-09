@@ -17,7 +17,6 @@ PREFIX = "dales-zelazko-exterior-tower-0.1.0/"
 MANIFEST_SHA256 = "141c0c033ee0e16e8f61830674efad7f46c8c0964600a3aa0a1296ee44cccc89"
 
 
-
 def git(*args, data=None):
     return subprocess.run(
         ["git", "--no-replace-objects", "-C", str(ROOT), *args],
@@ -25,6 +24,22 @@ def git(*args, data=None):
         stdout=subprocess.PIPE,
         check=True,
     ).stdout
+
+
+def release_swhids(commit):
+    """Recompute the intrinsic revision and root directory IDs from their bytes."""
+    revision = git("cat-file", "commit", commit)
+    first_line = revision.split(b"\n", 1)[0]
+    match = re.fullmatch(rb"tree ([0-9a-f]{40})", first_line)
+    if not match:
+        raise ValueError("release commit does not record a SHA-1 root tree")
+    tree = match[1].decode("ascii")
+    directory = git("cat-file", "tree", tree)
+    for kind, raw, expected in (("commit", revision, commit), ("tree", directory, tree)):
+        header = f"{kind} {len(raw)}\0".encode("ascii")
+        if hashlib.sha1(header + raw, usedforsecurity=False).hexdigest() != expected:
+            raise ValueError(f"raw Git {kind} differs from its object ID")
+    return f"swh:1:rev:{commit}", f"swh:1:dir:{tree}"
 
 
 def read_blobs(commit=COMMIT):
@@ -108,19 +123,32 @@ def main():
     )
     parser.add_argument("--tag", help="release tag vMAJOR.MINOR.PATCH (default: frozen v0.1.0)")
     parser.add_argument("--manifest-sha256", help="independent SHA-256 digest of SHA256SUMS.txt")
+    parser.add_argument(
+        "--commit",
+        help="use this full commit as the source of the named release (works without local tags)",
+    )
+    parser.add_argument(
+        "--swhids", action="store_true",
+        help="also print the intrinsic SWHIDs of the verified release revision and root directory",
+    )
     args = parser.parse_args()
     if bool(args.tag) != bool(args.manifest_sha256):
         parser.error("--tag and --manifest-sha256 must be provided together")
+    if args.commit and (not args.tag or not re.fullmatch(r"[0-9a-f]{40}", args.commit)):
+        parser.error("--commit requires a lowercase 40-digit Git commit and --tag")
     if args.tag and (not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", args.tag)
                      or not re.fullmatch(r"[0-9a-fA-F]{64}", args.manifest_sha256)):
         parser.error("invalid release tag or SHA-256")
     try:
         if args.tag:
             version = args.tag[1:]
-            commit = git("rev-parse", "--verify", f"refs/tags/{args.tag}^{{commit}}").decode().strip()
+            commit = args.commit or git(
+                "rev-parse", "--verify", f"refs/tags/{args.tag}^{{commit}}"
+            ).decode().strip()
             digest = args.manifest_sha256.lower()
         else:
             version, commit, digest = "0.1.0", COMMIT, MANIFEST_SHA256
+        identifiers = release_swhids(commit) if args.swhids or args.commit else ()
         files, size, directories = check_release(args.directory, version, commit, digest)
     except (
         OSError,
@@ -134,6 +162,8 @@ def main():
         f"Matched {files} Git blobs ({size} bytes), {directories} ZIP directory entries,"
     )
     print("all standalone PDFs and the published SHA-256 manifest.")
+    if args.swhids:
+        print(*identifiers, sep="\n")
     return 0
 
 

@@ -31,7 +31,7 @@ verify:
 	python -B tools/check_five_dimensional.py
 	python -B examples/word_powers.py
 
-paper: tower-paper generator-paper lamplighter-paper affine-paper spin-paper collisions-paper log-moments-paper pi-paper quiver-papers
+paper: tower-paper generator-paper lamplighter-paper affine-paper spin-paper collisions-paper log-moments-paper pi-paper quiver-papers cardinals-paper
 
 tower-paper: export SOURCE_DATE_EPOCH = 1796688000
 tower-paper:
@@ -71,3 +71,7 @@ quiver-papers:
 	tectonic -X compile paper/infinite-quiver-identities.tex
 	tectonic -X compile paper/locally-graded-quivers.tex
 	tectonic -X compile paper/regular-monomial-embeddings.tex
+
+cardinals-paper: export SOURCE_DATE_EPOCH = 1796716800
+cardinals-paper:
+	tectonic -X compile paper/ideal-generator-cardinals.tex

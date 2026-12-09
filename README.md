@@ -38,6 +38,8 @@ The submitted counterexample also passed **nanoda**, a separately implemented Ru
 
 **How many polynomial variables does a faithful matrix representation need?** For a monomial algebra with a regular language of surviving words and cumulative growth of degree $d$, exactly $d$ commuting variables suffice over every field. An ordered alphabet of size $m$ gives a family that requires both $m$ rows and $m$ variables. [Proof and prior work](paper/regular-monomial-embeddings.pdf) · [Reproduce the word and matrix calculations](tools/check_regular_monomials.py)
 
+**How many elements generate a closed left ideal?** For a nonzero closed left ideal $L$ of a unital $C^*$-algebra whose hereditary subalgebra $L\cap L^*$ has a countable approximate identity, the least size of an algebraic left generating set is one if that subalgebra has an identity. Otherwise it is the dominating number of set theory. The principal left ideals inside $L$ have the Tukey type of eventual domination. For a Banach algebra with a polynomial identity of degree $m$, one irreducible matrix representation of dimension at most $\lfloor m/2\rfloor$ has a kernel and maximal left ideals that each need uncountably many generators. These are written proofs. [Generator cardinals](paper/ideal-generator-cardinals.pdf) · [TeX](paper/ideal-generator-cardinals.tex)
+
 ## Index
 
 | Question | Where to look |
@@ -61,6 +63,8 @@ The submitted counterexample also passed **nanoda**, a separately implemented Ru
 | Which published files can I verify against their tagged Git objects? | [0.4.0 release verification](audit/release-0.4.0.md) · [0.3.0 release verification](audit/release-0.3.0.md) · [0.2.0 release verification](audit/release-0.2.0.md) · [0.1.0 file-by-file index](audit/review-index.md) |
 | Which build and research standards were checked? | [File-by-file reviews and offline inventory check](audit/campaign/README.md) · [90-item disposition](audit/standards.md) |
 | What can I reuse? | [Licensing and attribution](NOTICE.md) |
+| How many elements generate a closed left ideal? | [Generator cardinals paper](paper/ideal-generator-cardinals.pdf) · [Claims I01–I03](CLAIMS.md) |
+| Which archive and timestamp records exist for this revision? | [Citation, archive and timestamp evidence](audit/provenance.md) · [Paper identifiers](evidence/paper-identifiers.json) · [Identifier checker](tools/check_paper_ids.py) |
 
 An optional native Moonlab state-vector check compared all 8,190 finite singlet coordinates through length 12 with the rational formula. Maximum absolute error was $4.45\times 10^{-16}$ after rounding upward. [Replay and native library identity](evidence/moonlab-singlet.txt) · [Source](tools/check_moonlab_singlet.py)
 
@@ -113,9 +117,9 @@ The Rust path independently computes all 8,190 projector diagonals through degre
 
 The optional QGTL C-library check evaluates the Fubini–Study metric of a normalized Fourier packet. Across four packet sizes, three phases and two gauge choices its maximum relative error against the analytic curvature coefficient was $1.45\times10^{-15}$ or less. Run `python -B tools/check_packet_geometry.py PATH_TO_QGTL_SHARED_LIBRARY`. [Native replay and source identity](evidence/packet-geometry.txt)
 
-Build all twelve PDFs in this revision with Tectonic 0.17.0 and `make paper`. The Makefile provides the individual commands and sets the recorded source dates. Initial setup downloads the TeX resources. [Paper targets](Makefile) The [v0.4.0 release](audit/release-0.4.0.md) contains ten PDFs from its tagged revision.
+Build all thirteen PDFs in this revision with Tectonic 0.17.0 and `make paper`. The Makefile provides the individual commands and sets the recorded source dates. Initial setup downloads the TeX resources. [Paper targets](Makefile) The [v0.4.0 release](audit/release-0.4.0.md) contains ten PDFs from its tagged revision.
 
-The submitted disproof and the two balance lemmas use Lean 4.33.1. The principal classification, finite-phase estimate and final affine endpoint implication use Lean 4.35.0. [Submitted proof and object replay](audit/replay.md) · [Balance lemmas](research/generator-index.md#lean-scope) · [Classification and radius estimates](lean/README.md)
+The submitted disproof and the two balance lemmas use Lean 4.33.1. The principal classification, finite-phase estimate, plateau lemma, affine endpoint implication and maximal-ideal selection use Lean 4.36.0 with the matching Mathlib release. Their earlier receipts were recorded on 4.35.0. Run `python tools/replay_companion_contracts.py` to recompile the five modules and check the seven literal contracts. Run `python tools/replay_statement_review.py` with a checkout of `0thernes/HumanLean` at `9242c13` to compare the cofinite-ideal challenge with its solution. [Submitted proof and object replay](audit/replay.md) · [Balance lemmas](research/generator-index.md#lean-scope) · [Classification and radius estimates](lean/README.md) · [Statement witness](audit/statement-review/PolynomialWitness.lean)
 
 ### Check a word by hand
 

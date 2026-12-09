@@ -1,0 +1,102 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={How many elements generate a closed left ideal?},pdfauthor={0thernes research workspace}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\N}{\mathbb N}
+\title{How many elements generate a closed left ideal?}
+\author{0thernes research workspace\\\small AI-assisted working paper}
+\date{December 8, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a nonzero closed left ideal $L$ of a unital $C^*$-algebra, suppose $L\cap L^*$ has a countable approximate identity. Then the least cardinality of an algebraic left generating set for $L$ is either one or the dominating number $\dd$. In the second case the principal left ideals contained in $L$ have the Tukey type of eventual domination on $\N^\N$. Thus the least size of a family without a common right divisor in $L$ is the bounding number $\bb$. We compute the corresponding ranks of endpoint ideals on ordinal intervals. For Banach algebras satisfying a polynomial identity, we locate the failure of finite generation in one irreducible matrix representation and give sharp codimension bounds.
+\end{abstract}
+\tableofcontents
+
+\section{Algebraic generation}
+Let $A$ be a unital complex $C^*$-algebra, $L$ a nonzero closed left ideal, and $B=L\cap L^*$ its associated hereditary $C^*$-algebra. For $x\in L$, $x^*x$ belongs to $B$. Write $\mu_A(L)$ for the least size of $G\subset L$ for which every member of $L$ is a \emph{finite} sum of products $ag$ with $g\in G$ and $a\in A$.
+
+Write $\N=\{1,2,\ldots\}$ and $g\le^* f$ if $g(m)\le f(m)$ for all sufficiently large $m$. The least sizes of a cofinal family and of an unbounded family in $(\N^\N,\le^*)$ are respectively $\dd$ and $\bb$. A family is cofinal if every element has a majorant in it, and unbounded if it has no common majorant. Every countable family has an eventual upper bound by diagonalization, and no countable family is cofinal. Replacing each $f$ by $m\mapsto m+1+\max_{j\le m}f(j)$ gives a strictly increasing majorant taking values at least two.
+
+\begin{theorem}\label{main}
+Suppose $B$ is $\sigma$-unital (it has a countable approximate identity). If $B$ has an identity $p$, then $L=Ap$ and $\mu_A(L)=1$. If $B$ has no identity, then $\mu_A(L)=\dd$. Given any strictly positive contraction $h\in B$ in the second case, there are $\dd$ commuting positive elements $b_f$ in the possibly nonunital algebra $C^*(h)$ such that $L=\bigcup_f A b_f$.
+\end{theorem}
+
+Blecher and Kania identify the finitely generated closed left ideals as the ideals $Ap$ for projections $p$ \cite[Lemma 2.1]{bk}. Their Corollary 3.2 gives a lower bound using the pseudointersection number for separable Banach modules. We compute the infinite generator cardinal under the hypothesis on $B$.
+
+\begin{proof}
+If $p$ is the identity of $B$, then $\|x(1-p)\|^2=\|(1-p)x^*x(1-p)\|=0$ for all $x\in L$. Since $p\in L$, the first assertion follows.
+
+Now suppose $B$ has no identity. Choose a strictly positive contraction $h$ by $\sigma$-unitality \cite[II.4.2]{blackadar}. Let $e_k$ on $[0,1]$ be zero up to $2^{-k-1}$, affine up to the value one at $2^{-k}$, and one thereafter. The increasing sequence $e_k(h)$ is an approximate identity for $B$, since $e_k(h)h\to h$ and $hBh$ is dense in $B$. In particular $\|x(1-e_k(h))\|\to0$ by applying the $C^*$ identity to $x^*x\in B$. Zero is an accumulation point of the positive spectrum of $h$: a gap would make $e_k(h)$ eventually constant and that constant an identity of $B$.
+
+\emph{Upper bound.} For $x\in L$ let $r_x(m)$ be the least $j\ge2$ such that $\|x(1-e_{k-1}(h))\|\le2^{-3m}$ for all $k\ge j$. For any strictly increasing $f\ge2$ eventually dominating $r_x$, set
+\[
+ b(t)=\sum_{m\ge1}2^{-m}e_{f(m)}(t),\qquad b_f=b(h).
+\]
+The series is uniformly convergent, $b(0)=0$, and $b(t)>0$ for $t>0$. The quotients $q_m=e_{f(m)}/b$ extend continuously by zero at zero, because their numerators vanish near zero. They satisfy
+\[
+ 0\le q_{m+1}-q_m\le 2^{m+1},
+ \qquad e_{f(m)-1}(q_{m+1}-q_m)=0.
+\]
+For the second identity, the difference vanishes above $2^{-f(m)}$ and $e_{f(m)-1}$ vanishes below and at that point. Therefore $\|x(q_{m+1}-q_m)(h)\|\le 2^{m+1}2^{-3m}$ eventually. The sequence $xq_m(h)$ converges in $A$ to some $y$. Multiplying on the right by $b_f$ gives $yb_f=\lim_m xe_{f(m)}(h)=x$. A cofinal family of $\dd$ functions supplies the claimed union, since each $b_f\in B\subset L$.
+
+\emph{Lower bound.} Choose spectral points $t_j>0$ decreasing strictly to zero and continuous positive contractions $\beta_j$ with pairwise disjoint supports in $(0,1]$, $\beta_j(t_j)=1$, and upper endpoints tending to zero. Put $v_j=\beta_j(h)$. For fixed $k$, $e_k(h)v_j=0$ eventually. Thus $\|xv_j\|\to0$ for each $x\in L$. For every strictly increasing $a\in\N^\N$ the norm-convergent sum
+\[
+ z_a=\sum_{n\ge1}2^{-n}v_{a(n)}\in B
+ \quad\text{satisfies}\quad \|z_a v_{a(n)}\|=2^{-n},
+\]
+by disjointness and evaluation at $t_{a(n)}$.
+
+Suppose $G$ generates $L$. For every nonempty finite $S\subset G$ and integer $c\ge1$ form
+\[
+ H_{S,c}(n)=\min\{j:\ c\max_{g\in S}\|gv_i\|<2^{-n}\text{ for all }i\ge j\}.
+\]
+Write $z_a=\sum_{g\in S}a_g g$ and choose $c\ge\sum_g\|a_g\|$. The displayed norm gives $H_{S,c}(n)>a(n)$ for all $n$. Hence these functions are cofinal, and $\dd\le\max(\aleph_0,|G|)$. Uncountability of $\dd$ proves the result.
+\end{proof}
+
+\section{Common right divisors and ordinal intervals}
+Put $\mathcal P_L=\{Ax:x\in L\}$, ordered by inclusion. A right divisor $g\in L$ common to a family $F\subset L$ means $F\subset Ag$. Two directed orders have the same Tukey type if there exist maps in both directions each sending unbounded sets to unbounded sets.
+
+\begin{theorem}
+Under the nonunital hypothesis of Theorem~\ref{main}, $\mathcal P_L$ and $(\N^\N,\le^*)$ have the same Tukey type. The smallest size of a subset of $L$ with no common right divisor in $L$ is $\bb$.
+\end{theorem}
+\begin{proof}
+Choose one representative $x$ of each $Ax$ and send $Ax$ to $r_x$. If the images of a family have a common eventual bound, a strictly increasing majorant $f$ gives $Ax\subset A b_f$ for the whole family. In particular $\mathcal P_L$ is directed. In the reverse direction send each $u\in\N^\N$ to $Az_{a_u}$ using the strictly increasing majorant $a_u$ defined in Section 1. Suppose the images of a family lie below $Ag$. Then $z_{a_u}=c_u g$ for some $c_u\in A$. The function $n\mapsto H_{\{g\},n}(n)$ eventually dominates each $a_u$: the estimate in the lower-bound proof applies whenever $n\ge\|c_u\|$. Both maps thus preserve unboundedness, and the least unbounded sizes agree. Choosing representatives identifies that size with the least cardinality of a family without a common divisor.
+\end{proof}
+
+Every closed left ideal of a separable unital $C^*$-algebra satisfies the hypothesis of Theorem~\ref{main}, since its hereditary subalgebra is separable. Every infinite-dimensional separable unital $C^*$-algebra therefore has a maximal left ideal requiring exactly $\dd$ generators, by Blecher--Kania \cite[Corollary 2.3]{bk}. Maximal left ideals in a unital Banach algebra are closed: an ideal dense in the whole algebra contains an invertible element. In $C([0,1])$ the ideal vanishing at zero is the norm closure of the ideal generated by $t\mapsto t$. Cutoffs supported away from zero establish density. Algebraic generation of this same ideal requires exactly $\dd$ elements.
+
+\begin{corollary}
+For a nonzero limit ordinal $\lambda$ the ideal $L_\lambda$ of functions vanishing at the endpoint of $[0,\lambda]$ in $C([0,\lambda])$ has generator number $\dd$ if $\operatorname{cf}(\lambda)=\aleph_0$, and $\operatorname{cf}(\lambda)$ otherwise.
+\end{corollary}
+\begin{proof}
+Along a cofinal family in $\lambda$ the continuous projections $p_\alpha=\mathbf1_{[0,\alpha]}$ form an approximate identity, by continuity at $\lambda$. No identity can vanish at this limit point while equalling one at every smaller point. Countable cofinality gives the first conclusion by Theorem~\ref{main}. For uncountable cofinality every $g\in L_\lambda$ vanishes on a final segment, since the thresholds for $|g|<1/n$ have supremum below $\lambda$. Thus the $p_\alpha$ on a cofinal family generate algebraically. Fewer generators have a common zero tail and miss some $p_\alpha$.
+\end{proof}
+Blecher and Kania give the $\omega_1$ example following their Corollary 3.2.
+
+\section{Sharp matrix bounds for a polynomial identity}
+\begin{theorem}
+If an infinite-dimensional unital complex Banach algebra $A$ satisfies a nonzero polynomial identity of total degree $m$, there is a continuous surjection $\pi:A\to M_r(\mathbb C)$ with $1\le r\le\lfloor m/2\rfloor$ such that $\ker\pi$ and every $M_v=\{a:\pi(a)v=0\}$, $v\ne0$, require uncountably many left generators. These ideals have respective codimensions $r^2$ and $r$, and each $M_v$ is maximal.
+\end{theorem}
+\begin{proof}
+The finite-codimension obstruction of the companion PI paper \cite[Section 3]{pi} provides a maximal left ideal $M$ of finite codimension which is not finitely generated. The action on $E=A/M$ is bounded by closedness of $M$ and is algebraically irreducible. Burnside's matrix algebra theorem gives the full image $\operatorname{End}_{\mathbb C}(E)$. The identity descends there, so its degree is at least $2r$ for $r=\dim E$ by Amitsur--Levitzki \cite{al}.
+
+With $v_0=1+M$ we have $M=M_{v_0}$. Any invertible complex matrix $T$ has a logarithm by its Jordan form. Lifting the logarithm gives $b\in A$ with $\pi(\exp b)=T$. Right multiplication by $\exp(-b)$ carries $M$ left-linearly and bijectively onto $M_{T v_0}$. The vector and matrix evaluations give the codimensions. If $\ker\pi$ were finitely generated, adding lifts of a vector-space basis of $M/\ker\pi$ would generate $M$. These ideals are closed, and each countably generated closed left ideal of a Banach algebra is finitely generated \cite[Corollary 1.6]{dz}.
+\end{proof}
+
+Both bounds are attained by $A=C([0,1],M_r(\mathbb C))$. In any finite-dimensional irreducible representation the scalar functions act by a character and hence by evaluation at a point $s$. Expansion in the constant matrix units factors the representation through evaluation at $s$. The simple matrix algebra has a unique simple module up to isomorphism, of dimension $r$. The constant matrices force minimum identity degree $2r$, and the standard identity of this degree holds pointwise. At any $s$ the matrix kernel and its vector-annihilator ideals require exactly $\dd$ left generators. Indeed if one were $Ap$ for a projection $p$, scalar functions vanishing at $s$ and equal to one at $t\ne s$ would force $p(t)=1$ at each such $t$. Continuity would give $p(s)=1$, impossible in either ideal. Apply Theorem~\ref{main}.
+
+\paragraph{Verification scope.} The arguments here are written proofs. Historical priority for the general cardinal formula and Tukey type remains undetermined. The unrestricted Banach-algebra counterexample and the Lean-checked companion theorems have separate statements.
+\begin{thebibliography}{9}
+\bibitem{al} S.~A.~Amitsur and J.~Levitzki. Minimal identities for algebras. \emph{Proc. Amer. Math. Soc.} 1 (1950), 449--463. \href{https://doi.org/10.1090/S0002-9939-1950-0036751-9}{Publisher}.
+\bibitem{bk} D.~P.~Blecher and T.~Kania. Finite generation in $C^*$-algebras and Hilbert $C^*$-modules. \emph{Studia Math.} 224 (2014), 143--151. \href{https://arxiv.org/abs/1402.4411}{Author version}.
+\bibitem{blackadar} B.~Blackadar. \emph{Operator Algebras}, II.4.2. \href{https://www.bruceblackadar.com/Mathematics/Cycr.pdf}{Author's text}.
+\bibitem{dz} H.~G.~Dales and W.~\.Zelazko. Generators of maximal left ideals in Banach algebras. \emph{Studia Math.} 212 (2012), 173--193. \href{https://arxiv.org/abs/1209.3530}{Author version}.
+\bibitem{pi} 0thernes research workspace. Maximal left ideals in Banach algebras satisfying a polynomial identity. \href{https://github.com/0thernes/dales-zelazko-exterior-tower/blob/89c04d88678ed744dc0b9d420428a55f50193fa0/paper/pi-maximal-ideals.pdf}{Frozen working paper}.
+\end{thebibliography}
+\end{document}

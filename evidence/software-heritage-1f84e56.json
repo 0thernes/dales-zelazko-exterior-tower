@@ -1,0 +1,71 @@
+{
+  "request_id": 2743192,
+  "request_url": "https://archive.softwareheritage.org/api/1/origin/save/2743192/",
+  "visit_utc": "2026-12-09T02:20:08.014000+00:00",
+  "visit_status": "full",
+  "save_task_status": "succeeded",
+  "snapshot": "swh:1:snp:984666db1cd7780b0553faec81447eedad15faa2",
+  "revision": "swh:1:rev:1f84e56b95964eafd3dbbc6ae539bcdb39f08a11",
+  "raw_files_retrieved": [
+    {
+      "path": "paper/quiver-dichotomy.pdf",
+      "sha256": "720fe46798d8a453ebeb6927000cdf0248d380f2f50d1e43e03ffb101cc0467f",
+      "bytes": 82376,
+      "swhid": "swh:1:cnt:5d8f1761406d9e9b13d86a4e2e6fe0bd2ff3e306"
+    },
+    {
+      "path": "paper/quiver-dichotomy.tex",
+      "sha256": "a3bd00ffcf925a211e9f425519d7eb4f4058c43cd1e002575ab13765ca94b7e6",
+      "bytes": 17218,
+      "swhid": "swh:1:cnt:5279928ae64c21dfa1877da0dd34e14454e8f343"
+    },
+    {
+      "path": "paper/infinite-quiver-identities.pdf",
+      "sha256": "82ee005299a15f71b9c9067cdf53d2b19efdd27d6d5c43d7780e6e0f7460b9b7",
+      "bytes": 61081,
+      "swhid": "swh:1:cnt:b3ab0f7ee75ed212e58d052365e019f4c683ed7f"
+    },
+    {
+      "path": "paper/infinite-quiver-identities.tex",
+      "sha256": "12caf2638833788e074e31ebca9c7c6bce05ff073b9063622976150d6dff0769",
+      "bytes": 9929,
+      "swhid": "swh:1:cnt:e936bf49652d7cfa4fac6fcd2ec54e651cd01d02"
+    },
+    {
+      "path": "paper/locally-graded-quivers.pdf",
+      "sha256": "ab1e00acce0c1f7c097586405e396869d42f82cd05e634d08aeb69224627639f",
+      "bytes": 71995,
+      "swhid": "swh:1:cnt:3d32a4e60b36bfcefad0c9898665dcfb8b9435fd"
+    },
+    {
+      "path": "paper/locally-graded-quivers.tex",
+      "sha256": "7c8e7e050d47da6f5b10d4097d89a7e5db387e478f2f4f6e20ba22446bc1ea36",
+      "bytes": 15336,
+      "swhid": "swh:1:cnt:4eb7a3abc4f128fe0e2328a32d44ead5367cb6e7"
+    },
+    {
+      "path": "paper/regular-monomial-embeddings.pdf",
+      "sha256": "88466c9c78ad510832f20e756f0c6d8216d3704e7ef781231e62657a838a2c1e",
+      "bytes": 72891,
+      "swhid": "swh:1:cnt:b7974c1240be902fbd892a2f5f26cde453f2f509"
+    },
+    {
+      "path": "paper/regular-monomial-embeddings.tex",
+      "sha256": "28f86ef23c8d5201070730b92cb13373ea75e90b1d374c08e8c8519d7cf2437d",
+      "bytes": 14084,
+      "swhid": "swh:1:cnt:f9664cbf77f717207bf67570d1054a929dc0d4af"
+    },
+    {
+      "path": "paper/pi-maximal-ideals.pdf",
+      "sha256": "df706d24712a58b1c49b1d2c39cafbf0e82762300c65da5cd15612837eb17b82",
+      "bytes": 87231,
+      "swhid": "swh:1:cnt:d43ea51c9de6acae3912081c83adaf3e84463833"
+    },
+    {
+      "path": "paper/pi-maximal-ideals.tex",
+      "sha256": "09905a8a90dac31fc21cf1c7bde269b6047f6c85f7a367daa666021a5ca70a30",
+      "bytes": 23356,
+      "swhid": "swh:1:cnt:62bd1c02feaf2ccccdd6b83bc76ddeaa39b7feee"
+    }
+  ]
+}

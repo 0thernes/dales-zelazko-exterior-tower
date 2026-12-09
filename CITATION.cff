@@ -3,7 +3,11 @@ message: "Cite this research note for the analysis of the exterior tower. Cite t
 title: "Dales–Żelazko and the exterior tower"
 authors:
   - name: "0thernes"
-version: "0.4.0"
+contact:
+  - given-names: "Alexander"
+    family-names: "Donahue"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+version: "0.5.0"
 date-released: "2026-12-09"
 repository-code: "https://github.com/0thernes/dales-zelazko-exterior-tower"
 type: software

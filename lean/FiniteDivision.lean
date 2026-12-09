@@ -7,7 +7,8 @@ import Mathlib.RingTheory.Artinian.Module
 import Mathlib.FieldTheory.Minpoly.Field
 import Mathlib.RingTheory.AdjoinRoot
 import Mathlib.RingTheory.Ideal.Quotient.Operations
-import Mathlib.Tactic
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.Ring
 
 /-!
 # Bounded principal division and truncated polynomial algebras
@@ -66,7 +67,7 @@ theorem powerSpan_eq_top_of_contraction (x : A) {C : ℝ} (hC : 0 ≤ C)
     exact h (eq_top_iff.mpr fun a _ => hall a)
   obtain ⟨r, hlow, hhigh⟩ := exists_between hc
   obtain ⟨a, _, hnorm, hsep⟩ := riesz_lemma_of_lt_one
-    (powerSpan x n).closed_of_finiteDimensional hex hhigh
+    (powerSpan x n).isClosed_of_finiteDimensional hex hhigh
   obtain ⟨d, hd, b, ha, hb⟩ := principal_division_iterate x hC divide a n
   have he : a - d = b * x^n := by rw [ha, add_sub_cancel_left]
   refine (not_lt_of_ge (hsep d hd)) ?_

@@ -2,7 +2,9 @@ import Mathlib.Data.Nat.Choose.Bounds
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 /-! Finite upper bounds for an ordered finite-phase expansion.
 The second index counts the number of complement steps still allowed.

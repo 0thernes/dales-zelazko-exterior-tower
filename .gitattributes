@@ -2,3 +2,4 @@
 *.pdf binary
 *.png binary
 evidence/lean-object-success.log -text whitespace=cr-at-eol
+evidence/paper-identifiers.json -text whitespace=cr-at-eol

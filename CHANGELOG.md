@@ -1,6 +1,6 @@
 # Change history
 
-## Unreleased
+## 0.5.0 - December 9, 2026 (UTC)
 
 Determined the minimum polynomial coefficient-variable count and minimum coefficient-field transcendence degree for regular monomial algebras of polynomial growth. An ordered-alphabet family attains the sharp row and variable bounds simultaneously. [Manuscript](paper/regular-monomial-embeddings.pdf) · [Finite controls](tools/check_regular_monomials.py)
 
@@ -8,7 +8,13 @@ Added an evaluator for rational complex polynomials, corrected the PI abstract, 
 
 Proved the affirmative Dales–Żelazko implication for polynomial-identity Banach algebras and constructed finite-degree free polynomial evaluations on the exterior tower. Extended the principal classification to quotients recognized through right approximate identities or C*-algebra structure. [PI paper](paper/pi-maximal-ideals.pdf) · [Quotient criterion](paper/tower.pdf)
 
-## 0.4.0 — December 9, 2026 (UTC)
+Determined the algebraic generator cardinal of a closed left ideal in a C*-algebra, the Tukey type of its principal left ideals and sharp codimension bounds for polynomial-identity Banach algebras. The paper joins the `paper` target. [Generator cardinals](paper/ideal-generator-cardinals.pdf) · [Claims](CLAIMS.md)
+
+Recorded the Software Heritage visit of revision 1f84e56, content identifiers for ten paper files and two pending OpenTimestamps receipts. A checker recomputes the identifiers from the Git objects. [Citation, archive and timestamp evidence](audit/provenance.md) · [Paper identifiers](evidence/paper-identifiers.json) · [Checker](tools/check_paper_ids.py)
+
+Moved the five Lean modules, their literal contracts and the statement-review witness to Lean and Mathlib 4.36.0. All five modules and the witness compile with warnings treated as errors and pass the kernel checker. [Lean replay](lean/README.md)
+
+## 0.4.0 - December 9, 2026 (UTC)
 
 Added a classification of radical quivers that force finite dimension and a sharp identity-degree theorem for ordinary path algebras. The directed ray answers Question 6.9. A separate paper answers Question 5.9 for both grading conventions. [Local gradings](paper/locally-graded-quivers.pdf). [Banach algebra paper](paper/quiver-dichotomy.pdf) · [Path algebra paper](paper/infinite-quiver-identities.pdf)
 
@@ -17,6 +23,8 @@ Proved the Bernoulli decomposition over the recovered odometer and classified th
 Computed the complete measurable spectrum of the support shift. The signed letter has a continuous density, and two-letter averages recover the periodic phases. On the affine Fourier orbit the first-stage Gram determinant has a Poisson product limit. All positive logarithmic moments converge, although the finite and limiting thresholds for inverse moments differ. [Spin-spectrum paper](paper/spin-spectrum.pdf) · [Collision law](paper/affine-collisions.pdf) · [Logarithmic moments](paper/affine-log-moments.pdf)
 
 Two independent reviews examined the 155-file tree. The campaign reader now checks every revision declaration in its introduction. [Ninth indexed review](audit/campaign/pass-0009-4d0588f.md)
+
+Corrected signed rounding in the Jensen checker and rejected contradictory revision declarations in review reports. [Eighth frozen review](audit/campaign/pass-0008-4d0588f.md)
 
 ## 0.3.0 — December 8, 2026
 
