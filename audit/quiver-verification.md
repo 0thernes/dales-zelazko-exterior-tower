@@ -23,3 +23,11 @@ The three PDFs were each compiled twice from identical source in separate direct
 | [Local gradings](../paper/locally-graded-quivers.pdf) | 4 | `ab1e00acce0c1f7c097586405e396869d42f82cd05e634d08aeb69224627639f` |
 
 The independent Rust kernel replay in the [original audit](nanoda.md) concerns the submitted counterexample. Formalization of these three additional manuscripts and outside mathematical review are open.
+
+## Addendum on coefficient rings
+
+The [automaton monomial algebra manuscript](../paper/regular-monomial-embeddings.pdf) extends the finite-quiver representation to algebras whose surviving words form a regular language. It proves a class case of questions of Belov and Lorenz. Its variable-count conclusion uses the classical automaton representation and the rank construction above. Its matrix-size lower bound for the ordered-letter family uses the Amitsur–Levitzki identity and a specialization onto all upper triangular matrices.
+
+Running `python -B tools/check_regular_monomials.py` tested 29,984 factorizations of words in five finite automata and distinguished 175 surviving word images at their initial states, counted separately by fixture. The checker also rejected a nonfactorial language and detected exponential growth of the free two-letter language. Direct integer matrix multiplication checked all 5,704 words of lengths zero through five for ordered alphabets of sizes one through five. Their 461 surviving monomials had distinct exponent vectors within each algebra. At specialization it recovered all 35 triangular matrix units across the five sizes.
+
+Two cached builds in separate directories at `SOURCE_DATE_EPOCH=1796716800` produced the same four-page PDF, SHA-256 `88466c9c78ad510832f20e756f0c6d8216d3704e7ef781231e62657a838a2c1e`. All four pages rendered and contained extractable text. This addendum first appeared after v0.4.0. Its statements have written proofs, and their priority and outside mathematical review remain open.

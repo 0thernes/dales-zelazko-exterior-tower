@@ -36,6 +36,8 @@ The submitted counterexample also passed **nanoda**, a separately implemented Ru
 
 **Which path algebras admit a local A-grading?** For finite quivers the freedom to weight arrows gives an exact linear-growth criterion. With ordinary path length fixed, two routes of the same length between the same endpoints are an obstruction even if the homogeneous basis can change. [Question 5.9 and both proofs](paper/locally-graded-quivers.pdf) · [Return a colliding pair of walks](tools/check_local_grading.py) · [Verification of all three manuscripts](audit/quiver-verification.md)
 
+**How many polynomial variables does a faithful matrix representation need?** For a monomial algebra with a regular language of surviving words and cumulative growth of degree $d$, exactly $d$ commuting variables suffice over every field. An ordered alphabet of size $m$ gives a family that requires both $m$ rows and $m$ variables. [Proof and prior work](paper/regular-monomial-embeddings.pdf) · [Reproduce the word and matrix calculations](tools/check_regular_monomials.py)
+
 ## Index
 
 | Question | Where to look |
@@ -86,6 +88,7 @@ python -B tools/check_quiver_growth.py
 python -B tools/check_quiver_realization.py
 python -B tools/check_quiver_identities.py
 python -B tools/check_local_grading.py
+python -B tools/check_regular_monomials.py
 python -B tools/check_principal_ideals.py
 python -B tools/check_matrix_pencil.py
 python -B tools/check_second_stage.py
@@ -110,7 +113,7 @@ The Rust path independently computes all 8,190 projector diagonals through degre
 
 The optional QGTL C-library check evaluates the Fubini–Study metric of a normalized Fourier packet. Across four packet sizes, three phases and two gauge choices its maximum relative error against the analytic curvature coefficient was $1.45\times10^{-15}$ or less. Run `python -B tools/check_packet_geometry.py PATH_TO_QGTL_SHARED_LIBRARY`. [Native replay and source identity](evidence/packet-geometry.txt)
 
-Build all eleven PDFs with Tectonic 0.17.0 and `make paper`. The Makefile provides the individual commands and sets the recorded source dates. Initial setup downloads the TeX resources. [Paper targets](Makefile) The [v0.4.0 release](audit/release-0.4.0.md) contains ten PDFs from its tagged revision.
+Build all twelve PDFs in this revision with Tectonic 0.17.0 and `make paper`. The Makefile provides the individual commands and sets the recorded source dates. Initial setup downloads the TeX resources. [Paper targets](Makefile) The [v0.4.0 release](audit/release-0.4.0.md) contains ten PDFs from its tagged revision.
 
 The submitted disproof and the two balance lemmas use Lean 4.33.1. The principal classification, finite-phase estimate and final affine endpoint implication use Lean 4.35.0. [Submitted proof and object replay](audit/replay.md) · [Balance lemmas](research/generator-index.md#lean-scope) · [Classification and radius estimates](lean/README.md)
 

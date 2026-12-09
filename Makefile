@@ -24,6 +24,7 @@ verify:
 	python -B tools/check_quiver_realization.py
 	python -B tools/check_quiver_identities.py
 	python -B tools/check_local_grading.py
+	python -B tools/check_regular_monomials.py
 	python -B tools/check_principal_ideals.py
 	python -B tools/check_matrix_pencil.py
 	python -B tools/check_second_stage.py
@@ -69,3 +70,4 @@ quiver-papers:
 	tectonic -X compile paper/quiver-dichotomy.tex
 	tectonic -X compile paper/infinite-quiver-identities.tex
 	tectonic -X compile paper/locally-graded-quivers.tex
+	tectonic -X compile paper/regular-monomial-embeddings.tex

@@ -95,6 +95,8 @@ jobs:
         run: python -B tools/check_quiver_identities.py
       - name: Test grading weights and recover equal-length walk witnesses
         run: python -B tools/check_local_grading.py
+      - name: Check polynomial matrix representations of regular monomial algebras
+        run: python -B tools/check_regular_monomials.py
       - name: Enumerate principal maximal ideals in finite models
         run: python -B tools/check_principal_ideals.py
       - name: Verify the complex tensor coefficients
