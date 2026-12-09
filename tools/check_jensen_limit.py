@@ -107,12 +107,17 @@ def enclosure(cutoff=512):
 
 def decimal_endpoint(value, places, *, upward):
     """Round the rational outward, returning an exact fixed-point string."""
+    if places < 0:
+        raise ValueError("decimal places must be nonnegative")
     scale = 10**places
     whole, remainder = divmod(value.numerator * scale, value.denominator)
     if upward and remainder:
         whole += 1
-    units, digits = divmod(whole, scale)
-    return f"{units}.{digits:0{places}d}"
+    if places == 0:
+        return str(whole)
+    sign = "-" if whole < 0 else ""
+    units, digits = divmod(abs(whole), scale)
+    return f"{sign}{units}.{digits:0{places}d}"
 
 
 def main():
@@ -126,6 +131,8 @@ def main():
     hi_text = decimal_endpoint(upper, 8, upward=True)
     if not Fraction(lo_text) <= lower < upper <= Fraction(hi_text):
         raise ArithmeticError("outward rounding failed")
+    if not Fraction("0.77565368") <= lower < upper <= Fraction("0.77566073"):
+        raise ArithmeticError("computed bounds do not certify the published Jensen interval")
     print(f"Exact sinc moments I_1, I_2, I_3: {', '.join(map(str, controls))}")
     print(f"Exact finite sum through n={cutoff}, rigorously bounded infinite tail")
     print(f"{lo_text} <= limiting Jensen integral <= {hi_text}")

@@ -1,6 +1,6 @@
 # Whole-tree review index
 
-Seven reviews have file-by-file records. Reviews 0001 and 0002 examined the same commit with different questions. Reviews 0003 and 0005–0007 each have multipart inventories. Review 0007 ran concurrently with other work against a separately frozen commit. The requested three cycles of 1,000 reviews leave 2,993 reviews outstanding at this checkpoint.
+Eight reviews have file-by-file records. Reviews 0001 and 0002 examined the same commit with different questions. Reviews 0003 and 0005–0008 each have multipart inventories. Review 0007 ran concurrently with other work against a separately frozen commit. The requested three cycles of 1,000 reviews leave 2,992 reviews outstanding at this checkpoint.
 
 | Review | Reviewed commit | Tracked files | Reports | Principal findings |
 |---|---|---:|---|---|
@@ -11,6 +11,7 @@ Seven reviews have file-by-file records. Reviews 0001 and 0002 examined the same
 | 0005 | `f77006545e4511232f5b660dcaa5ba8a067ba3cb` | 113 | [Overview](pass-0005-f770065.md) · [Mathematics](0005-mathematics.md) · [Software](0005-software.md) · [Records](0005-records.md) | Reproduced the redirected Windows proof-log failure, opposite-frequency error, default Make regression and concurrent-output failures. Matched all four frozen PDFs. |
 | 0006 | `a127e9dcb33da2061b8ca82fa8d07d52430a2c8c` | 133 | [Overview](pass-0006-a127e9d.md) · [Mathematics](0006-mathematics.md) · [Software](0006-software.md) · [Records](0006-records.md) | Detected a reflection-blind native check and incomplete campaign rows. Challenged dimension transfer and matrix cutoff coordinates against the released sources. |
 | 0007 | `b8b639f11733c69652b8f3dddfa9c1461bfdd1bb` | 117 | [Overview](pass-0007-b8b639f.md) · [Mathematics](0007-mathematics.md) · [Software](0007-software.md) | Corrected an off-square probability formula, protected both figure outputs against interrupted writes, and located stale paper and storage references. |
+| 0008 | `4d0588fefe3c45892a2bf93f752475b23e31bcf4` | 155 | [Overview](pass-0008-4d0588f.md) · [Mathematics](0008-mathematics.md) · [Software](0008-software.md) | Corrected the complex spectral density, negative rounding, certificate acceptance and Windows command status. Rebuilt seven PDFs and checked the archived releases. |
 
 ## Check the inventories offline
 

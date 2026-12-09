@@ -10,7 +10,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-From one Haar phase take the first $k$ points of the map $t\mapsto k^2t\bmod1$ and form their normalized Fourier Gram determinant $D_k$ with $k^2$ frequencies. A companion result identifies its limiting distribution as a product over a Poisson process. We prove convergence of every positive moment of $-\log D_k$. The proof combines interpolation at colored, separated subsets with a uniform bound on the moments of the off-diagonal energy and a separate estimate for rare clusters. The limiting Jensen deficit lies between $0.77565368$ and $0.77566073$. At any fixed $k$, inverse moments are finite precisely for orders below $1/[k(k-1)]$; for the limit the threshold is $1/2$. We compute the leading fixed-$k$ probability of a small determinant from the phases where all orbit nodes coincide.
+From one Haar phase take the first $k$ points of the map $t\mapsto k^2t\bmod1$ and form their normalized Fourier Gram determinant $D_k$ with $k^2$ frequencies. A companion result identifies its limiting distribution as a product over a Poisson process. We prove convergence of every positive moment of $-\log D_k$. The proof combines interpolation at colored, separated subsets with a uniform bound on the moments of the off-diagonal energy and a separate estimate for rare clusters. The limiting Jensen deficit lies between $0.77565368$ and $0.77566073$. At any fixed $k$, inverse moments are finite precisely for orders below $1/[k(k-1)]$; for the limit the threshold is $1/2$. We compute the leading fixed-$k$ probability of a small determinant from the phases where all orbit nodes coincide. In the limiting Poisson model we obtain the full small-determinant probability, including its stretched exponential correction and positive multiplicative constant.
 \end{abstract}
 \tableofcontents
 \section*{The Gram determinant}
@@ -187,4 +187,91 @@ The corresponding logarithmic tails have the exact exponential rates
  \lim_{y\to\infty}\frac{\log\Pr(-\log D>y)}{y}=-\frac12.
 \]
 The finite result follows from (5), using either strict sublevels or a squeeze. For the limit, Markov's inequality at each $u<1/2$ gives the upper rate. For sufficiently small $x$, $1-s(x)^2\le Cx^2$ for some fixed $C>0$. A Poisson point in $(0,c e^{-y/2})$, with $0<c<C^{-1/2}$, forces $D<e^{-y}$ because the other factors are at most one. This event has probability $1-e^{-c e^{-y/2}}$, giving the lower rate. The fixed-$k$ far tail records the coherent collision of all $k$ orbit nodes. The limiting far tail already occurs when a single Poisson point comes close to the origin.
+\subsection*{A closed collision coefficient}
+
+The coefficient in (5) admits the product evaluation
+\[
+ C_k=K^{-k}(2\pi)^{2N}
+ \left[K^{\binom{k}{3}}\prod_{d=1}^{k-1}(K^d-1)^{k-d}\right]^2
+ \prod_{j=0}^{k-1}\frac{\binom{K+j}{2j+1}}{\binom{2j}{j}} .
+ \tag{7}
+\]
+For example $C_2=45\pi^2$. Formula (7) uses $k$ discrete polynomial norms in place of the $\binom{K}{k}$ frequency minors in the definition. The orthogonal polynomials here are monic Gram polynomials, the classical Hahn family with constant weights. \href{https://dlmf.nist.gov/18.19}{NIST Digital Library of Mathematical Functions, Hahn orthogonality and normalization}
+
+To verify the normalization, give real polynomials the inner product $\langle P,Q\rangle=\sum_{x=0}^{K-1}P(x)Q(x)$. By Cauchy–Binet, the sum of the squared frequency Vandermondes is the Gram determinant of $1,x,\ldots,x^{k-1}$. Changing to monic orthogonal polynomials gives a unit triangular change of basis, so the determinant is the product of their squared norms. Write $x^{\underline j}=\prod_{s=0}^{j-1}(x-s)$ and let $\delta_+P(x)=P(x+1)-P(x)$, $\delta_-P(x)=P(x)-P(x-1)$. Set
+\[
+ T_j(x)=x^{\underline j}(x-K)^{\underline j},\qquad
+ p_j(x)=\frac{j!}{(2j)!}\,\delta_+^j T_j(x).
+\]
+Taking $j$ differences shows that $p_j$ is monic of degree $j$. Expanding the differences, shifting the summation indices, and using the zeros of $T_j$ at $0,\ldots,j-1$ and $K,\ldots,K+j-1$ gives
+\[
+ \sum_{x=0}^{K-1}A(x)\delta_+^jT_j(x)
+ =(-1)^j\sum_{y=j}^{K-1}T_j(y)\delta_-^j A(y).
+\]
+This vanishes for $\deg A<j$. For $A(x)=x^j$ the backward difference is $j!$. Since $x^j-p_j$ has smaller degree, the squared norm is
+\[
+ \langle p_j,p_j\rangle
+ =\frac{(j!)^4}{(2j)!}\sum_{y=j}^{K-1}\binom{y}{j}\binom{K+j-1-y}{j}
+ =\frac{(j!)^4}{(2j)!}\binom{K+j}{2j+1}.
+\]
+The last identity counts $(2j+1)$-subsets of $\{0,\ldots,K+j-1\}$ by their middle element. Dividing the product of these norms by $\prod_{j<k}(j!)^2$ gives the last product of (7). Grouping $K^v-K^u=K^u(K^{v-u}-1)$ by $v-u$ gives the bracketed Vandermonde.
+
+There is also a large-$k$ equivalent for the leading coefficient in the fixed-$k$ sublevel law. Define $A_k=\lim_{\epsilon\downarrow0}\epsilon^{-1/(2N)}\Pr(D_k\le\epsilon)$. Then with $K=k^2$,
+\[
+ A_k\sim \frac{4k}{\pi e^{3/2}}\,K^{-(2k-1)/3}.
+ \tag{8}
+\]
+Indeed $\log\Delta(b)=(\sum_{j=1}^{k-1} j^2)\log K+O(k/K)$, since the correction is $\sum_{d<k,\ d\ge1}(k-d)\log(1-K^{-d})$. Write the numerator of $\binom{K+j}{2j+1}$ as $K^{2j+1}\prod_{r=1}^j(1-r^2/K^2)$ before dividing by $(2j+1)!$. Across all $j<k$ the logarithmic correction is $O(k^4/K^2)=O(1)$. Stirling's formula yields
+\[
+ \log\!\left((2j+1)!\binom{2j}{j}\right)
+ =2j\log j+(4\log2-2)j+O(\log(j+2))\quad(j\ge1).
+\]
+Dividing the sum over $1\le j<k$ by $2N$ gives $\log k+2\log 2-3/2+o(1)$, using $2\int_0^1 x\log x\,dx=-1/2$. Substitution into $A_k=2(K-1)C_k^{-1/(2N)}$ gives (8). The order of limits is part of the statement. The equivalent estimates the coefficient after $\epsilon$ has tended to zero for each $k$. A joint range of validity in $(k,\epsilon)$ would require another estimate.
+\section{The full tail of the limiting Poisson product}
+
+Set $Y=-\log D$, $\lambda=1/2$, $c=\sqrt{3}/(2\pi)$ and $A=2c$. Let $\nu$ be the image of Lebesgue measure on $(0,\infty)$ under $v(x)=-\log(1-s(x)^2)$, ignoring its zero set of measure zero. Write $\nu_0(dv)=c e^{-\lambda v}\,dv$ on $v>0$. The measure $\nu-\nu_0$ is positive and
+\[
+ B=\frac{c^{1/4}}{\sqrt{\pi}}\exp\!\left(-2c+
+      \int_0^\infty(e^{v/2}-1)(\nu-\nu_0)(dv)\right)
+\]
+is finite and strictly positive. For the limiting Poisson product,
+\[
+ \Pr(Y>y)\sim B\,y^{-3/4}\exp\!\left(-y/2+2\sqrt{cy}\right)
+ \quad (y\to\infty).
+ \tag{9}
+\]
+Equivalently one may take $y=\log(1/\epsilon)$ for the event $D<\epsilon$. This limit is taken in the law of $D$ after the dimension has gone to infinity. The correction $\exp(2\sqrt{cy})$ is invisible at the exponential scale of the earlier tail bound.
+
+\emph{The positive residual measure.} Write $h=1-s^2$ and $g=\sqrt h$. For independent uniforms $U,V$ on $[-1,1]$, $h(x)=\mathbb E[1-\cos(\pi x(U-V))]$. Differentiation, Cauchy--Schwarz, $\mathbb E(U-V)^2=2/3$ and $\sin^2 t\le2(1-\cos t)$ give $|h'(x)|\le(2\pi/\sqrt3)\sqrt{h(x)}$. Hence $|g'|\le\pi/\sqrt3$. On the first lobe $0<x<1$, $s$ decreases strictly from one to zero, since $\sin t-t\cos t=\int_0^t u\sin u\,du>0$ for $0<t<\pi$. Thus $g$ increases from zero to one with positive derivative in the interior. The inverse of $v=-2\log g$ on this lobe has absolute derivative $e^{-v/2}/(2g'(x(v)))\ge c e^{-v/2}$. All further lobes add positive mass, proving $\nu\ge\nu_0$.
+
+Near the origin $g(x)=(\pi/\sqrt3)x(1+O(x^2))$, with an odd analytic extension across zero and nonzero derivative there. Its local inverse gives $x(v)=A e^{-v/2}+O(e^{-3v/2})$ with differentiable power series in $e^{-v/2}$. For $x\ge1$ the jumps $v(x)$ are bounded since $|s(x)|\le1/\pi$. Thus for large $v$ the residual has density $O(e^{-3v/2})$. At the opposite end $\int_0^1 v\,\nu(dv)<\infty$ because $v(x)=O(x^{-2})$ as $x\to\infty$ and bounded jumps on compact $x$-intervals have finite integral.
+
+\emph{Splitting and convolution.} By independent Poisson superposition, $Y$ has the law of $Z+W$, independent nonnegative sums with jump intensities $\nu_0$ and $\nu-\nu_0$. The Poisson exponential formula and the preceding estimates give
+\[
+ \mathbb E e^{rW}=\exp\!\int_0^\infty (e^{rv}-1)(\nu-\nu_0)(dv)<\infty
+ \qquad (0\le r<3/2).
+\]
+For $Z$ the number of jumps is Poisson of mean $c/\lambda$, and their sizes are exponential of rate $\lambda$. Conditional on $n\ge1$ jumps their sum is gamma of shape $n$. Summing the densities gives, for $y>0$,
+\[
+ f_Z(y)=e^{-c/\lambda-\lambda y}\sum_{n\ge1}
+       \frac{c^n y^{n-1}}{n!(n-1)!}
+ =e^{-c/\lambda-\lambda y}\sqrt{c/y}\,I_1(2\sqrt{cy}).
+\]
+There is also an atom at zero. The standard modified Bessel asymptotic $I_1(t)\sim e^t/\sqrt{2\pi t}$ gives the density equivalent. Integrating its leading expression gives a tail equivalent equal to that expression divided by $\lambda$, since its logarithmic derivative tends to $-\lambda$. Therefore $\Pr(Z>y)$ has the right side of (9) with $B$ replaced by $e^{-2c}c^{1/4}/\sqrt\pi$. \href{https://dlmf.nist.gov/10.25.E2}{NIST DLMF, defining series}; \href{https://dlmf.nist.gov/10.40.E1}{large-argument asymptotic}.
+
+For each fixed $w\ge0$, $\Pr(Z>y-w)/\Pr(Z>y)\to e^{\lambda w}$. For $0\le w\le y$ the ratio is bounded by $e^{\lambda w}$: each positive integer-shape gamma survival is $e^{-\lambda y}$ times a polynomial with nonnegative coefficients. For $w>y$ use $\Pr(Z>y)\ge(1-e^{-c/\lambda})e^{-\lambda y}$, obtained by retaining the first exponential jump whenever the count is positive. These bounds are integrable against the law of $W$. Dominated convergence now multiplies the baseline equivalent by $\mathbb E e^{W/2}$, yielding (9). The independent residual law identifies the constant without extrapolating sampled tail probabilities.
+
+For a reproducible evaluation let $I_n=\int_0^\infty s(x)^{2n}\,dx$ (denoted $A_n$ in Section 5) and $b_n=\binom{2n}{n}/4^n$. The logarithm of the residual moment is
+\[
+ \log\mathbb E e^{W/2}
+   =\sum_{n\ge1}\left(b_n I_n-\frac{A}{2n+1}\right).
+\]
+Indeed $1-s(x)^2\le(x/A)^2$ by $1-\cos t\le t^2/2$ in the characteristic-function representation. The baseline jumps $-2\log(x/A)$ on $0<x<A$ push Lebesgue measure to $\nu_0$. For $0<u<1/2$, subtract the two finite Poisson log moments at $u$ in the original $x$ coordinate. Their integrand is nonnegative and increases to the difference at $u=1/2$. Expand $(1-z)^{-1/2}$ at $z=s^2$ and at $z=(1-(x/A)^2)_+$, with $(t)_+=\max(t,0)$. Their coefficientwise differences are nonnegative, so monotone convergence applies again. The beta integral gives $b_n\int_0^A(1-(x/A)^2)^n dx=A/(2n+1)$.
+
+The central binomial bound $b_n\le1/\sqrt{\pi n}$ follows from gamma log-convexity at $n+1/2$. Bound $I_n$ by $\sqrt3/(2\sqrt{\pi n})+\pi^{-2n}/(2n-1)$ using the Gaussian sinc bound on $(0,1)$ from Section 5 and the envelope $1/(\pi x)$ beyond one. The remainder after $N$ terms is then at most $c/(2N)+9^{-N}/8$, since $c/n-A/(2n+1)\le c/(2n^2)$. Summing 512 terms with rational enclosures gives
+\[
+             0.26269889 < B < 0.26276963 .
+\]
+The stated width bounds the error in the limiting constant. It supplies no finite-$y$ rate for the ratio in (9).
+
 \end{document}

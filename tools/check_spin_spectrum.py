@@ -174,10 +174,42 @@ def cylinder_spectra(basis, length, block_length, values):
     return spectra
 
 
+def check_quarter_turn_densities(basis, length, values, spectra):
+    """Check both signed densities by direct Gaussian-integer word and label powers."""
+    # At z=direction*i the density uses F(conj(z)). Each marked word has
+    # amplitude Y_0 + conj(z)*Y_1 at its only two nonzero offsets.
+    label_size = len(basis[0])
+    denominator = length * len(basis) * label_size * len(values)**2
+    cosine = (1, 0, -1, 0)
+    sine = (0, 1, 0, -1)
+    for direction, control in ((1, (F(647, 1728), F(67, 1728))),
+                               (-1, (F(715, 1728), F(7, 192)))):
+        word_power = label_power = 0
+        for vector in basis:
+            label_real = label_imag = 0
+            for word in vector:
+                (first, a, b), (second, c, d) = values[word]
+                require((first, second) == (0, 1), "quarter-turn control assumes offsets 0 and 1")
+                real, imag = a + direction * d, b - direction * c
+                word_power += real**2 + imag**2
+                label_real += real
+                label_imag += imag
+            label_power += label_real**2 + label_imag**2
+        direct = F(word_power, denominator), F(label_power, denominator * label_size)
+        require(direct == control, "incorrect direct quarter-turn word or label density")
+        reflected = tuple(
+            sum(a * cosine[h % 4] for h, a in real.items())
+            + direction * sum(b * sine[h % 4] for h, b in imag.items())
+            for real, imag in spectra
+        )
+        require(reflected == direct, "quarter-turn density has the wrong Fourier orientation")
+
+
 def check_complex_cylinder():
     lower, size = exterior_level([{0: 1}, {1: 1}], 1, 2, 3)
     values = centered_cylinder_rows(support(lower), size)
     f, g = cylinder_spectra(lower, size, size, values)
+    check_quarter_turn_densities(lower, size, values, (f, g))
     # Explicit signed witnesses distinguish orientation from its complex conjugate.
     require((f[0][1], f[1][1]) == (F(-7, 1728), F(-17, 1728)), "word lag +1")
     require((g[0][1], g[1][1]) == (F(5, 1728), F(1, 1728)), "label lag +1")
@@ -189,6 +221,8 @@ def check_complex_cylinder():
     require(observed_f[1][2 * size + 1] == F(-1, 51840), "imaginary upper lag +13")
     print(f"Five-bit complex cylinder: {sum(map(len, upper))} words, {len(upper)} labels, "
           f"{2 * length - 1} signed lags in both spectra; upper lag +13 has imaginary part -1/51840")
+    print("Word density at +i and -i: 647/1728 and 715/1728; "
+          "label density: 67/1728 and 7/192.")
 
 
 if __name__ == "__main__":

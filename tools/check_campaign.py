@@ -18,10 +18,30 @@ PATH_HEADERS = {
 REPORT_NAME = r"(?:pass-\d{4}(?:-[0-9a-f]+)?|\d{4}-[a-z-]+)\.md"
 
 
+def visible_lines(path):
+    """Mask top-level fenced examples and HTML comment blocks, preserving line numbers."""
+    closing_fence = None
+    in_comment = False
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if closing_fence:
+            if closing_fence.fullmatch(line):
+                closing_fence = None
+        elif in_comment or re.match(r"^ {0,3}<!--", line):
+            in_comment = "-->" not in line
+        else:
+            fence = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line)
+            if not fence or (fence[1][0] == "`" and "`" in fence[2]):
+                yield line
+                continue
+            marker = fence[1]
+            closing_fence = re.compile(rf" {{0,3}}{marker[0]}{{{len(marker)},}}[ \t]*")
+        yield ""
+
+
 def read_index(directory):
     reviews = {}
     listed = []
-    for line in (directory / "README.md").read_text(encoding="utf-8").splitlines():
+    for line in visible_lines(directory / "README.md"):
         if not re.match(r"^\|\s*\d", line):
             continue
         fields = [cell.strip() for cell in line.strip("|").split("|")]
@@ -48,7 +68,7 @@ def read_index(directory):
 
 
 def file_rows(report, revision):
-    lines = report.read_text(encoding="utf-8").splitlines()
+    lines = list(visible_lines(report))
     intro = next((line for line in lines if line.strip() and not line.startswith("#")), "")
     tree_link = re.search(re.escape(REPO_URL) + r"/tree/([0-9a-f]{40})/?\)", intro)
     code_pin = re.search(r"(?:Revision reviewed:|baseline is commit) `([0-9a-f]{40})`", intro)
@@ -58,8 +78,16 @@ def file_rows(report, revision):
 
     table_header = None
     column_count = 0
+    needs_delimiter = False
     found_row = False
     for number, line in enumerate(lines, start=1):
+        if needs_delimiter:
+            separators = line.strip().removeprefix("|").removesuffix("|").split("|")
+            if (len(separators) != column_count
+                    or not all(re.fullmatch(r":?-+:?", item.strip()) for item in separators)):
+                raise ValueError(f"{report.name}:{number}: invalid table delimiter")
+            needs_delimiter = False
+            continue
         if not line.startswith("|"):
             table_header = None
             continue
@@ -69,8 +97,9 @@ def file_rows(report, revision):
         if cell in PATH_HEADERS:
             table_header = cell
             column_count = 1 + len(rest.split("|"))
+            needs_delimiter = True
             continue
-        if not table_header or re.fullmatch(r":?-+:?", cell):
+        if not table_header:
             continue
         # Earlier columns contain paths and optional sizes. Preserve literal bars in final prose.
         fields = cells.split("|", column_count - 1)
@@ -91,6 +120,8 @@ def file_rows(report, revision):
             path = source[1]
         found_row = True
         yield path, disposition
+    if needs_delimiter:
+        raise ValueError(f"{report.name}: missing table delimiter")
     if not found_row:
         raise ValueError(f"{report.name}: report contains no file dispositions")
 

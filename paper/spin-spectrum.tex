@@ -6,14 +6,14 @@
 \newtheorem{lemma}{Lemma}
 \newcommand{\EE}{\mathbb E}
 \newcommand{\TT}{\mathbb T}
-\hypersetup{pdftitle={The measurable spectrum of the binary exterior-tower support shift},pdfauthor={0thernes research workspace}}
-\title{The measurable spectrum of the binary\\exterior-tower support shift}
+\hypersetup{pdftitle={Spectrum and measurable classification of the binary exterior-tower support shift},pdfauthor={0thernes research workspace}}
+\title{Spectrum and measurable classification of the\\binary exterior-tower support shift}
 \author{0thernes research workspace\\\small AI-assisted research manuscript}
 \date{December 8, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-For the entropy-maximizing measure of the binary exterior-tower support shift, we compute the full autocorrelation of the signed letter. Its spectral measure has a continuous density bounded away from zero. Every nonzero-lag correlation is nonpositive, and the sum of their absolute values is an explicit convergent product deficit. The two-letter observables at packet spacings detect eigenvalues of every block order. Consequently the same shift has the inverse limit of these cyclic rotations as a measurable factor. We prove that the odometer accounts for the entire measurable point spectrum. On its orthogonal complement the Koopman operator is a countably infinite sum of bilateral shifts. The calculations use the distinction between an ordered sample of packet labels and the unordered exterior basis label it determines.
+For the entropy-maximizing measure of the binary exterior-tower support shift, we compute the full autocorrelation of the signed letter. Its spectral measure has a continuous density bounded away from zero. Every nonzero-lag correlation is nonpositive, and the sum of their absolute values is an explicit convergent product deficit. The two-letter observables at packet spacings detect eigenvalues of every block order. Consequently the same shift has the inverse limit of these cyclic rotations as a measurable factor. We prove that the odometer accounts for the entire measurable point spectrum. On its orthogonal complement the Koopman operator is a countably infinite sum of bilateral shifts. An explicit coupling repairs duplicate packet labels. Its summable cost makes the shift a factor, over the block phase, of an independent process. We deduce a measurable product decomposition into the odometer and a Bernoulli shift of the computed entropy.
 \end{abstract}
 \tableofcontents
 
@@ -111,12 +111,12 @@ Both are bounded continuous nonnegative trigonometric polynomials. For $i>j$, th
  F_i=F_{i-1}-J_{i-1}(k_iH_i-1)/(K_i-1),
  \qquad J_i=A_iH_iJ_{i-1},\qquad K_i=k_i^2.
 \]
-At level $m$, phase averaging and independence of distinct top blocks identify $F_m$ as the spectral density of the centered marked observable in the lift of $\nu_m$. Since $0\le H_i\le1$,
+At level $m$, phase averaging and independence of distinct top blocks identify $F_m(\bar z)$ as the spectral density of the centered marked observable in the lift of $\nu_m$. Since $0\le H_i\le1$,
 \[
  \|F_i-F_{i-1}\|_\infty
  \le \|J_j\|_\infty(1-A_i)\prod_{j<s<i}A_s .
 \]
-The right-hand series telescopes. Thus $F_m$ converges uniformly, and each Fourier coefficient of the limit equals the corresponding correlation in the limiting lift: the marked observable and its translates are continuous functions of finitely many letters and a finite phase coordinate. This proves the claim, also for complex $b$.
+The right-hand series telescopes. Thus $F_m$ converges uniformly. With $Uu=u\circ S$ and $C(h)=\int z^h\,d\sigma$, the coefficient of $z^h$ in $F_m(z)$ is $C_m(h)$, explaining the reflection in the density for complex marks. The correlations converge in the limiting lift because the marked observable and its translates are continuous functions of finitely many letters and a finite phase coordinate. This proves the claim, also for complex $b$.
 
 Each $P_j$ has only finitely many atoms in its spectral measure. Thus every $b_j^*$ belongs to the closed orthogonal sum of the pure point and absolutely continuous subspaces in the common lift. Let $j\to\infty$. The lifted $b$ belongs to the same sum. Its correlations there equal its correlations in the base, so its spectral measure in the base has no singular continuous component. Bounded cylinders and their translates span a dense subspace of the base $L^2$. The singular continuous spectral subspace is therefore zero. The Riemann--Lebesgue lemma now gives the claimed decay for every continuous spectral measure.
 
@@ -131,13 +131,59 @@ Let $\mathcal D$ be the closed space of square-integrable functions of the lifte
 More explicitly, the Ces\`aro averages of $\lambda_j^{-h}b_j(S^hx)$ recover this projection in $L^2$ by the mean ergodic theorem and almost everywhere by Birkhoff on the $L_j$ residue classes. Its coefficient is nonzero by Lemma~\ref{lem:phase}. Dividing by that coefficient recovers $\exp(2\pi i p_j/L_j)$ from the two signed letters sampled along the orbit. This recovers the designated phase for this joining.
 \end{proof}
 
-This classifies the unitary operator on $L^2(\mu)$. Whether the shift itself is measurably isomorphic to a product of its odometer and a Bernoulli shift is a separate question.
+\section{The Bernoulli complement}\label{sec:bernoulli}
+Let $H=\lim_j L_j^{-1}\log |W_j|$ be the entropy computed in~\cite{words}, where $W_j$ is the set of supported level-$j$ words. In particular $0<H<\log 2$. We construct a joint process for all levels to answer the isomorphism question.
 
-\begin{thebibliography}{5}
+\begin{lemma}\label{lem:repair}
+For $1\le k\le K$, couple $k$ independent uniform labels from an alphabet of size $K$ to a uniform ordered sample without replacement. The minimum expected fraction of unequal slots over all such couplings is
+\[
+ d_{K,k}=1-\frac Kk\left[1-(1-1/K)^k\right]\le\frac{k-1}{2K}.
+\]
+\end{lemma}
+\begin{proof}
+Let $D$ be the number of distinct input labels. Preserve the first occurrence of each. Fill the remaining $k-D$ slots with a uniformly ordered sample without replacement from the complement of the entire input set. The output is injective. Its law is invariant under all label permutations, which act transitively on ordered injections, so it has the required uniform distribution. Every injection differs from this input in at least $k-D$ slots, and the construction attains this bound on each input. The expected value of $D$ follows by summing the probabilities that individual labels occur. The number of changes is at most the number of equal input pairs, whose expected value is $\binom{k}{2}/K$.
+\end{proof}
+
+\begin{theorem}\label{thm:product}
+With its unique maximizing measure, the binary exterior-tower shift is measurably isomorphic over its designated phase to the product of its odometer and a two-sided Bernoulli shift of entropy $H$. In particular, the entropy and the group of measurable eigenvalues together classify these measured shifts up to isomorphism within this family.
+\end{theorem}
+\begin{proof}
+Independently sample a Haar odometer phase $p$ and an i.i.d.\ sequence indexed by $\mathbb Z$ whose symbol at each site contains one fair bit and countably many independent uniform variables on $[0,1]$. Use the bits as $X_0$. Level-$j$ blocks begin at sites congruent to $-p\bmod L_j$. Since $L_{j-1}$ divides $L_j$, these grids are nested. At each left endpoint reserve separate independent randomness for each level. A finite uniform choice, including a word realization conditional on its label, is a measurable function of such randomness. All the rules below commute with the left shift and $p\mapsto p+1$.
+
+Given $p$, suppose the designated level-$(j-1)$ words in $X_{j-1}$ are independent and uniform. In each upper block group them into $k_j$ packets, each containing $r_j$ words. Disjoint equal-size basis supports give independent uniform packet labels among $K_j$. Apply Lemma~\ref{lem:repair} independently to each upper block. Keep the words at the preserved slots. For a changed packet, draw fresh lower words independently from the supports of the components of its new label. Given the complete input and output \emph{label} lists, retained and fresh word realizations are independent with their prescribed conditional laws. Those laws depend only on the output labels. Integrating out the input labels consequently gives exactly the uniform upper word law. Distinct upper blocks use disjoint lower blocks and independent new seeds. This establishes the induction and identifies $(X_j,p)$ with the lifted $\nu_j$ used in Theorem~\ref{thm:koopman}.
+
+By stationarity and the uniform phase, a fixed site belongs to a changed packet with probability $d_{K_j,k_j}$. In particular the probability of a change of its bit is at most that number. As $K_j=k_j^2$ and $k_{j+1}\ge k_j^2$, these probabilities are summable. Borel--Cantelli gives eventual constancy simultaneously at all sites, so $X=\lim_j X_j$ exists almost surely and is an equivariant measurable function of $(p,\mathrm{i.i.d.})$. For a window of $n$ consecutive sites one obtains the explicit coupling bound
+\[
+ \Pr[X_{[0,n)}\ne (X_j)_{[0,n)}]\le
+ n\sum_{i>j}d_{K_i,k_i}\le\frac{n}{2(k_{j+1}-1)}.
+\]
+The final inequality sums a geometric series using $k_{j+1+a}\ge k_{j+1}^{2^a}\ge k_{j+1}^{a+1}$. The marginal of $X$ is $\mu$ by convergence on cylinders. Almost sure convergence of the pairs identifies the joint law of $(X,p)$ as a canonical limiting lift. By the phase-recovery theorem above, $p$ is measurable from $X$ almost surely.
+
+At a specified within-packet coordinate the old and the new labels in a changed slot are a uniform ordered pair of distinct labels, by relabeling symmetry. The old and new realizations there are conditionally independent given those labels. The population of coordinate mean spins has mean zero and second moment $v_{j-1}$, so their conditional-on-change mean spin product is $-v_{j-1}/(K_j-1)$. Averaging over slots and converting the spin product to a bit mismatch gives the exact one-stage cost of this coupling,
+\[
+ \Pr[X_j(0)\ne X_{j-1}(0)]
+ =\frac{d_{K_j,k_j}}2\left(1+\frac{v_{j-1}}{K_j-1}\right).
+\]
+The minimization in Lemma~\ref{lem:repair} concerns packet labels. This bit cost is evaluated for the stated independent resampling rule.
+
+On the input product, the sigma-algebra generated by $(p,X)$ is therefore an intermediate invariant sigma-algebra between the phase and the full product. The full transformation is ergodic since the odometer is ergodic and the independent shift is mixing. It is relatively Bernoulli over the phase by construction. The intermediate-factor theorem of Thouvenot, in the form of Danilenko and Park~\cite[Lemma 4.7, Definition 3.5]{dp}, gives an independent invariant Bernoulli complement generating the intermediate system together with the phase. The theorem applies to sub-sigma-algebras, including the standard probability alphabet used here. As the joint law is a graph over $X$, this is the asserted product decomposition of the original system. Entropy adds under independent products and the odometer has zero entropy, so the complement has entropy $H$.
+
+By Ornstein's isomorphism theorem~\cite{ornstein}, the complement can be taken to be a binary Bernoulli shift with probability $a\in(0,1/2)$ determined by $-a\log a-(1-a)\log(1-a)=H$. For two towers with equal eigenvalue groups, each block order of either divides some block order of the other, by Theorem~\ref{thm:all} applied to its primitive root. Reduction along these cofinal divisibility chains gives inverse phase isomorphisms commuting with addition by one. Equality of entropies then supplies the isomorphism on the Bernoulli coordinates. Necessity follows from invariance of entropy and measurable eigenvalues.
+\end{proof}
+
+The coupling gives a finite-level sampler with a window error bound. The independent complement comes from a measurable isomorphism theorem. Finitary coding and topological classification remain open here.
+
+
+\enlargethispage{2\baselineskip}
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
 \bibitem{construction} faddat, OpenAI Astra, Gemini 4 Neon and Hydrogen collaborators. \emph{Dales--\.Zelazko conjecture: submitted exterior-tower construction}. \href{https://github.com/lefttosolve2/open-math-agents/pull/227766}{Formal submission and manuscript}.
 \bibitem{words} 0thernes research workspace. \emph{The language of nonzero products in the exterior tower}, Sections 2, 3 and 8. \href{https://github.com/0thernes/dales-zelazko-exterior-tower/blob/b8b639f11733c69652b8f3dddfa9c1461bfdd1bb/research/pdf-audit.md}{Companion proofs}.
 \bibitem{marginals} 0thernes research workspace. \emph{The first detectable correlation in the exterior-tower shift}. \href{https://github.com/0thernes/dales-zelazko-exterior-tower/blob/b8b639f11733c69652b8f3dddfa9c1461bfdd1bb/research/local-marginals.md}{Exact finite marginals}.
 \bibitem{diffraction} M. Baake, T. Spindeler and N. Strungaru. Diffraction of compatible random substitutions in one dimension. \emph{Indagationes Mathematicae} 29 (2018). \href{https://doi.org/10.1016/j.indag.2018.05.008}{doi:10.1016/j.indag.2018.05.008}.
 \bibitem{sinai} A. Quas and T. Soo. A monotone Sinai theorem. \emph{Annals of Probability} 44 (2016), 107--130. See the introduction for the classical Sinai factor theorem. \href{https://arxiv.org/abs/1311.6070}{arXiv:1311.6070}.
+\bibitem{dp} A. I. Danilenko and K. K. Park. Generators and Bernoullian factors for amenable actions and cocycles on their orbits. \emph{Ergodic Theory and Dynamical Systems} 22 (2002), 1715--1745. \href{https://doi.org/10.1017/S014338570200072X}{Publisher}. \href{https://ilt.kharkov.ua/bvi/structure/depart_e/d25/danilenko/rev-ent.pdf}{Author version, Lemma 4.7}.
+\bibitem{ornstein} D. Ornstein. Bernoulli shifts with the same entropy are isomorphic. \emph{Advances in Mathematics} 4 (1970), 337--352. \href{https://doi.org/10.1016/0001-8708(70)90029-0}{Publisher}.
 \end{thebibliography}
 \end{document}

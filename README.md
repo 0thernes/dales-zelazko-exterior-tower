@@ -22,7 +22,9 @@ The positive result extends on paper to every algebra with finite-dimensional se
 
 **An affine tensor has a disk slightly larger than the unit disk.** In the printed tower its radius satisfies $1<R<\exp(2^{-523})$. Every rational phase eventually gives zero, and almost every phase has exponential decay. Phases with a positive limiting growth rate have Haar measure zero, yet their Hausdorff dimension lies strictly between $1-2^{-521}$ and one. The exact dimension of the phases attaining the maximum rate $\log R$ remains open. [Affine endpoint paper](papers/affine-endpoint/affine-endpoint.pdf) · [Proof and hypotheses](research/affine-endpoint.md)
 
-**The first affine block has rare collapses.** All positive moments of the negative logarithm of its Gram determinant converge. Its inverse moments behave differently: for every fixed order between zero and one half, the limiting inverse moment is finite although the finite-block inverse moment is infinite for all sufficiently large blocks. The limiting Jensen deficit is between 0.77565368 and 0.77566073. [Proof and exact small-determinant tail](paper/affine-log-moments.pdf) · [Executable enclosure](tools/check_jensen_limit.py)
+**The support shift splits into a clock and independent randomness.** With its unique entropy-maximizing measure, the binary shift is measurably isomorphic to its block odometer times a Bernoulli shift. The construction preserves the first occurrence of each packet label and resamples duplicate slots. A summable bound on changes gives an explicit error bound for every finite window. Entropy and the block eigenvalue group classify the resulting measured systems within this family. [Product theorem and proof, §6](paper/spin-spectrum.pdf) · [Run the exact coupling](tools/check_block_repair.py)
+
+**The first affine block has rare collapses.** All positive moments of the negative logarithm of its Gram determinant converge. Its inverse moments behave differently: for every fixed order between zero and one half, the limiting inverse moment is finite although the finite-block inverse moment is infinite for all sufficiently large blocks. The limiting Jensen deficit is between 0.77565368 and 0.77566073. For the limiting law, we compute the full tail probability down to its multiplicative constant. The leading coefficient of the finite-dimensional tail has a closed product formula and a large-dimension equivalent after taking the fixed-dimension tail limit. [Proof and exact small-determinant tail](paper/affine-log-moments.pdf) · [Executable enclosure](tools/check_jensen_limit.py)
 
 The submitted counterexample also passed **nanoda**, a separately implemented Rust kernel. It checked all 54,927 declarations in the exported proof dependency closure. Replacing the final theorem’s proof with an invalid reference made the same checker reject it. [Independent replay and reproduction](audit/nanoda.md) · [Recorded verdicts](evidence/nanoda-replay.txt)
 
@@ -65,8 +67,10 @@ python -B tools/check_affine_endpoint.py
 python -B tools/check_lamplighter.py
 python -B tools/check_marginals.py
 python -B tools/check_spin_spectrum.py
+python -B tools/check_block_repair.py
 python -B tools/check_affine_collisions.py
 python -B tools/check_jensen_limit.py
+python -B tools/check_poisson_tail.py
 python -B tools/check_campaign.py
 python -B tools/check_principal_ideals.py
 python -B tools/check_matrix_pencil.py
@@ -105,6 +109,8 @@ A word containing the symbol 2 falls outside the binary alphabet. The command be
 ~~~sh
 python src/word_index.py 02 --multiplier 128
 ~~~
+
+To sample the same window at three successive stages of the scaled binary tower, run `python -B tools/check_block_repair.py --window 48 --seed 17`. The three bit strings show which bits each repair changed. Omit the seed for a fresh draw. The default command exhaustively checks the two finite word distributions against signed exterior expansions.
 
 ## An exact finite example
 

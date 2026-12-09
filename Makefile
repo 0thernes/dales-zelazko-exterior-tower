@@ -15,8 +15,10 @@ verify:
 	python -B tools/check_lamplighter.py
 	python -B tools/check_marginals.py
 	python -B tools/check_spin_spectrum.py
+	python -B tools/check_block_repair.py
 	python -B tools/check_affine_collisions.py
 	python -B tools/check_jensen_limit.py
+	python -B tools/check_poisson_tail.py
 	python -B tools/check_principal_ideals.py
 	python -B tools/check_matrix_pencil.py
 	python -B tools/check_second_stage.py

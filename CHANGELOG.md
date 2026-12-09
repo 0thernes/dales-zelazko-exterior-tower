@@ -1,12 +1,16 @@
 # Change history
 
+## Unreleased
+
+Proved the Bernoulli decomposition over the recovered odometer and classified the measured support shifts within the tower family. Corrected the spectral-density orientation for complex marks. Evaluated the fixed-dimension small-determinant prefactor as a closed product and derived its large-dimension equivalent. Identified a positive exponential-jump component of the limiting determinant law and obtained its full tail equivalent. [Product theorem](paper/spin-spectrum.pdf) · [Collision coefficient](paper/affine-log-moments.pdf)
+
+Computed the complete measurable spectrum of the support shift. The signed letter has a continuous density, and two-letter averages recover the periodic phases. On the affine Fourier orbit the first-stage Gram determinant has a Poisson product limit. All positive logarithmic moments converge, although the finite and limiting thresholds for inverse moments differ. [Spin-spectrum paper](paper/spin-spectrum.pdf) · [Collision law](paper/affine-collisions.pdf) · [Logarithmic moments](paper/affine-log-moments.pdf)
+
 ## 0.3.0 — December 8, 2026
 
 Five indexed whole-tree reviews are recorded. The fifth repaired redirected theorem logs, signed Fourier bins, the default Make goal and concurrent output state. Rust independently checked the scaled two-block boundary by subset recurrence. A Moonlab native state-vector calculation checked the finite singlet projections. [Review 5](audit/campaign/pass-0005-f770065.md) · [Moonlab evidence](evidence/moonlab-singlet.txt)
 
 A one-dimensional increase in the matrix size at the first exterior threshold raises the maximum nilpotence index by a factor exceeding $2^{2^{524}}$ for the minimal first multiplier. Two proofs cover the first transition. A generic division algebra argument extends the exact second-stage index through $d^2\le r_2$ and gives fixed-length block generation for every $d>2^{511}$ in this example. The same proof gives an upward propagation theorem for arbitrary rational polynomial families starting at size two or above. Scaled integer witnesses reach degrees 382 and 958, with the latter using five-dimensional coefficients beyond the raw four-letter-word spanning range. [Transition theorem](research/second-stage-transition.md) · [Cropped alternator proof](research/cropped-alternator.md) · [Finite witness](tools/check_second_stage.py)
-
-Computed the complete measurable spectrum of the support shift. The signed letter has a continuous density, and two-letter averages recover the periodic phases. On the affine Fourier orbit the first-stage Gram determinant has a Poisson product limit. All positive logarithmic moments converge, although the finite and limiting thresholds for inverse moments differ. [Spin-spectrum paper](paper/spin-spectrum.pdf) · [Collision law](paper/affine-collisions.pdf) · [Logarithmic moments](paper/affine-log-moments.pdf)
 
 The expanded affine paper bounds the Hausdorff dimension of phases with a positive growth limit strictly between $1-2^{-521}$ and one. It gives an exact dimension formula at an existential positive growth rate. [Revised paper](papers/affine-endpoint/affine-endpoint.pdf) · [Proof and definitions](research/affine-endpoint.md#7-entropy-and-the-dimension-of-positive-fourier-growth)
 

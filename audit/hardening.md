@@ -76,7 +76,7 @@ The exact finite controls check Parseval rank six and mean normalized Gram deter
 
 ## Revised affine endpoint paper
 
-The nine-page revised edition adds the entropy and Hausdorff dimension arguments. Its PDF SHA-256 is `4c91bfed3940e2532a72f361291f82d7e8992bad55ca0aca9792460bd1dbd9f8`. Two builds using the recorded epoch produced identical bytes. All nine pages were rendered for inspection and yielded extractable text. The PDF contains 23 link annotations. The seven-page edition remains in the immutable v0.2.0 release. [Revised paper](../papers/affine-endpoint/affine-endpoint.pdf) · [Released edition](https://github.com/0thernes/dales-zelazko-exterior-tower/releases/download/v0.2.0/affine-endpoint.pdf)
+The nine-page revised edition adds the entropy and Hausdorff dimension arguments. Its PDF SHA-256 is `4c91bfed3940e2532a72f361291f82d7e8992bad55ca0aca9792460bd1dbd9f8`. Two builds using the recorded epoch produced identical bytes. All nine pages were rendered for inspection and yielded extractable text. The PDF contains 23 link annotations. The seven-page edition remains in the immutable v0.2.0 release. [Nine-page edition at its reviewed commit](https://github.com/0thernes/dales-zelazko-exterior-tower/blob/b8b639f11733c69652b8f3dddfa9c1461bfdd1bb/papers/affine-endpoint/affine-endpoint.pdf) · [Released edition](https://github.com/0thernes/dales-zelazko-exterior-tower/releases/download/v0.2.0/affine-endpoint.pdf)
 
 Separate mathematical reviews checked the entropy inequalities on clopen binary cylinders, the passage through ergodic decomposition, the correspondence at dyadic endpoints and the covering depth in the strict dimension bound. The result identifies at least one positive exponent with an exact level-set dimension. Its value and its relationship to the maximizing exponent remain undetermined. [Detailed argument](../research/affine-endpoint.md#7-entropy-and-the-dimension-of-positive-fourier-growth)
 
@@ -86,8 +86,14 @@ The Windows checkout based on commit 62ced38 reproduced the four pre-existing pa
 
 | Manuscript | Pages | PDF bytes | SHA-256 |
 |---|---:|---:|---|
-| [Measurable spectrum of the support shift](../paper/spin-spectrum.pdf) | 6 | 89,453 | 90efeffddde129da6cbfb40164904c14b4036f82498c126bd6fd810fa08ea31e |
+| [Measurable spectrum of the support shift](https://github.com/0thernes/dales-zelazko-exterior-tower/blob/4d0588fefe3c45892a2bf93f752475b23e31bcf4/paper/spin-spectrum.pdf) | 6 | 89,453 | 90efeffddde129da6cbfb40164904c14b4036f82498c126bd6fd810fa08ea31e |
 | [Affine collision law](../paper/affine-collisions.pdf) | 7 | 104,587 | bd66a9e5caf226b2c4c939e3d65e7688ea39ef993512ec7d373f894f4fafc16b |
-| [Logarithmic and inverse moments](../paper/affine-log-moments.pdf) | 6 | 99,073 | d20bf2b5d28ff14978f602341330db77f6b2837138471900338cdbd72b809604 |
+| [Logarithmic and inverse moments](https://github.com/0thernes/dales-zelazko-exterior-tower/blob/4d0588fefe3c45892a2bf93f752475b23e31bcf4/paper/affine-log-moments.pdf) | 6 | 99,073 | d20bf2b5d28ff14978f602341330db77f6b2837138471900338cdbd72b809604 |
 
 Python 3.12.10 ran 56 unit tests with one POSIX-only skip. The pinned Rust calculation agreed on 8,190 window coordinates. A nonlinear complex observable on 311,040 finite words verified all 47 signed lags, including a nonreal coefficient. Two exact methods gave the first-stage second determinant moment at wedge order four of 77144795/134217728. The Jensen checker summed 512 rational terms and enclosed the infinite remainder analytically. The convergence theorems and full measurable spectrum are paper proofs. The finite calculations, compiler receipts and article builds establish different claims. [Claim ledger](../CLAIMS.md) · [Whole-tree review](campaign/pass-0007-b8b639f.md)
+
+## Bernoulli decomposition and Poisson determinant tail
+
+Two isolated cached Tectonic builds of each updated source at epoch 1796716800 produced identical PDF bytes. Each of the 17 pages rendered and yielded text. The eight-page [spectrum and classification paper](../paper/spin-spectrum.pdf) has 40 link annotations and SHA-256 `dc49ba5a0722a74f85b939c665e21b7a14a0d63ff9f1bc8f113ac9c0b8d8a536`. The nine-page [determinant and tail paper](../paper/affine-log-moments.pdf) has 20 link annotations and SHA-256 `ce999e31310ac6dee893ae16acf42b348c0ec44339bc0706df5450ab3b10106d`.
+
+The local Python 3.12 suite ran 65 tests with one POSIX-specific skip on Windows. The full Make verification command list, including the Rust comparison, passed. The [coupling checker](../tools/check_block_repair.py) enumerated both scaled stages, including every retained and resampled word. The observed word laws were uniform on 12 and 20,160 words. Exact mean bit differences were 1/12 and 53/7560. The [tail checker](../tools/check_poisson_tail.py) used 512 exact Eulerian terms and analytic remainder bounds to enclose the multiplicative constant between 0.26269889 and 0.26276963. The existence of the Bernoulli complement and the probability equivalent are analytic results. [Inputs and frozen review](campaign/pass-0008-4d0588f.md)

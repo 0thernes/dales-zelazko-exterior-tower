@@ -108,6 +108,7 @@ class CampaignInventory(unittest.TestCase):
 
     def test_middle_metadata_cannot_replace_final_disposition(self):
         self.change(self.part, "| Pinned source | Result |", "| Pinned source | Lines | Result |")
+        self.change(self.part, "|---|---|", "|---|---|---|")
         self.change(self.part, "| Checked. |", "| 10 | |")
         with self.assertRaisesRegex(ValueError, "missing file disposition"):
             campaign.validate(self.root)
@@ -122,6 +123,26 @@ class CampaignInventory(unittest.TestCase):
         self.add_review("0002")
         with self.assertRaisesRegex(ValueError, "duplicate review 0001"):
             campaign.validate(self.root)
+
+    def test_hidden_tables_do_not_supply_dispositions_or_index_rows(self):
+        for path, message in ((self.index, "list each published review"),
+                              (self.part, "no file dispositions")):
+            original = path.read_text(encoding="utf-8")
+            intro, table = ("", original) if path == self.index else original.split("\n\n", 1)
+            for start, end in ((" ````markdown", "````"), (" ~~~", "  ~~~~"), ("<!--", "-->")):
+                with self.subTest(path=path.name, start=start):
+                    path.write_text(f"{intro}\n\n{start}\n{table}{end}\n", encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, message):
+                        campaign.validate(self.root)
+            path.write_text(original, encoding="utf-8")
+
+    def test_report_requires_correctly_sized_delimiter(self):
+        original = self.part.read_text(encoding="utf-8")
+        for delimiter in ("", "|---|", "|---|---|---|", "|---|text|", "||---|---|"):
+            with self.subTest(delimiter=delimiter):
+                self.part.write_text(original.replace("|---|---|", delimiter), encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "invalid table delimiter"):
+                    campaign.validate(self.root)
 
     def test_different_review_at_same_revision_and_unrelated_markdown(self):
         self.add_review("0002", "Used a different example with |x| = 1.")

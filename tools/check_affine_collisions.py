@@ -50,6 +50,44 @@ def gram_coefficients(k):
     return {exponent: value for exponent, value in coefficients.items() if value}
 
 
+def collision_prefactor(k):
+    """Return C_k/(2*pi)^(k*(k-1)) from the discrete Gram polynomial norms."""
+    base = k * k
+    orbit_vandermonde = base**comb(k, 3) * prod(
+        (base**d - 1)**(k - d) for d in range(1, k)
+    )
+    normalized_norms = prod(
+        Fraction(comb(base + j, 2*j + 1), comb(2*j, j)) for j in range(k)
+    )
+    return Fraction(orbit_vandermonde**2, base**k) * normalized_norms
+
+
+def check_prefactor_moment_matrix(k):
+    """Independent integer Hankel determinant via fraction-free elimination."""
+    base = k * k
+    moments = [sum(a**j for a in range(base)) for j in range(2*k - 1)]
+    matrix = [[moments[i+j] for j in range(k)] for i in range(k)]
+    previous = 1
+    for i in range(k - 1):
+        # All leading minors are positive Gram determinants on distinct nodes.
+        pivot = matrix[i][i]
+        for r in range(i + 1, k):
+            for c in range(i + 1, k):
+                numerator = pivot * matrix[r][c] - matrix[r][i] * matrix[i][c]
+                matrix[r][c], remainder = divmod(numerator, previous)
+                if remainder:
+                    raise ArithmeticError("inexact fraction-free elimination")
+        previous = pivot
+    orbit = [base**i for i in range(k)]
+    orbit_vandermonde = prod(v-u for u, v in combinations(orbit, 2))
+    independent = Fraction(
+        orbit_vandermonde**2 * matrix[-1][-1],
+        base**k * prod(factorial(j) for j in range(k))**2,
+    )
+    if independent != collision_prefactor(k):
+        raise AssertionError(("Hankel determinant and closed product", k))
+
+
 def check_full_collision(k, coefficients):
     """Compare derivatives in the angle variable with a sum of squared minors."""
     base = k * k
@@ -69,6 +107,9 @@ def check_full_collision(k, coefficients):
     expected = factorial(order) * vandermonde(orbit)**2 * squared_minors
     if scaled_derivative != expected or expected <= 0:
         raise AssertionError(("full-collision leading coefficient", k))
+    direct = Fraction((-1)**pairs * moment, factorial(order) * base**k)
+    if direct != collision_prefactor(k):
+        raise AssertionError(("Laurent derivative and closed product", k))
     print(f"k={k}: {comb(base, k)} squared minors, first nonzero derivative at order {order}")
 
 
@@ -156,6 +197,9 @@ def quadrature_moments(k):
 
 
 def main():
+    for k in range(2, 17):
+        check_prefactor_moment_matrix(k)
+    print("k=2..16: closed full-collision prefactors match integer Hankel determinants")
     for k, q, expected in [
         (2, 2, Fraction(1, 8)), (3, 3, Fraction(25, 243)),
         (4, 2, Fraction(707, 4096)), (4, 4, Fraction(719, 8192)),
