@@ -41,12 +41,14 @@ def require(condition: bool, message: str) -> None:
 
 
 def ancestor_sets(parents: tuple[int, ...]) -> list[set[int]]:
+    require(all(type(parent) is int and 0 <= parent <= len(parents) for parent in parents),
+            "invalid return-tree parent index")
     ancestors = []
     for vertex in range(len(parents) + 1):
         seen = {vertex}
         while vertex != 0:
             vertex = parents[vertex - 1]
-            require(0 <= vertex <= len(parents) and vertex not in seen, "invalid return tree")
+            require(vertex not in seen, "cycle in return tree")
             seen.add(vertex)
         ancestors.append(seen)
     return ancestors
@@ -70,6 +72,10 @@ def multiply(left: Entry, right: Entry, degree: int) -> Entry | None:
 def model(shape: Shape, degree: int):
     ancestors = ancestor_sets(shape.parents)
     core_size = len(ancestors)
+    require(type(degree) is int and degree >= 1, "truncation degree must be a positive integer")
+    require(type(shape.isolated) is int and shape.isolated >= 0, "invalid isolated vertex count")
+    require(len(shape.heads) == 2 and all(type(v) is int and 0 <= v < core_size for v in shape.heads),
+            "the two marked arrows must end at core vertices")
     total = core_size + shape.isolated
     letters = "xy"
     words = ["".join(w) for n in range(1, degree + 1) for w in product(letters, repeat=n)]
@@ -86,7 +92,7 @@ def model(shape: Shape, degree: int):
     generators = [Entry(child, parent) for child, parent in enumerate(shape.parents, start=1)]
     generators.extend(Entry(0, head, letter) for head, letter in zip(shape.heads, letters))
     for index, (row, col) in enumerate(shape.extra_edges):
-        require(0 <= row < total and 0 <= col < total, "invalid added arrow")
+        require(all(type(v) is int and 0 <= v < total for v in (row, col)), "invalid added arrow")
         arrow = Entry(row, col, extra=index)
         generators.append(arrow)
         basis.append(arrow)

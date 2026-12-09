@@ -8,16 +8,14 @@ lengths to have the same degree, so those must also be compared.
 
 import argparse
 import json
-import sys
 from collections import Counter, deque
 from itertools import product
-from pathlib import Path
 
 if __package__:
     from .check_quiver_growth import components, graph_certificate, validate
 else:
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from check_quiver_growth import components, graph_certificate, validate
+
 from src.exact_json import format_record
 
 
@@ -64,8 +62,8 @@ def first_collision_by_count(matrix):
     return None
 
 
-def separating_weights(matrix, edges):
-    cert = graph_certificate(matrix)
+def separating_weights(matrix, edges, certificate=None):
+    cert = graph_certificate(matrix) if certificate is None else certificate
     if "free_loops" in cert or cert["max_cycles_on_path"] > 1:
         return None
     block = {v: k for k, part in enumerate(components(matrix)) for v in part}
@@ -103,8 +101,10 @@ def check_weights(edges, weights, depth):
 
 def check(matrix):
     matrix = validate(matrix)
-    edges = outgoing(matrix)
-    pair = shortest_collision(edges)
+    # Two copies of each arrow type preserve a shortest collision. For two
+    # walks, only equality of their labels at each simultaneous step matters.
+    witnesses = outgoing([[min(2, count) for count in row] for row in matrix])
+    pair = shortest_collision(witnesses)
     length = first_collision_by_count(matrix)
     if pair is None:
         if length is not None:
@@ -115,13 +115,18 @@ def check(matrix):
                 (left[0][0], left[-1][1]) != (right[0][0], right[-1][1])):
             raise ArithmeticError("shortest witness disagrees with exact-length counts")
         for path in pair:
-            if any(a not in edges[a[0]] for a in path) or any(a[1] != b[0] for a, b in zip(path, path[1:])):
+            if any(a not in witnesses[a[0]] for a in path) or any(a[1] != b[0] for a, b in zip(path, path[1:])):
                 raise ArithmeticError("witness does not compose")
-    weights = separating_weights(matrix, edges)
+    cert = graph_certificate(matrix)
+    weights = None
+    depth = 2 * len(matrix) + 3
+    walks = None
+    if "free_loops" not in cert and cert["max_cycles_on_path"] <= 1:
+        edges = outgoing(matrix)
+        weights = separating_weights(matrix, edges, cert)
+        walks = check_weights(edges, weights, depth)
     if pair is None and weights is None:
         raise ArithmeticError("unit weights separate paths but the structural criterion disagrees")
-    depth = 2 * len(matrix) + 3
-    walks = check_weights(edges, weights, depth) if weights is not None else None
     return {"shortest_length_collision": length, "paths": pair,
             "positive_arrow_weights": None if weights is None else list(weights.items()),
             "weighted_check_depth": depth, "weighted_paths_checked": walks}

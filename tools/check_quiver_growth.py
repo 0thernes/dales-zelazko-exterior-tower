@@ -11,6 +11,7 @@ from pathlib import Path
 
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from src.exact_json import format_rational, format_record
 
 
@@ -191,6 +192,10 @@ def poles(denominator):
     return order, interior
 
 
+def coefficient_text(value):
+    return format_rational(value)
+
+
 def check(matrix):
     matrix = validate(matrix)
     counts = path_counts(matrix, 2 * len(matrix) + 3)
@@ -210,8 +215,8 @@ def check(matrix):
                     raise AssertionError(("invalid loop", edge, nxt))
     elif inside or at_one != cert["max_cycles_on_path"]:
         raise AssertionError((matrix, cert, q))
-    return {"certificate": cert, "numerator_ascending": list(map(format_rational, p)),
-            "denominator_ascending": list(map(format_rational, q)), "poles_in_open_unit_interval": inside,
+    return {"certificate": cert, "numerator_ascending": list(map(coefficient_text, p)),
+            "denominator_ascending": list(map(coefficient_text, q)), "poles_in_open_unit_interval": inside,
             "pole_order_at_one": at_one, "path_counts": counts}
 
 

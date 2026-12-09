@@ -7,14 +7,18 @@ from itertools import combinations
 
 def basis_paths(vertices, edges, depth):
     """A basis path records its endpoints and complete arrow sequence."""
+    outgoing = [[] for _ in range(vertices)]
+    for arrow, (source, target) in enumerate(edges):
+        if not all(type(v) is int and 0 <= v < vertices for v in (source, target)):
+            raise ValueError("edge endpoint outside the given vertices")
+        outgoing[source].append((arrow, target))
     frontier = [(i, i, ()) for i in range(vertices)]
     paths = frontier.copy()
     for _ in range(depth):
         frontier = [
             (s, t, word + (arrow,))
             for s, u, word in frontier
-            for arrow, (v, t) in enumerate(edges)
-            if u == v
+            for arrow, t in outgoing[u]
         ]
         paths.extend(frontier)
     return paths

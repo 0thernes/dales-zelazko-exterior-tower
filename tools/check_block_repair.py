@@ -17,12 +17,12 @@ else:
 
 def repair_labels(proposed, alphabet_size, randrange):
     """Preserve first occurrences and uniformly fill repeated slots from unused labels."""
-    if not 1 <= len(proposed) <= alphabet_size:
+    if type(alphabet_size) is not int or not 1 <= len(proposed) <= alphabet_size:
         raise ValueError("require 1 <= number of slots <= alphabet size")
     seen = set()
     repeated = []
     for position, label in enumerate(proposed):
-        if not 0 <= label < alphabet_size:
+        if type(label) is not int or not 0 <= label < alphabet_size:
             raise ValueError("packet label outside the alphabet")
         if label in seen:
             repeated.append(position)
@@ -36,6 +36,8 @@ def repair_labels(proposed, alphabet_size, randrange):
     repaired = list(proposed)
     for position in repeated:
         pick = randrange(remaining)
+        if type(pick) is not int or not 0 <= pick < remaining:
+            raise ValueError("random rank outside the remaining labels")
         rank = swaps.get(pick, pick)
         last = remaining - 1
         swaps[pick] = swaps.get(last, last)

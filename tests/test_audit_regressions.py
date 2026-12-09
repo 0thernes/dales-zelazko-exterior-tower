@@ -1,5 +1,6 @@
 """Regression checks for signed Haar modes, shared digit limits, and CLI encoding."""
 
+import json
 import os
 import subprocess
 import sys
@@ -22,6 +23,52 @@ import decimal_output
 
 
 class AuditRegressions(unittest.TestCase):
+    def test_quiver_model_rejects_invalid_vertices_and_truncations(self):
+        from tools.check_quiver_realization import Shape, model
+
+        for parents, heads, isolated, extra, degree in [
+            ((), (-1, -1), 0, (), 2), ((), (1, 1), 1, (), 2),
+            ((), (0,), 0, (), 2), ((), (0, 0, 0), 0, (), 2),
+            ((1,), (0, 0), 0, (), 2), ((False,), (0, 0), 0, (), 2),
+            ((), (0, 0), -1, (), 2), ((), (0, 0), 0, ((0, 0.5),), 2),
+            ((), (0, 0), 0, (), 0), ((), (0, 0), 0, (), True),
+        ]:
+            shape = Shape("invalid shape", parents, heads, isolated, extra)
+            with self.subTest(shape=shape, degree=degree), self.assertRaises(ValueError):
+                model(shape, degree)
+
+    def test_grading_package_entry_point(self):
+        from tools.check_local_grading import check
+
+        result = check([[10**900]])
+        self.assertEqual(result["shortest_length_collision"], 1)
+        self.assertIsNone(result["positive_arrow_weights"])
+        for entry_point in (["-m", "tools.check_local_grading"], ["tools/check_local_grading.py"]):
+            result = subprocess.run([sys.executable, "-B", *entry_point, "--matrix", "[[2]]"],
+                                    cwd=ROOT, capture_output=True, check=True)
+            self.assertIn(b'"shortest_length_collision": 1', result.stdout)
+
+    def test_path_basis_accepts_single_pass_arrow_iterables(self):
+        from tools.check_quiver_identities import basis_paths
+
+        edges = [(1, 2), (0, 1)]
+        paths = basis_paths(3, iter(edges), 2)
+        self.assertEqual(len(paths), 6)
+        self.assertIn((0, 2, (1, 0)), paths)
+        self.assertEqual(paths, basis_paths(3, edges, 2))
+
+    def test_growth_cli_outputs_arbitrary_precision_counts(self):
+        # The input is within a 640-digit parsing limit. Its powers exceed it.
+        loops = "1" + "0" * 600
+        proc = subprocess.run(
+            [sys.executable, "-B", "tools/check_quiver_growth.py", "--matrix", "[[" + loops + "]]"],
+            cwd=ROOT, capture_output=True, check=True,
+            env={**os.environ, "PYTHONINTMAXSTRDIGITS": "640"},
+        )
+        result = json.loads(proc.stdout, parse_int=str)
+        self.assertEqual(result["path_counts"][-1], "1" + "0" * 3000)
+        self.assertEqual(result["denominator_ascending"], ["1", "-" + loops])
+
     def test_signed_rational_outward_rounding(self):
         for q in range(1, 13):
             for p in range(-25, 26):
